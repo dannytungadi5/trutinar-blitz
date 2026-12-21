@@ -214,7 +214,7 @@ export function confirmedAddress() {
 export async function balanceLamports(address) {
   const { Connection, PublicKey } = await web3();
   const c = new Connection(RPC, CONN_OPTS);
-  return c.getBalance(new PublicKey(address));
+  return withRetry(() => c.getBalance(new PublicKey(address)), "balance");
 }
 
 const disc = async (name) => {
@@ -257,6 +257,24 @@ export async function verdictAddress(mint, roomId) {
 }
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+// A devnet endpoint answers 429 or a JSON-RPC error under load, and a single one of those used to end
+// a round: the page printed "failed to get info about account ..." and stopped. Every read, every
+// blockhash and every idempotent write in the round flow now goes through this: three attempts with a
+// widening wait, and only a failure that survives all three is reported as a failure.
+const RETRYABLE = /429|Too Many Requests|failed to get info|fetch failed|ECONNRESET|ETIMEDOUT|socket hang up|502|503|504|blockhash not found|timed out|node is behind|not confirmed/i;
+async function withRetry(fn, what = "read", attempts = 3, waitMs = 700) {
+  let last = null;
+  for (let i = 1; i <= attempts; i++) {
+    try { return await fn(); } catch (e) {
+      last = e;
+      const text = `${(e && e.message) || e} ${(e && e.logs) || ""}`;
+      if (!RETRYABLE.test(text) || i === attempts) throw e;
+      await wait(waitMs * i);
+    }
+  }
+  throw last;
+}
+
 
 /**
  * The chain is the only authority on whether a step happened. Devnet's confirmed
@@ -393,7 +411,7 @@ async function sendIxs(instructions, trace, rpc = RPC) {
   // same instructions on chain. It only removes popups.
   const ixs = instructions.map(({ keys, data }) => new TransactionInstruction({ programId: new PublicKey(PROGRAM), keys, data }));
   if (trace) trace("blockhash: asked");
-  const { blockhash, lastValidBlockHeight } = await c.getLatestBlockhash("confirmed");
+  const { blockhash, lastValidBlockHeight } = await withRetry(() => c.getLatestBlockhash("confirmed"), "blockhash");
   if (trace) trace("blockhash: received");
   const tx = new Transaction({ feePayer: new PublicKey(me), recentBlockhash: blockhash });
   for (const ix of ixs) tx.add(ix);
@@ -410,7 +428,7 @@ async function sendIxs(instructions, trace, rpc = RPC) {
         sig = res.signature;
       } else {
         try {
-          sig = await c.sendRawTransaction(res.bytes, { skipPreflight: false });
+          sig = await withRetry(() => c.sendRawTransaction(res.bytes, { skipPreflight: false }), "send");
         } catch (e) {
           throw clusterRefused(sel, e);
         }
@@ -431,7 +449,7 @@ async function sendIxs(instructions, trace, rpc = RPC) {
       if (stopSignTimer) stopSignTimer();
       if (trace) trace("wallet: signature returned");
       try {
-        sig = await c.sendRawTransaction(signed.serialize(), { skipPreflight: false });
+        sig = await withRetry(() => c.sendRawTransaction(signed.serialize(), { skipPreflight: false }), "send");
       } catch (e) {
         throw clusterRefused(sel, e);
       }
@@ -649,7 +667,7 @@ export async function mintAsset({ room, record, onStatus }) {
   }
 
   const c = new Connection(RPC, CONN_OPTS);
-  const rent = await c.getMinimumBalanceForRentExemption(MINT_SPACE);
+  const rent = await withRetry(() => c.getMinimumBalanceForRentExemption(MINT_SPACE), "rent");
   const mint = Keypair.generate();
   const ixs = buildAssetInstructions(lib, {
     player: me,
@@ -660,7 +678,7 @@ export async function mintAsset({ room, record, onStatus }) {
     uri: `${location.origin}/api/asset?room=${room}&record=${record}`,
     collection: COLLECTION_MINT,
   });
-  const { blockhash, lastValidBlockHeight } = await c.getLatestBlockhash("confirmed");
+  const { blockhash, lastValidBlockHeight } = await withRetry(() => c.getLatestBlockhash("confirmed"), "blockhash");
   const tx = new Transaction({ feePayer: new PublicKey(me), recentBlockhash: blockhash });
   for (const ix of ixs) tx.add(ix);
   tx.partialSign(mint);
@@ -673,7 +691,7 @@ export async function mintAsset({ room, record, onStatus }) {
       const vtx = new VersionedTransaction(tx.compileMessage());
       vtx.sign([mint]);
       const res = await signSerialized(sel, vtx.serialize());
-      sig = res.sentByWallet ? res.signature : await c.sendRawTransaction(res.bytes, { skipPreflight: false });
+      sig = res.sentByWallet ? res.signature : await withRetry(() => c.sendRawTransaction(res.bytes, { skipPreflight: false }), "send");
     } else {
       let stopSignTimer = null;
       const signed = await Promise.race([
@@ -687,7 +705,7 @@ export async function mintAsset({ room, record, onStatus }) {
         }),
       ]);
       if (stopSignTimer) stopSignTimer();
-      sig = await c.sendRawTransaction(signed.serialize(), { skipPreflight: false });
+      sig = await withRetry(() => c.sendRawTransaction(signed.serialize(), { skipPreflight: false }), "send");
     }
   } catch (e) {
     throw walletError(sel, method, e);
@@ -732,7 +750,7 @@ export async function mintOutcome({ sig, mint }) {
     readFailed = true;
   }
   try {
-    const info = await c.getAccountInfo(new PublicKey(mint));
+    const info = await withRetry(() => c.getAccountInfo(new PublicKey(mint)), "account");
     if (info) return { state: "landed", mint };
   } catch (e) {
     readFailed = true;
@@ -758,13 +776,13 @@ export async function recordOutcome({ sig, mint, roomId, player }) {
   const out = { sig: sig || null, room: room.toBase58(), verdict: verdict.toBase58() };
   let readFailed = false;
   try {
-    const vinfo = await c.getAccountInfo(verdict);
+    const vinfo = await withRetry(() => c.getAccountInfo(verdict), "account");
     if (vinfo) return { ...out, state: "landed" };
   } catch (e) {
     readFailed = true;
   }
   try {
-    const rinfo = await c.getAccountInfo(room);
+    const rinfo = await withRetry(() => c.getAccountInfo(room), "account");
     if (rinfo && player) {
       const b = rinfo.data.subarray(8);
       for (let i = 0; i < 8; i++) {
@@ -954,7 +972,7 @@ export async function roomOwnerOnBase(mint, roomId) {
   let last = null;
   for (let i = 0; i < 3; i++) {
     try {
-      const info = await c.getAccountInfo(room);
+      const info = await withRetry(() => c.getAccountInfo(room), "account");
       return info ? info.owner.toBase58() : null;
     } catch (e) {
       last = e;
@@ -988,7 +1006,7 @@ async function waitForOtherSeatRecord(verdictPda, say) {
   const c = new Connection(RPC, CONN_OPTS);
   say("the host closes this room and writes the record; waiting for it");
   for (let i = 0; i < 45; i++) {
-    const info = await c.getAccountInfo(verdictPda).catch(() => null);
+    const info = await withRetry(() => c.getAccountInfo(verdictPda), "account").catch(() => null);
     if (info) {
       say("the record is on chain, written by the host");
       return { closeSig: null, recSig: null, alreadyWritten: true };
@@ -1092,10 +1110,10 @@ export async function writeRecordOnly({ mint, roomId, onStatus }) {
   const { room, verdict: verdictPda } = await pdas(mint, roomId);
   const conn = new Connection(RPC, CONN_OPTS);
 
-  const already = await conn.getAccountInfo(verdictPda).catch(() => null);
+  const already = await withRetry(() => conn.getAccountInfo(verdictPda), "account").catch(() => null);
   if (already) return { alreadyWritten: true, recSig: null, verdictAddress: verdictPda.toBase58(), room: room.toBase58() };
 
-  const info = await conn.getAccountInfo(room);
+  const info = await withRetry(() => conn.getAccountInfo(room), "account");
   if (!info) throw new Error("the room is not on the base layer, so there is no state to write a record from");
   if (info.owner.toBase58() !== PROGRAM) throw new Error("the room is still owned by " + info.owner.toBase58() + ", so the hand-back has not landed yet. Press this again in a moment.");
   const d = info.data;
@@ -1142,10 +1160,10 @@ async function closeOnRollupThenRecord({ room, me, verdictPda, frag, hash, mint,
   // Two players' pages reach this step at the same time. Whichever lands first closes, hands the
   // room back and writes the record; the other one must not report a failure for a round that
   // worked, so the state of the room decides what is left to do, not the order of the clicks.
-  const before = await conn.getAccountInfo(room);
+  const before = await withRetry(() => conn.getAccountInfo(room), "account");
   const owner = before ? before.owner.toBase58() : null;
   if (owner === PROGRAM) {
-    const already = await conn.getAccountInfo(verdictPda).catch(() => null);
+    const already = await withRetry(() => conn.getAccountInfo(verdictPda), "account").catch(() => null);
     if (already) {
       say("this round was already closed and recorded by the other seat, so there is nothing to sign");
       return { closeSig: null, undelegateSig: null, recSig: null, alreadyWritten: true };
@@ -1193,13 +1211,13 @@ async function closeOnRollupThenRecord({ room, me, verdictPda, frag, hash, mint,
   say("waiting for the room to come back to the base layer");
   let back = false;
   for (let i = 0; i < 40; i++) {
-    const info = await conn.getAccountInfo(room);
+    const info = await withRetry(() => conn.getAccountInfo(room), "account");
     if (info && info.owner.toBase58() === PROGRAM) { back = true; break; }
     await new Promise((r) => setTimeout(r, 3000));
   }
   if (!back) throw new Error("the rollup took the close, but the room has not come back to the base layer yet, so the record was not written");
 
-  const already = await conn.getAccountInfo(verdictPda).catch(() => null);
+  const already = await withRetry(() => conn.getAccountInfo(verdictPda), "account").catch(() => null);
   if (already) {
     say("the record for this round is already on chain, so it is not written twice");
     return { closeSig, undelegateSig, recSig: null, alreadyWritten: true };
@@ -1275,7 +1293,7 @@ async function waitForRollupAccount(mint, roomId, mark, budgetMs = 45_000) {
   const giveUp = Date.now() + budgetMs;
   for (;;) {
     try {
-      const info = await c.getAccountInfo(room);
+      const info = await withRetry(() => c.getAccountInfo(room), "account");
       if (info) return info;
     } catch (_) { /* the rollup not answering yet is the same as not holding the room yet */ }
     if (Date.now() > giveUp) {
@@ -1348,7 +1366,7 @@ async function closeThenRecord(room, me, verdictPda, frag, hash, say) {
 
   const { Connection, SystemProgram } = await web3();
   const conn = new Connection(RPC, CONN_OPTS);
-  const already = await conn.getAccountInfo(verdictPda).catch(() => null);
+  const already = await withRetry(() => conn.getAccountInfo(verdictPda), "account").catch(() => null);
   if (already) {
     say("the record for this round is already on chain, so it is not written twice");
     return { closeSig, recSig: null, alreadyWritten: true };
@@ -1389,7 +1407,7 @@ export async function roomSnapshot(mint, roomId) {
   let info = null;
   let lastErr = null;
   for (let i = 0; i < 4; i++) {
-    try { info = await c.getAccountInfo(room); lastErr = null; } catch (e) { lastErr = e; info = null; }
+    try { info = await withRetry(() => c.getAccountInfo(room), "account"); lastErr = null; } catch (e) { lastErr = e; info = null; }
     if (info) break;
     if (i === 3) break;
     if (!lastErr && owner !== DELEGATION_PROGRAM) break;
