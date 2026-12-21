@@ -1,5 +1,6 @@
 import { FAIRNESS, fairnessLine } from "./fairness.js";
 import * as wallet from "./wallet.js";
+import { phaseFromStatus, phasePanel } from "./roundpanel.js";
 import { COLLECTION_MINT } from "./mintasset.js";
 import {
   fetchAccount,
@@ -819,6 +820,44 @@ function rememberWait(v) {
 function stopWaiting() {
   if (waitTimer) { clearInterval(waitTimer); waitTimer = null; }
   waitPainted = -1;
+  // The waiting panel's timer and the live panel's timer are the same idea: one state at a time.
+  // Clearing the phase here is what stops the old wait from painting over a round that started.
+  phaseState = null;
+  if (phaseTimer) { clearInterval(phaseTimer); phaseTimer = null; }
+}
+/* The live part of a public round. The waiting panel used to be the only state the page had, so a
+   round that had started, taken both rulings and moved to the rollup still showed the sentence
+   about waiting for a second player. These two functions paint the phase the wallet is actually in,
+   with its own countdown, and the words for each phase live in roundpanel.js where they are tested. */
+let phaseState = null;
+let phaseTimer = null;
+function renderPhase() {
+  if (!phaseState) return;
+  const panel = phasePanel(phaseState);
+  if (!panel) return;
+  setWriteStatus(panel.status);
+  setWriteMsg(panel.html);
+  const wb = $("h-wconnect");
+  if (wb) { wb.textContent = panel.button; wb.disabled = true; wb.onclick = null; }
+}
+function paintPhase(next) {
+  phaseState = { ...phaseState, ...next };
+  renderPhase();
+  if (phaseTimer) return;
+  phaseTimer = setInterval(() => {
+    if (!phaseState || typeof phaseState.seconds !== "number" || phaseState.seconds <= 0) {
+      clearInterval(phaseTimer); phaseTimer = null; return;
+    }
+    phaseState.seconds -= 1;
+    renderPhase();
+  }, 1000);
+}
+/* Every status line the wallet prints passes through here. Only the ones that mean a phase of a
+   live round do anything; the rest are signature prompts and confirmations and are left alone. */
+function applyRoundPhase(text, roomId) {
+  const hit = phaseFromStatus(text);
+  if (!hit) return;
+  paintPhase({ ...hit, roomId: roomId ? String(roomId) : null, layer: state.roundLayer, hourText: roomId ? hourLabel(roomId) : null });
 }
 function paintWaiting({ seats, cap, roomId }) {
   // The wait used to overwrite the one sentence that explained a failed hand-off, so a player was
@@ -867,6 +906,9 @@ function paintWaiting({ seats, cap, roomId }) {
    drift apart. */
 function paintWritten(res, isSolo) {
   const btn = $("h-wconnect");
+  // The round is over: no phase may paint over the record screen.
+  phaseState = null;
+  if (phaseTimer) { clearInterval(phaseTimer); phaseTimer = null; }
   // Only now is there a ruling: the record exists, so the stamp may say so.
   const stamp = $("h-stamp");
   if (stamp && state.pick) {
@@ -1090,6 +1132,9 @@ async function wireWallet(t, verdict) {
               else if (/belongs to the rollup|hand the room to the rollup/i.test(text)) state.roundLayer = "rollup";
               setWriteStatus(text);
               if (/^sign:/.test(text)) btn.textContent = "signing in your wallet\u2026";
+              // A phase line replaces the panel with the state the round is in. This is the line
+              // that clears the waiting sentence the moment the round goes live.
+              applyRoundPhase(text, shared.roomId);
             },
             onWaiting: paintWaiting,
             signal: waitAbort,
