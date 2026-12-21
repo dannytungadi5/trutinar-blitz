@@ -204,11 +204,19 @@ export default {
     // including the build and test trees that used to be served with their internal paths and key
     // file names in them. A file has to be named here to be public.
     const PUBLIC_DIRS = ["/room/", "/check/", "/player/", "/ledger/", "/record/", "/replay/", "/proof/", "/er/", "/how/", "/collection/", "/data/", "/badge/", "/fonts/", "/img/", "/vendor/", "/docs/", "/pin/", "/verdict/", "/reader/", "/outcomes/", "/wallets/"];
-    const ROOT_FILE = /^\/[A-Za-z0-9._-]+\.(?:html|js|mjs|css|svg|png|jpg|jpeg|webp|ico|txt|json|xml|webmanifest)$/;
+    // Named one by one, not by extension: the pages load these files, and the worker's own modules
+    // (the faucet, the asset and collection routes, the drip core) are server code that no page
+    // asks for, so they are not on the list. An extension rule published them by accident.
+    const PUBLIC_ROOT = new Set([
+      "/404.html", "/index.html", "/robots.txt", "/styles.css", "/seal.svg",
+      "/app.js", "/wallet.js", "/card.js", "/check-live.js", "/decoders.generated.js",
+      "/evidence.js", "/fairness.js", "/foundation.js", "/ledgerblock.js", "/mintasset.js",
+      "/outcomes.js", "/record.js", "/recordblock.js", "/roundpanel.js", "/wallets.js",
+    ]);
     const path = url.pathname;
     const isPublic =
       path === "/" ||
-      ROOT_FILE.test(path) ||
+      PUBLIC_ROOT.has(path) ||
       PUBLIC_DIRS.some((d) => path.startsWith(d));
     if (!isPublic) return notFound();
     const res = await env.ASSETS.fetch(request);
