@@ -946,8 +946,45 @@ async function waitForClusterClose(windowEndSeconds, onStatus, rpc = RPC) {
 export async function roomOwnerOnBase(mint, roomId) {
   const { Connection } = await web3();
   const { room } = await pdas(mint, roomId);
-  const info = await new Connection(RPC, CONN_OPTS).getAccountInfo(room);
-  return info ? info.owner.toBase58() : null;
+  const c = new Connection(RPC, CONN_OPTS);
+  // One read is not a read. On 22 Dec at 19:00:50 a single JSON-RPC error on this call ("failed to
+  // get info about account ...") ended the hand-off before anything was signed, so the room stayed
+  // on the base layer and the round that followed could never reach the rollup. Three tries, half a
+  // second apart, and only a read that still fails is reported as the failure it is.
+  let last = null;
+  for (let i = 0; i < 3; i++) {
+    try {
+      const info = await c.getAccountInfo(room);
+      return info ? info.owner.toBase58() : null;
+    } catch (e) {
+      last = e;
+      if (i < 2) await wait(500);
+    }
+  }
+  throw last;
+}
+
+// A second seat can be told to leave the close to the host: ?close=host. It then waits for the
+// record instead of signing a close of its own, which is what a round between two operators needs:
+// the guest signs the join and the ruling, and nothing else.
+function closeIsHostOnly() {
+  try { return /(^|[?&])close=host(&|$)/.test(String(location.search || "")); } catch (e) { return false; }
+}
+
+// Wait for the record this page did not write, and report it as the outcome it is.
+async function waitForOtherSeatRecord(verdictPda, say) {
+  const { Connection } = await web3();
+  const c = new Connection(RPC, CONN_OPTS);
+  say("the host closes this room and writes the record; waiting for it");
+  for (let i = 0; i < 45; i++) {
+    const info = await c.getAccountInfo(verdictPda).catch(() => null);
+    if (info) {
+      say("the record is on chain, written by the host");
+      return { closeSig: null, recSig: null, alreadyWritten: true };
+    }
+    await wait(2000);
+  }
+  throw new Error("the host has not written the record yet. Nothing on this page failed: the round is still open on chain, and the record appears here when the host writes it.");
 }
 
 /**
@@ -1080,6 +1117,8 @@ export async function layerOf(mint, roomId) {
 
 /** Close the room on the rollup, hand it back, and write the record on the base layer. */
 async function closeOnRollupThenRecord({ room, me, verdictPda, frag, hash, mint, roomId, say }) {
+  // The guest seat signs the join and the ruling only, when the page is opened with ?close=host.
+  if (closeIsHostOnly()) return waitForOtherSeatRecord(verdictPda, say);
   const { Connection, PublicKey, SystemProgram } = await web3();
   const conn = new Connection(RPC, CONN_OPTS);
 
@@ -1280,6 +1319,8 @@ async function closeWithRetry(buildCloseIx, onStatus, rpc = RPC) {
 // re-send a record, and a record is only sent once the close has landed. If a verdict account is
 // already there, the record exists and nothing is sent again.
 async function closeThenRecord(room, me, verdictPda, frag, hash, say) {
+  // The guest seat signs the join and the ruling only, when the page is opened with ?close=host.
+  if (closeIsHostOnly()) return waitForOtherSeatRecord(verdictPda, say);
   const closeSig = await closeWithRetry(async () => ({
     keys: [
       { pubkey: room, isSigner: false, isWritable: true },
