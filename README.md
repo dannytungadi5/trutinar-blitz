@@ -16,7 +16,7 @@ Everything in this repository was built in December 2026, between 10 and 12 Dece
 records: the accounts are owned by it, and every write goes through one of its instructions.
 
 This build deploys its own program, because it changes the program. The Long Tail submission of 12
-December ran on `98zjy28piQGP7cZqgZqoS3s6WaM1xyLwGryGUAbVqzys`, which is untouched and still serves
+December ran on `Bf7XB2MBKSEDGVJhs5P5orAiTQRw2twAPuH3r5Q48Mni`, which is untouched and still serves
 that entry; nothing in this repository upgrades, deploys to, or writes to it.
 
 **The accounts it owns.**

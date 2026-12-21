@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The ruling assets · Trutinar</title>
+<link rel="stylesheet" href="/styles.css" />
+<style>
+  .col-wrap{max-width:960px;margin:0 auto;padding:32px 20px 80px}
+  .col-wrap h1{font-size:28px;line-height:1.25;margin:0 0 8px}
+  .col-wrap h2{font-size:16px;letter-spacing:.08em;text-transform:uppercase;margin:32px 0 12px}
+  .col-lead{opacity:.85;margin:0 0 8px;max-width:70ch}
+  .col-row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:14px}
+  .col-row b{font-weight:600}
+  .col-note{font-size:13px;opacity:.75;margin-top:8px;max-width:80ch}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px}
+  a{color:inherit}
+  table.assets{width:100%;border-collapse:collapse;margin-top:8px;font-size:13px}
+  table.assets th,table.assets td{text-align:left;padding:8px 6px;border-bottom:1px solid rgba(255,255,255,.12);vertical-align:top}
+  table.assets th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+  .unverified{color:#ffb4a2}
+  @media(max-width:560px){.col-row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="bar"><a class="brand" href="/"><svg class="seal" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="58" fill="#F2EDE3"/><circle cx="60" cy="60" r="50" fill="none" stroke="#101418" stroke-width="4"/><path d="M60 34 L76 60 L60 86 L44 60 Z" fill="#101418"/><path d="M20 80 L100 40" stroke="#101418" stroke-width="9"/></svg><span class="wordmark">Trutinar<small>truth · tribunal</small></span></a><span class="wstat" id="wstat" title="status of the wallet this page will use">no wallet connected</span><nav><span class="navgrp"><a href="/room/" id="nav-room" aria-current="false">Room</a><a href="/record/" id="nav-record" aria-current="false">Check a record</a><a href="/ledger/" id="nav-ledger" aria-current="false">Ledger</a><a href="/reader/" id="nav-reader" aria-current="false">Score guide</a></span><span class="navgrp navgrp-2"><a href="/how/" id="nav-how" aria-current="false">How to play</a><a href="/replay/" id="nav-replay" aria-current="false">Replay</a><a href="/proof/" id="nav-proof" aria-current="false">Evidence</a><a href="/collection/" id="nav-collection" aria-current="true">Cards</a><a href="/pin/" id="nav-pin" aria-current="false">Build pin</a></span></nav></header>
+</div>
+<div class="col-wrap">
+  <h1>The ruling assets</h1>
+  <p class="col-lead">Any published closed record can be minted: the mint control sits on the room page for that record (the record reader only reads), and pressing it puts one asset in the wallet that asked. A record written by a room with two or more seats is a public ruling; a record written by one seat is a practice record, and its asset says so in its own name and traits. Not every record has been minted. An asset does not copy its record: it carries a name, a symbol and a URI, and that URI is served from the room and record accounts themselves. This page is a list of metadata accounts that name this collection, read from the token metadata program when the page loads. It is not a statement that the project minted them, and it is not a claim about who owns them now: each row shows the verified byte the metadata account actually carries for this collection, and that byte is the chain's, not ours.</p>
+
+  <h2>The collection</h2>
+  <div class="col-row"><b>collection</b><span class="mono"><a href="https://explorer.solana.com/address/9JdTXLCsH7XS399AvnRw8ubUpH2NEtXoXpMBqcU9FJbp?cluster=devnet" target="_blank" rel="noopener">9JdTXLCsH7XS399AvnRw8ubUpH2NEtXoXpMBqcU9FJbp</a></span></div>
+  <div class="col-row"><b>what it is</b><span>A Metaplex collection NFT on devnet. <span id="coll-facts">Reading its own mint account…</span>. Its update authority lives on its metadata account, which the explorer link above opens: this page does not assert what it says.</span></div>
+  <div class="col-row"><b>read at</b><span id="read-at" class="mono">reading…</span></div>
+  <div class="col-row"><b>assets found</b><span id="count" class="mono">reading…</span></div>
+
+  <h2>The assets</h2>
+  <div id="assets"><p class="col-note">Reading the token metadata program on devnet…</p></div>
+
+  <h2>What this page does not say</h2>
+  <p class="col-note">It does not say the assets are worth anything. They are on devnet, and devnet SOL and devnet tokens are not money.</p>
+  <p class="col-note">When this page reads the collection in the browser it checks each metadata account for the collection key itself, and shows the verified byte it finds. When it has to fall back to the site's index, that index may not report membership at all, and the row says so instead of guessing.</p>
+  <p class="col-note">It does not say the collection has confirmed each asset. Each row says what the metadata account actually carries: a 0 in the confirmed flag beside the collection address means the collection's own key has not signed that asset, and getting that signature would need the key, which stays out of a player's browser. That flag is shown per asset rather than hidden.</p>
+  <p class="col-note">It does not rank, price or score an asset. What an asset says about its ruling is what its URI answers, and that document is built from the record account each time it is requested.</p>
+</div>
+<script src="/collection/collection.js" defer></script>
+</body>
+</html>

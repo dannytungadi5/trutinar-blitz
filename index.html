@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trutinar — truth, put to a vote</title>
+<meta name="description" content="Trutinar: a room where players rule on a Solana token from five evidence fields, in sixty seconds. With a wallet connected, the ruling is written to a devnet record anyone can read back.">
+<!--OG-->
+<link rel="icon" href="/seal.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body class="is-home" data-step="1">
+<div id="reveal"><div class="word" id="reveal-word">Rug</div></div>
+
+<div class="wrap">
+  <header class="bar"><a class="brand" href="/"><svg class="seal" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="58" fill="#F2EDE3"/><circle cx="60" cy="60" r="50" fill="none" stroke="#101418" stroke-width="4"/><path d="M60 34 L76 60 L60 86 L44 60 Z" fill="#101418"/><path d="M20 80 L100 40" stroke="#101418" stroke-width="9"/></svg><span class="wordmark">Trutinar<small>truth · tribunal</small></span></a><span class="wstat" id="wstat" title="status of the wallet this page will use">no wallet connected</span><nav><span class="navgrp"><a href="/room/" id="nav-room" aria-current="true">Room</a><a href="/record/" id="nav-record" aria-current="false">Check a record</a><a href="/ledger/" id="nav-ledger" aria-current="false">Ledger</a><a href="/reader/" id="nav-reader" aria-current="false">Score guide</a></span><span class="navgrp navgrp-2"><a href="/how/" id="nav-how" aria-current="false">How to play</a><a href="/replay/" id="nav-replay" aria-current="false">Replay</a><a href="/proof/" id="nav-proof" aria-current="false">Evidence</a><a href="/collection/" id="nav-collection" aria-current="false">Cards</a><a href="/pin/" id="nav-pin" aria-current="false">Build pin</a></span></nav></header>
+
+  <!-- ── ROOM ─────────────────────────────────────────────── -->
+  <main id="view-room">
+    <section class="step" id="step1">
+      <div class="kicker hero-in" style="--d:0ms">Public room<span id="mh-round-wrap"></span></div>
+      <p class="hero-lead hero-in" style="--d:80ms">A sixty second game: one token is put on the table, you judge it rug or real, and the call is written to a record anyone can read back.</p>
+      <h1 class="big hero hero-in" style="--d:90ms">Build a judging record you can read back.</h1>
+      <p class="heromicro hero-in" id="h-practice-now" style="--d:120ms">A practice round can be played right now in this browser, without a wallet, and it writes nothing to devnet.</p>
+      <p class="sub hero-in" style="--d:180ms">One token, five facts, sixty seconds. Make the call and it is signed to a record anyone can read back, including the ones you got wrong. Play alone and the chain marks it <strong>practice</strong>; with a second seat it is a <strong>public record</strong>.</p>
+      <p class="sub hero-in" id="h-whatproof" style="--d:220ms;max-width:62ch">A record is a timestamp written to a program that has no instruction to change it afterwards, so it shows you said it before the outcome was known, which is the claim everyone else in crypto makes after the fact. It holds within devnet, a test cluster its operators can reset, so it is durable there rather than permanent. That is the whole claim. It does not pay, it is not a credential anyone recognises, and what it is worth is social, not financial.</p>
+      <ul class="herofacts hero-in" style="--d:270ms">
+        <li>
+          <span class="hicon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.2"/><circle cx="12" cy="12" r="3.1"/></svg></span>
+          <span class="hlab">One token</span>
+          <span class="hval">a live mint on devnet</span>
+        </li>
+        <li>
+          <span class="hicon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5v7M8 6v12M12 8.5v7M16 6v12M20 8.5v7"/></svg></span>
+          <span class="hlab">Five facts</span>
+          <span class="hval">authority, holders, pool, sell pressure, price</span>
+        </li>
+        <li>
+          <span class="hicon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 16.2c3.3 0 3.7-8.6 6.5-8.6 2.3 0 1 5.7 3.1 5.7 1.7 0 2.2-2.7 3.9-2.7 1 0 1.6.5 3 .5"/><path d="M3.5 20h17"/></svg></span>
+          <span class="hlab">One record</span>
+          <span class="hval">signed, and readable by anyone</span>
+        </li>
+      </ul>
+      <div class="herocta hero-in" style="--d:360ms"><button class="btn" id="go1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12h12"/><path d="M11.5 7.5l4.5 4.5-4.5 4.5"/><path d="M20 5.5v13"/></svg><span id="go1-label">Connect your wallet</span></button><button class="btn practice" id="go-practice"><span>Play a practice round in this browser</span><span class="hint">nothing written to devnet &middot; no wallet</span></button><button class="more" id="go-public" style="display:none;margin-left:12px">Join the hour's public round</button></div>
+      <p class="heromicro hero-in walletneed" id="h-needs" style="--d:330ms">Writing a record needs a Solana wallet on devnet: Phantom or Solflare, or any wallet that can sign on devnet. No email, no signup. This runs on Solana devnet with test funds: nothing you do here touches real money.</p>
+      <p class="heroin hero-in" id="case-now" style="--d:400ms"></p>
+      <p class="heroin hero-in" id="round-when" style="--d:420ms"></p>
+      <p class="heromicro hero-in" id="h-pre" style="--d:430ms">Connect your wallet first. If there is none, the page will say so before the round, not after.</p>
+    </section>
+    <div class="grid step hidden" id="step2">
+      <div class="col">
+        <div class="instr" id="instr">You are the judge. <b>60 seconds.</b> RUG or REAL</div>
+        <div class="clock2"><div class="n" id="clock-big">60</div><div class="c">seconds<br>left</div></div>
+        <section class="card" id="roomcard">
+          <div class="strip"><span>Case &middot; token on the table</span></div>
+          <div class="sym" id="token-name">loading</div>
+          <div class="mint" id="token-mint"></div>
+          <div id="fields" class="trim"></div>
+          <button class="more" id="btn-more">Show the other two fields</button>
+          <div class="note hidden" id="pre-vote-wallet" style="margin:0 0 10px"></div>
+          <div class="note hidden" id="pre-vote-wallet" style="margin:0 0 10px"></div>
+          <div class="ruling">
+            <button class="btn rug" id="btn-rug" disabled>Rug</button>
+            <button class="btn real" id="btn-real" disabled>Real</button>
+          </div>
+          <div class="note" id="ruling-note"></div>
+          <button class="more hidden" id="btn-next-timeout">Next case</button>
+          <div class="note" id="fairness-line"></div>
+          <div class="cg-attr"><a href="https://www.coingecko.com" target="_blank" rel="noopener" title="CoinGecko"><img src="/img/coingecko-logo.svg" alt="CoinGecko" height="16" width="96"></a><span>Price data provided by CoinGecko</span></div>
+        </section>
+      </div>
+
+      <aside>
+        <div class="panel">
+          <h3>Fragility</h3>
+          <div class="cap" id="frag-caption">as seen at open</div>
+          <div class="big" id="frag-value">&mdash;</div>
+          <div class="note" id="frag-status" style="margin-top:2px"></div>
+          <details class="subs" open>
+            <summary>Sub-scores</summary>
+            <div id="subs" style="margin-top:8px"></div>
+            <div class="note" id="weights-note"></div>
+          </details>
+          <div class="note" id="score-window"></div>
+        </div>
+
+        <div class="panel" style="margin-top:16px">
+          <h3>Room</h3>
+          <div class="note" id="panel-scope" style="margin:-2px 0 10px">This panel sets up the round you are about to start. Nothing in it is read from a room account yet: the seat count comes from this hour&#39;s room on devnet when you press Join, and the draw proof is read from the room account, not here.</div>
+          <div class="plate" id="plate">
+            <div class="cap">window &middot; chain time</div>
+            <div class="timer" id="timer">60</div>
+            <div class="closing">closing</div>
+            <div class="drain"><i id="drain" style="width:100%"></i></div>
+          </div>
+          <div class="kv"><span>seats</span><span id="seats">1 seat &middot; solo round &middot; no second seat coming</span></div>
+          <div class="kv"><span>mode</span><span id="mode">practice (solo)</span></div>
+          <div class="kv"><span>draw proof</span><span id="case-line">read from the room account &middot; set when the round is drawn on chain</span></div>
+          <div class="modes" id="modes">
+            <button class="modebtn" data-mode="solo" aria-pressed="true">Practice solo</button>
+            <button class="modebtn" data-mode="public" aria-pressed="false">Public room</button>
+          </div>
+          <div class="note hidden" id="mode-wallet" style="margin-top:8px"></div>
+          <div class="note hidden" id="mode-wallet" style="margin-top:8px"></div>
+          <div class="note" style="margin-top:6px" id="mode-explain">A public record needs a second seat. Until someone takes the other one you are alone in the room: the round runs solo, the seats stay at 1 of 2, and if the window closes before a second player arrives nothing is written.</div>
+          <div class="kv"><span>record</span><span id="room-account">opens on ruling, devnet &middot; practice</span></div>
+          <button class="linkbtn" id="btn-open-check">read a record from devnet</button>
+        </div>
+
+        <div class="panel" style="margin-top:16px">
+          <h3>Provenance</h3>
+          <div class="kv"><span>rule set</span><span id="rule-set">&mdash;</span></div>
+          <div class="kv"><span>fee table</span><span id="fee-table">&mdash;</span></div>
+          <div class="kv"><span>fetched</span><span id="fetched">&mdash;</span></div>
+          <div class="kv"><span>evidence hash</span><span id="hash">&mdash;</span></div>
+        </div>
+      </aside>
+    </div>
+
+  <section class="step hidden" id="step3">
+    <div class="stampwrap"><div class="stamp rug" id="h-stamp">Rug<small>player's ruling</small></div></div>
+    <p class="h-match" id="h-match"></p>
+    <p class="h-why">The score is a number read from public data, not a verdict. What is recorded is your call.</p>
+    <p class="h-why" id="h-driver"></p>
+    <p class="h-why cg-attr" id="h-attr">Price data provided by <a href="https://www.coingecko.com" target="_blank" rel="noopener">CoinGecko</a></p>
+    <p class="h-why" id="h-dirline"><span class="scalelabel">score scale &middot;</span> <span class="scaletext">fragility as seen at open &middot; higher is easier to break</span></p>
+    <p class="h-done" id="h-done"></p>
+    <div class="rsummary">
+      <div class="rs-head" id="rs-head">This round</div>
+      <div class="rs-row"><span>case</span><span id="rs-case">&mdash;</span></div>
+      <div class="rs-row"><span>your ruling</span><span id="rs-ruling">&mdash;</span></div>
+      <div class="rs-row"><span>fragility at open</span><span id="rs-frag">&mdash;</span></div>
+      <div class="rs-row"><span>record</span><span id="rs-chain">&mdash;</span></div>
+    </div>
+    <div class="wblock">
+      <div class="wrow"><span id="h-vaddr-label">verdict account address</span><span class="mono" id="h-vaddr">&mdash;</span></div>
+      <div class="wrow"><span>status</span><span id="h-wstatus">not written yet</span></div>
+      <div class="wmsg" id="h-wmsg"></div>
+      <button class="more" id="h-wconnect">Connect a devnet wallet</button>
+    </div>
+    <a class="h-reclink" id="h-reclink" href="/check/">Open this token's record &rarr;</a>
+    <div class="copyrow"><button class="more" id="btn-copy">Copy link</button><span class="note" id="copy-msg"></span></div>
+    <div class="herocta"><button class="btn" id="go2">Next case</button></div>
+  </section>
+  </main>
+
+  <!-- ── ROOMS ───────────────────────────────────────────── -->
+  <main id="view-rooms" class="hidden">
+    <div class="masthead">
+      <div class="kicker">Rooms &middot; read from devnet</div>
+      <h1 class="big">The rooms on the docket</h1>
+      <p class="sub">Every row is a room account this program wrote on devnet, with the case it holds. The list is read from the cluster when this page opens, not from a copy taken at build time. Open a row to read what the room and its verdict recorded, field by field.</p>
+    </div>
+    <div class="grid">
+      <section class="card">
+        <div class="tab"><span>Rooms</span></div>
+        <div class="exhibit">
+          <div class="inkstrip"><span>Every room account this program holds</span><span id="rooms-read-at">reading devnet&hellip;</span></div>
+          <div id="rooms-list" style="margin-top:16px"><!--rooms-fragment--><div class="note">Reading the room index&hellip;</div></div>
+        </div>
+      </section>
+      <aside>
+        <div class="panel">
+          <h3>Start a case</h3>
+          <div class="note" style="margin-top:6px">A case is five evidence fields, sixty seconds and one call. It opens on the front page.</div>
+          <a class="h-reclink" href="/">Open the case on the docket &rarr;</a>
+        </div>
+        <div class="panel" style="margin-top:16px">
+          <h3>What a room holds</h3>
+          <div class="note" style="margin-top:6px">One token, one window, the seats that joined, and the ruling each seat wrote. This list is built from the cluster at deploy time; each room page re-reads its own account before it prints a number.</div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- ── VERDICT ──────────────────────────────────────────── -->
+  <main id="view-verdict" class="hidden">
+    <div class="grid">
+      <section class="card">
+        <div class="tab"><span>Verdict</span></div>
+        <div class="exhibit">
+          <div class="inkstrip"><span id="v-token-strip">verdict</span><span id="v-clock">—</span></div>
+          <div class="stampwrap"><div class="stamp rug" id="v-stamp">Rug<small>player's ruling</small></div></div>
+          <div class="sharp" id="v-sharp"></div>
+          <div class="safe" id="v-safe"></div>
+          <div class="note" style="margin-top:14px" id="v-links"></div>
+          <div class="disclaimer" id="v-disclaimer"></div>
+          <div class="attrib" id="v-attrib"></div>
+        </div>
+      </section>
+      <aside>
+        <div class="panel">
+          <h3>Room result</h3>
+          <div class="kv"><span>result</span><span id="v-result">—</span></div>
+          <div class="kv"><span>split</span><span id="v-split">—</span></div>
+          <div class="kv"><span>dissent</span><span id="v-dissent">—</span></div>
+          <div class="kv"><span>verdict account</span><span class="mono" id="v-account">—</span></div>
+          <div class="kv"><span>fragility at open</span><span id="v-frag">—</span></div>
+          <div class="note" id="v-mode-note"></div>
+        </div>
+        <div class="panel" style="margin-top:16px">
+          <h3>Dissent</h3>
+          <div class="note" style="margin-top:6px" id="v-dissent-story"></div>
+        </div>
+        <button class="btn" style="margin-top:16px;background:var(--paper);color:var(--ink);width:100%;box-shadow:0 8px 0 #A9A294" id="btn-next">Next case</button>
+      </aside>
+    </div>
+  </main>
+
+  <!-- ── RECORD READER (paste an account) ─────────────────── -->
+  <main id="view-record" class="hidden">
+    <p class="note readonly-note">This page reads and nothing else: it has no write control, and nothing on it asks a wallet to sign. Writing a record is not wired to this page; records are written from a round on the home page, with a devnet wallet.</p>
+    <div class="masthead">
+      <div class="kicker">Record reader</div>
+      <h1 class="big">Check a <em>record</em></h1>
+      <p class="sub">Paste a room or verdict account. The page decodes the bytes the program wrote, with no cache of ours in the middle.</p>
+    </div>
+    <div class="grid">
+      <section class="card">
+        <div class="tab"><span>Record</span></div>
+        <div class="exhibit">
+          <div class="inkstrip"><span>Account under read</span><span id="check-clock">devnet</span></div>
+          <label class="eyebrow" for="check-input" style="display:block;margin-top:16px">Account address</label>
+          <input id="check-input" class="mono input" spellcheck="false" placeholder="paste a room or verdict account" value="89YFsCb4t1Q6NyXBGryN5bjMBnRKMomqJfpsUy5ZFkR9">
+          <div class="rowbtns">
+            <button class="btn smallbtn" id="btn-check" style="background:var(--ink);color:var(--paper);box-shadow:0 6px 0 #000">Read from devnet</button>
+            <span class="note" id="check-status" style="margin:0">the field starts with a verdict account this program wrote on 10 Dec 2026</span>
+          </div>
+          <div id="check-result" style="margin-top:18px"></div>
+        </div>
+      </section>
+      <aside>
+        <div class="panel">
+          <h3>What this page checks</h3>
+          <div class="note" style="margin-top:6px">A verdict account stores the score, the evidence hash, the votes and the disclaimer.</div>
+          <div class="note">When this build holds an evidence payload for the mint in that account, the page compares the hash recorded with the payload against the hash in the account and prints whether they match. When it holds no payload for that mint, it says the comparison was not made.</div>
+          <details class="fineprint"><summary>What it cannot do</summary><div class="fpbody"><div class="fpline"><span>The chain cannot verify an off-chain number, so it does not pretend to. The account also stores the split and the dissent.</span></div></div></details>
+        </div>
+        <div class="panel" style="margin-top:16px">
+          <h3>Layout, byte for byte</h3>
+          <div class="kv"><span>verdict account</span><span>228 or 212 bytes, depending on when it was written</span></div>
+          <div class="kv"><span>room account</span><span>518 bytes</span></div>
+          <div class="kv"><span>score field</span><span>u16, tenths, 0 = unavailable</span></div>
+          <div class="kv"><span>disclaimer</span><span>fixed 80 bytes</span></div>
+          <div class="note">An account of any other size is reported as not a record, rather than decoded loosely.</div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- ── SHAREABLE TOKEN PAGE: /check/<mint> ──────────────── -->
+  <main id="view-tokencheck" class="hidden">
+    <div class="masthead">
+      <div class="kicker">Shareable page · no wallet needed</div>
+      <h1 class="big">Token <em>check</em></h1>
+      <p class="sub">The record this program holds for one mint, then the evidence behind it. Network: <strong>devnet</strong>.</p>
+    </div>
+    <div class="grid">
+      <section>
+        <div class="card" id="tc-record-card">
+          <div class="tab"><span>Record</span></div>
+          <div class="exhibit">
+            <div class="inkstrip"><span id="tc-mint" class="mono">—</span><span>devnet</span></div>
+            <div id="tc-record" style="margin-top:16px"></div>
+          </div>
+        </div>
+        <div class="card hidden" id="tc-payload-card" style="margin-top:18px">
+          <div class="tab"><span>Evidence</span></div>
+          <div class="exhibit">
+            <div class="inkstrip"><span>Payload behind the score</span><span>devnet</span></div>
+            <div id="tc-body" style="margin-top:16px"></div>
+          </div>
+        </div>
+      </section>
+      <aside>
+        <div class="panel" id="tc-how">
+          <h3>How to read it</h3>
+          <div class="note" style="margin-top:6px">Fragility runs 0 to 100, higher is easier to break, and it reads the exit side: how much value a holder can take out before the price falls 30 percent. A low number does not mean the token is good.</div>
+<div class="note">The score is computed from live data and can move between visits. The fetch time and the evidence hash on this card are the ones behind the number shown.</div>
+<details class="fineprint"><summary>How to read the evidence</summary><div class="fpbody"><div class="fpline"><span>The evidence panel explains the number the room opened with, and it is only there when this build holds the payload behind that number. The fetch time on the card is when that payload was read.</span></div></div></details>
+        </div>
+        <div class="panel" style="margin-top:16px">
+          <h3>What this page does not say</h3>
+          <div class="note" style="margin-top:6px">It does not call the token a scam or safe.</div>
+          <details class="fineprint"><summary>What else it does not do</summary><div class="fpbody"><div class="fpline"><span>It does not rank the token against other tokens, predict a price, or claim to be fresher than the fetch time printed on the card.</span></div></div></details>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- ── PERMANENT ROOM PAGE: /room/<mint>/<room_id> ──────── -->
+  <main id="view-roompage" class="hidden">
+    <div class="masthead">
+      <div class="kicker">Permanent within devnet · read from devnet</div>
+      <h1 class="big" id="rr-title">Room</h1>
+      <p class="sub">Every number on this page names the account and the byte range it came from. <span class="mono" id="rr-mint"></span></p>
+    </div>
+    <div class="grid">
+      <section class="card">
+        <div class="tab"><span>Room</span></div>
+        <div class="exhibit">
+          <div class="inkstrip"><span>Room and verdict, as written on chain</span><span>devnet</span></div>
+          <div id="rr-body" style="margin-top:16px"><div class="note">reading…</div></div>
+        </div>
+      </section>
+      <aside>
+        <div class="panel">
+          <h3>Why this page exists</h3>
+          <div class="note" style="margin-top:6px">A verdict is only worth something if it can be read back later. This page reads the room and its verdict account straight from the cluster and prints the source of every field.</div>
+          <div class="note">If a record does not exist yet, the page says so. It never shows a placeholder record.</div>
+        </div>
+        <div class="panel" style="margin-top:16px">
+          <h3>Dissent</h3>
+          <div class="note" style="margin-top:6px">The record carries each seat's vote and when it was submitted. It does not carry why a player voted that way, so this page never explains a vote on the player's behalf.</div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- ── PLAYER ───────────────────────────────────────────── -->
+  <main id="view-playerpage" class="hidden">
+    <div class="masthead">
+      <div class="kicker">Seats and votes · read from devnet</div>
+      <h1 class="big">Player <em>record</em></h1>
+      <p class="sub">Every seat this address took in the program's room accounts, the vote it cast and when. <span class="mono" id="pp-addr"></span></p>
+      <p class="sub">A record is a timestamp written to a program that has no instruction to change it afterwards, so it shows this key said it before the outcome was known. That is the whole claim, and it holds within devnet: devnet is a test cluster its operators can reset, so the record is durable there, not permanent. It does not pay, it is not a credential anyone recognises, and what it is worth is social, not financial.</p>
+    </div>
+    <div class="grid">
+      <section class="card">
+        <div class="tab"><span>Seats</span></div>
+        <div class="exhibit">
+          <div class="inkstrip"><span>Seats, as written on chain</span><span>devnet</span></div>
+          <div id="pp-body" style="margin-top:16px"><div class="note">reading…</div></div>
+        </div>
+      </section>
+      <aside>
+        <div class="panel">
+          <h3>What this page reads</h3>
+          <div class="note" style="margin-top:6px">A room account carries up to eight seats, and each seat carries the player's key, the vote it cast, and when it was submitted. This page reads those bytes from devnet and prints them. Nothing here is read from anywhere else.</div>
+          <div class="note">A vote is the byte the seat stored. The program does not store a reason, so this page never gives one.</div>
+        </div>
+        <div class="panel" style="margin-top:16px">
+          <h3>What it does not say</h3>
+          <div class="note" style="margin-top:6px">An address is a public key, not a verified person. One person can hold several keys and one key can be shared. Nothing here ranks a player or says a vote was right.</div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- ── LEDGER ───────────────────────────────────────────── -->
+  <main id="view-ledger" class="hidden">
+    <p class="note readonly-note">This page reads and nothing else: it has no write control, and nothing on it asks a wallet to sign. Writing a record is not wired to this page; records are written from a round on the home page, with a devnet wallet.</p>
+    <div class="masthead">
+      <div class="kicker">The ledger</div>
+      <h1 class="big">Payload <em>scores</em></h1>
+      <p class="sub">Ranked by fragility from the evidence payloads this build holds. These are not verdicts: a verdict is what a closed room wrote to chain, and each one is read on its mint's page. Every row prints the age of the payload behind its number.</p>
+      <p class="sub" id="ledger-snapshot">Snapshot this ranking comes from: the payload set this build serves at <span class="mono" id="ledger-snapshot-ts">2026-12-12T02:22:59.228Z (newest payload fetched, 02:22 UTC)</span>, from <span class="mono">/data/tokens.json</span>. Ages are computed in your browser when this page opens; with JavaScript off they read "age at build", which is the age at the moment this page was generated. The Token Check page reads the same payload file this build serves, so its numbers are the same ones this ranking uses. A second difference is real and stays: the panel divides the score components at one moment, and the stored payload was fetched at another, so a share printed from the panel and the ratio stored in the payload can disagree in the last digit. That is the data, not a display bug. The payload set is refreshed when this site is built, not when someone opens it, so a row's age keeps growing while the page stays open; once a payload passes its freshness window the row is labelled stale payload and the fetch time it is measured from is printed on it.</p>
+      <details class="fineprint" style="max-width:560px"><summary>Why partial sits apart</summary><div class="fpbody"><div class="fpline"><span>Partial scores keep their own list, with the empty components printed on the row.</span></div><div class="fpline"><span>Verdicts written on chain are on <a href="/room">the rooms on the docket</a>, not in this list.</span></div></div></details>
+    </div>
+    <div class="two">
+      <div>
+        <div class="h2">Full scores<span>ranked · payload fragility, higher is more fragile</span></div>
+        <div class="cg-attr"><a href="https://www.coingecko.com" target="_blank" rel="noopener" title="CoinGecko"><img src="/img/coingecko-logo.svg" alt="CoinGecko" height="16" width="96"></a><span>Price data provided by CoinGecko</span></div>
+        <div class="list" id="full-list"><div class="row lrow"><div class="rk">01</div>
+      <div><div class="tk"><a href="/check/orcaEKTdK7LKz57vaAYr9QeNsVEPfiu6QeMU1kektZE">ORCA</a> <span class="badge nodraw age-badge" data-ts="2026-12-12T02:22:59.228Z" style="display:none">stale payload</span></div><div class="mono" style="font-size:10.5px;color:var(--caution)">2026-12-12T02:22:59.228Z · <span class="age" data-ts="2026-12-12T02:22:59.228Z">age at build: STALE · 492 MIN OLD</span> · spec-v1.7+frac-depth-buckets+flow1h/2026-12-10</div></div>
+      <div class="prev" title="2026-12-12T01:41:24.959Z · spec-v1.7+frac-depth-buckets+flow1h/2026-12-10"><span class="plabel">previous</span>70.3</div>
+      <div class="sc"><span class="plabel">now</span>70.3</div></div><div class="row lrow"><div class="rk">02</div>
+      <div><div class="tk"><a href="/check/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN">JUP</a> <span class="badge nodraw age-badge" data-ts="2026-12-12T02:21:54.612Z" style="display:none">stale payload</span></div><div class="mono" style="font-size:10.5px;color:var(--caution)">2026-12-12T02:21:54.612Z · <span class="age" data-ts="2026-12-12T02:21:54.612Z">age at build: STALE · 493 MIN OLD</span> · spec-v1.7+frac-depth-buckets+flow1h/2026-12-10</div></div>
+      <div class="prev" title="2026-12-12T01:40:19.785Z · spec-v1.7+frac-depth-buckets+flow1h/2026-12-10"><span class="plabel">previous</span>68.8</div>
+      <div class="sc"><span class="plabel">now</span>68.8</div></div><div class="row lrow"><div class="rk">03</div>
+      <div><div class="tk"><a href="/check/HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3">PYTH</a> <span class="badge nodraw age-badge" data-ts="2026-12-12T02:22:36.880Z" style="display:none">stale payload</span></div><div class="mono" style="font-size:10.5px;color:var(--caution)">2026-12-12T02:22:36.880Z · <span class="age" data-ts="2026-12-12T02:22:36.880Z">age at build: STALE · 493 MIN OLD</span> · spec-v1.7+frac-depth-buckets+flow1h/2026-12-10</div></div>
+      <div class="prev" title="2026-12-12T01:41:02.104Z · spec-v1.7+frac-depth-buckets+flow1h/2026-12-10"><span class="plabel">previous</span>62.5</div>
+      <div class="sc"><span class="plabel">now</span>63.6</div></div><div class="row lrow"><div class="rk">04</div>
+      <div><div class="tk"><a href="/check/jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL">JTO</a> <span class="badge nodraw age-badge" data-ts="2026-12-12T02:22:27.163Z" style="display:none">stale payload</span></div><div class="mono" style="font-size:10.5px;color:var(--caution)">2026-12-12T02:22:27.163Z · <span class="age" data-ts="2026-12-12T02:22:27.163Z">age at build: STALE · 493 MIN OLD</span> · spec-v1.7+frac-depth-buckets+flow1h/2026-12-10</div></div>
+      <div class="prev" title="2026-12-12T01:40:52.255Z · spec-v1.7+frac-depth-buckets+flow1h/2026-12-10"><span class="plabel">previous</span>60.0</div>
+      <div class="sc"><span class="plabel">now</span>63.0</div></div><div class="row lrow"><div class="rk">05</div>
+      <div><div class="tk"><a href="/check/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263">BONK</a> <span class="badge nodraw age-badge" data-ts="2026-12-12T02:22:06.257Z" style="display:none">stale payload</span></div><div class="mono" style="font-size:10.5px;color:var(--caution)">2026-12-12T02:22:06.257Z · <span class="age" data-ts="2026-12-12T02:22:06.257Z">age at build: STALE · 493 MIN OLD</span> · spec-v1.7+frac-depth-buckets+flow1h/2026-12-10</div></div>
+      <div class="prev" title="2026-12-12T01:40:31.223Z · spec-v1.7+frac-depth-buckets+flow1h/2026-12-10"><span class="plabel">previous</span>61.8</div>
+      <div class="sc"><span class="plabel">now</span>61.8</div></div><div class="row lrow"><div class="rk">06</div>
+      <div><div class="tk"><a href="/check/4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R">RAY</a> <span class="badge nodraw age-badge" data-ts="2026-12-12T02:22:14.962Z" style="display:none">stale payload</span></div><div class="mono" style="font-size:10.5px;color:var(--caution)">2026-12-12T02:22:14.962Z · <span class="age" data-ts="2026-12-12T02:22:14.962Z">age at build: STALE · 493 MIN OLD</span> · spec-v1.7+frac-depth-buckets+flow1h/2026-12-10</div></div>
+      <div class="prev" title="2026-12-12T01:40:39.887Z · spec-v1.7+frac-depth-buckets+flow1h/2026-12-10"><span class="plabel">previous</span>61.5</div>
+      <div class="sc"><span class="plabel">now</span>61.5</div></div><div class="row lrow"><div class="rk">07</div>
+      <div><div class="tk"><a href="/check/EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm">WIF</a> <span class="badge nodraw age-badge" data-ts="2026-12-12T02:22:46.966Z" style="display:none">stale payload</span></div><div class="mono" style="font-size:10.5px;color:var(--caution)">2026-12-12T02:22:46.966Z · <span class="age" data-ts="2026-12-12T02:22:46.966Z">age at build: STALE · 493 MIN OLD</span> · spec-v1.7+frac-depth-buckets+flow1h/2026-12-10</div></div>
+      <div class="prev" title="2026-12-12T01:41:12.457Z · spec-v1.7+frac-depth-buckets+flow1h/2026-12-10"><span class="plabel">previous</span>55.2</div>
+      <div class="sc"><span class="plabel">now</span>55.2</div></div></div>
+      </div>
+      <div>
+        <div class="h2">Partial, not ranked<span>a missing component is null, never zero</span></div>
+        <div class="list partiallist" id="partial-list"><div class="row"><div class="rk">—</div><div><div class="tk">none this window</div><div class="mono" style="font-size:10.5px;color:#9A9385">every score computed here is full</div></div><div class="sc">—</div></div></div>
+      </div>
+        <div class="note" id="partial-note">A partial score keeps its number and its empty components. It is never sorted against a full score.</div>
+    </div>
+  </main>
+
+  <!-- ── READER ───────────────────────────────────────────── -->
+  <main id="view-reader" class="hidden">
+    <p class="note readonly-note">This page reads and nothing else: it has no write control, and nothing on it asks a wallet to sign. Writing a record is not wired to this page; records are written from a round on the home page, with a devnet wallet.</p>
+    <div class="masthead">
+      <div class="kicker">Reader</div>
+      <h1 class="big">How the score is <em>read</em></h1>
+      <p class="sub">The same rule set the card prints, one field per row. One rule set, named twice: the program stores version byte <span class="mono">1</span> in each verdict account, and the payloads this build serves carry <span class="mono">spec-v1.7+frac-depth-buckets+flow1h/2026-12-10</span>. This page and the card print the payload's own string, so no page invents a second label.</p>
+    </div>
+    <section class="card" style="margin-top:22px">
+      <div class="tab"><span>Fields</span></div>
+      <div class="exhibit">
+        <div class="inkstrip"><span>Score fields</span><span id="reader-ruleset">rule set spec-v1.7+frac-depth-buckets+flow1h/2026-12-10 · program version byte 1</span></div>
+        <table class="sourcetable ftable">
+          <thead><tr><th>Field</th><th>What it reads</th><th>Weight</th><th></th></tr></thead>
+          <tbody>
+            <tr data-q="depth"><td>Depth</td><td>USD needed to move the price down 30 percent, summed over the top three pools.</td><td class="mono">0.50</td><td><button class="qbtn" aria-expanded="false">?</button></td></tr>
+            <tr class="qrow hidden"><td colspan="4">Mapped to nine buckets from 1.00 below $0.00025 of market cap down to 0.00 at $0.10 and above. An upper bound: selling across pools costs more than one pool.</td></tr>
+            <tr data-q="conc"><td>Concentration</td><td>Top-10 holder share, pool and burn accounts excluded.</td><td class="mono">0.25</td><td><button class="qbtn" aria-expanded="false">?</button></td></tr>
+            <tr class="qrow hidden"><td colspan="4">Pool and burn addresses are removed before the share is computed, so a liquidity pool cannot look like a whale.</td></tr>
+            <tr data-q="auth"><td>Authority</td><td>Live mint authority scores 1, revoked scores 0.</td><td class="mono">0.15</td><td><button class="qbtn" aria-expanded="false">?</button></td></tr>
+            <tr class="qrow hidden"><td colspan="4">Read with getParsedAccountInfo on the mint account. If the read fails, the field says it did not complete rather than assuming safe.</td></tr>
+            <tr data-q="flow"><td>Flow</td><td>Sells against buys over a one-hour window.</td><td class="mono">0.10</td><td><button class="qbtn" aria-expanded="false">?</button></td></tr>
+            <tr class="qrow hidden"><td colspan="4">The five-minute window on the card is context. It is printed beside the one-hour window and does not enter the score.</td></tr>
+            <tr data-q="partial"><td>Partial score</td><td>An empty component makes the score partial, and partial is never ranked.</td><td class="mono">rule</td><td><button class="qbtn" aria-expanded="false">?</button></td></tr>
+            <tr class="qrow hidden"><td colspan="4">The card prints which component is empty and why. Nothing is renormalised to hide a gap.</td></tr>
+            <tr data-q="zero"><td>Zero sentinel</td><td>A stored 0 or 0xFFFF means unavailable at open, not zero fragility.</td><td class="mono">rule</td><td><button class="qbtn" aria-expanded="false">?</button></td></tr>
+            <tr class="qrow hidden"><td colspan="4">Any value outside 0 to 1000 is reported as an invalid score, with the stored value shown as it is.</td></tr>
+            <tr data-q="fees"><td>Fees</td><td>Each venue's own table or pool account, never a venue default.</td><td class="mono">source</td><td><button class="qbtn" aria-expanded="false">?</button></td></tr>
+            <tr class="qrow hidden"><td colspan="4">pump.fun bonding curve 125 bps. Orca read per pool at offset 45 of the whirlpool account. PumpSwap is tiered and excluded as dynamic_fee rather than printed as a constant.</td></tr>
+            <tr data-q="draw"><td>Draw proof</td><td>Drawn only when the proof hash is set; otherwise case not drawn.</td><td class="mono">rule</td><td><button class="qbtn" aria-expanded="false">?</button></td></tr>
+            <tr class="qrow hidden"><td colspan="4">The proof hash does not bind a mint or a case id, so the label says the nonce was recorded, not that a verifiable draw happened.</td></tr>
+          </tbody>
+        </table>
+        <div class="note">Payload, evidence hash and fetch time sit on the card itself.</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ── HOW TO PLAY ──────────────────────────────────────── -->
+  <main id="view-how" class="hidden">
+    <p class="note readonly-note">This page reads and nothing else: it has no write control, and nothing on it asks a wallet to sign. Writing a record is not wired to this page; records are written from a round on the home page, with a devnet wallet.</p>
+    <div class="masthead">
+      <div class="kicker">How to play</div>
+      <h1 class="big">Rug or <em>real</em></h1>
+      <p class="sub">You are the tribunal.</p>
+      <p class="sub" id="how-need">Reading this page needs nothing. Writing a record needs a Solana wallet on devnet: <a href="https://phantom.com/download" target="_blank" rel="noopener">Phantom</a> or <a href="https://solflare.com/download" target="_blank" rel="noopener">Solflare</a>, or any wallet that can sign on devnet.</p>
+    </div>
+    <div class="howclaim">
+      <strong>How to weigh the five facts</strong>
+      <p>Read them in this order. <b>Exit depth</b> first: how much value a holder can take out before the price falls 30 percent, because that is what a rush for the door costs. Then <b>holder concentration</b>: the share the top ten wallets hold, with pools and burn addresses taken out. Then <b>mint authority</b>: a live authority can print more, a revoked one cannot. Then <b>one-hour flow</b>: sells against buys over the hour, which is context and not the score. The fragility number is a reading of the exit side, not a verdict. <b>Your Rug or Real call is what gets written</b> to the record; the score is never recorded as a judgement, and no screen here treats it as one.</p>
+    </div>
+    <div class="howgrid">
+      <section class="howcard">
+        <div class="card">
+          <div class="tab"><span>Exhibit A</span></div>
+          <div class="exhibit">
+            <div class="inkstrip"><span class="pin">1</span><span>Case file · token under ruling</span><span class="clockcell"><span>54s</span><span class="pin">2</span></span></div>
+            <div class="eyebrow">single holder over 15% · top 10 hold 64.7%</div>
+            <h1 class="token">JUP</h1>
+            <div class="mint">JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN</div>
+            <table class="sourcetable howfields">
+              <tbody>
+                <tr><td>Depth</td><td>$198,282 to move it down 30%</td><td class="mono">0.95</td></tr>
+                <tr><td>Concentration</td><td>top 10 hold 64.7%</td><td class="mono">0.85</td></tr>
+                <tr><td>Flow · 1h</td><td>128 buys / 83 sells</td><td class="mono">—</td></tr>
+                
+                <tr><td>Fragility</td><td>rule set spec-v1.7+frac-depth-buckets+flow1h/2026-12-10 · illustration, not a capture</td><td class="mono">68.8 <span class="badge nodraw">partial</span></td></tr>
+              </tbody>
+            </table>
+            <div class="rulingwrap"><span class="pin">3</span><div class="ruling"><button class="btn rug" disabled>Rug</button><button class="btn real" disabled>Real</button></div></div>
+            <div class="note" style="margin-top:6px;font-size:12px;opacity:.75"><strong>Example card.</strong> The figures on this card are an illustration, not a live read. The Rug and Real buttons here are a picture of step 3, not controls. Nothing on this page signs, and no case is open on it. One field is empty on this card, so the number is marked partial, the way the ledger marks a partial score: an empty component keeps a score off the ranked list.</div>
+          </div>
+        </div>
+      </section>
+      <ol class="steps howsteps">
+        <li><b>1</b><span>One card opens: one token, five evidence fields.</span></li>
+        <li><b>2</b><span>Sixty seconds of chain time, printed on the card.</span></li>
+        <li><b>3</b><span>Two buttons. Rug or Real. The record reads back.</span></li>
+      </ol>
+    </div>
+    <div class="howstrip">
+      <figure class="hframe">
+        <div class="cap">1 · card opens</div>
+        <div class="hmini">
+          <div class="hbar"><i style="width:82%"></i></div>
+          <div class="hbar"><i style="width:35%"></i></div>
+          <div class="hbar"><i style="width:100%"></i></div>
+          <div class="hscore">68.8</div>
+        </div>
+      </figure>
+      <figure class="hframe">
+        <div class="cap">2 · clock</div>
+        <div class="hmini hclock"><div class="timer">54</div><div class="drain"><i style="width:90%"></i></div><div class="closing">closing</div></div>
+      </figure>
+      <figure class="hframe">
+        <div class="cap">3 · ruling</div>
+        <div class="hmini hverdict"><div class="hstamp">RUG</div><div class="kv"><span>2 rug · 1 real</span><span>3333</span></div></div>
+      </figure>
+    </div>
+    <div class="howclaim" id="how-notclaim">
+      <strong>What this build does not claim</strong>
+      <p><b>Fairness.</b> <span id="how-fairness"></span></p>
+      <p><b>Return path.</b> <span id="how-return"></span></p>
+    </div>
+    <details class="fineprint">
+      <summary>The fine print</summary>
+      <div class="fpbody">
+        <div class="fpline"><b>Score</b><span>0 to 100, higher is easier to break; it reads the exit side only. A low number does not mean the token is good.</span></div>
+        <div class="fpline"><b>Live data</b><span>The score can move between visits; every card prints its fetch time and evidence hash.</span></div>
+        <div class="fpline"><b>On chain</b><span class="mono">Bf7XB2MBKSEDGVJhs5P5orAiTQRw2twAPuH3r5Q48Mni</span></div>
+        <div class="fpline"><b>It never</b><span>calls a token a scam · prints a number it did not compute · ranks a partial score · describes an undrawn room as drawn · hides a simulated seat · promises a daily room or protection.</span></div>
+        <div class="fpline"><b>Disclaimer</b><span id="how-disclaimer"></span></div>
+      </div>
+    </details>
+  </main>
+  <footer class="foot"><span>Trutinar · devnet build · no mainnet, no real money</span></footer>
+</div>
+<script type="module" src="/app.js"></script>
+</body>
+</html>
