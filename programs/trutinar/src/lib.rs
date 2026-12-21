@@ -847,6 +847,7 @@ pub mod trutinar {
 
     /// Ask the ER to commit the room back to the base layer. Sent to the ER.
     pub fn commit_room(ctx: Context<MagicRoom>) -> Result<()> {
+        require_holds_room(&ctx.accounts.room.to_account_info(), &ctx.accounts.payer.key())?;
         schedule(MAGIC_SCHEDULE_COMMIT, ctx.accounts.payer.to_account_info(), ctx.accounts.room.to_account_info(), ctx.accounts.magic_context.to_account_info(), ctx.accounts.magic_program.to_account_info())
     }
 
@@ -854,6 +855,10 @@ pub mod trutinar {
     /// the intent bundle the current ER SDK builds (`ScheduleIntentBundle`).
     /// The old `ScheduleCommitAndUndelegate` variant lands but is not processed.
     pub fn undelegate_room(ctx: Context<MagicRoom>) -> Result<()> {
+        // Same rule as every other instruction that acts on a room: the host or a seated player.
+        // Without it anyone could hand a room back in the middle of its sixty-second window and
+        // end a round that two players were in the middle of.
+        require_holds_room(&ctx.accounts.room.to_account_info(), &ctx.accounts.payer.key())?;
         schedule_intent_bundle(
             ctx.accounts.payer.to_account_info(),
             ctx.accounts.room.to_account_info(),
@@ -960,6 +965,17 @@ fn room_seats_taken(data: &[u8]) -> u32 {
         }
     }
     n
+}
+
+/// The same rule as holds_room, for an account this program does not own: on the rollup the room
+/// belongs to the delegation program, so it arrives unchecked and its bytes are the only evidence of
+/// who may act on it.
+fn require_holds_room(room_info: &anchor_lang::prelude::AccountInfo, who: &Pubkey) -> Result<()> {
+    let data = room_info.try_borrow_data()?;
+    require!(data.len() == Room::SPACE, TrutinarError::Unauthorized);
+    require!(&data[..8] == Room::DISCRIMINATOR, TrutinarError::Unauthorized);
+    require!(holds_room(&data, who), TrutinarError::Unauthorized);
+    Ok(())
 }
 
 fn holds_room(data: &[u8], who: &Pubkey) -> bool {

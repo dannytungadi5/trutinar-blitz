@@ -92,11 +92,19 @@ function rememberAddress(address) {
 }
 
 function secretBytes(env) {
-  const raw = env.DRIP_FUNDER_SECRET;
+  const raw = (env.DRIP_FUNDER_SECRET || "").trim();
   if (!raw) throw new Error("DRIP_FUNDER_SECRET is not set");
-  const arr = JSON.parse(raw);
-  if (!Array.isArray(arr) || arr.length !== 64) throw new Error("DRIP_FUNDER_SECRET is not a 64-byte key");
-  return Uint8Array.from(arr);
+  // Two shapes, both documented in .env.example: the 64-number JSON array solana-keygen writes, and
+  // the base58 string most wallets copy. Only the array was accepted before, so a base58 value failed
+  // with a JSON parse error instead of a sentence about the key.
+  if (raw.startsWith("[")) {
+    const arr = JSON.parse(raw);
+    if (!Array.isArray(arr) || arr.length !== 64) throw new Error("DRIP_FUNDER_SECRET is not a 64-byte key");
+    return Uint8Array.from(arr);
+  }
+  const bytes = b58decode(raw);
+  if (!bytes || bytes.length !== 64) throw new Error("DRIP_FUNDER_SECRET is not a 64-byte key");
+  return Uint8Array.from(bytes);
 }
 
 async function ipHashOf(request, env) {
