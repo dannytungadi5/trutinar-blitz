@@ -1217,11 +1217,21 @@ export async function roomSnapshot(mint, roomId) {
   // Reading the base account of a delegated room is what made every rollup write fail with 0xbba.
   const owner = await roomOwnerOnBase(mint, roomId);
   const c = new Connection(owner === DELEGATION_PROGRAM ? ER_RPC : RPC, CONN_OPTS);
-  let info = await c.getAccountInfo(room);
-  if (!info && owner === DELEGATION_PROGRAM) {
-    // The rollup can take a moment to hold the clone after the hand-off.
-    for (let i = 0; i < 6 && !info; i++) { await wait(500); info = await c.getAccountInfo(room); }
+  // One read is not a read: the rollup proxy in front of this route answers 401 or 429 under load
+  // (seen on 21 Dec, mid-round), and a thrown read there used to end a player's round with "the
+  // round did not go through" when the room was perfectly joinable a second later. Four tries,
+  // 400 ms apart, on the same read; a read that still fails is reported as the failure it is.
+  let info = null;
+  let lastErr = null;
+  for (let i = 0; i < 4; i++) {
+    try { info = await c.getAccountInfo(room); lastErr = null; } catch (e) { lastErr = e; info = null; }
+    if (info) break;
+    if (i === 3) break;
+    if (!lastErr && owner !== DELEGATION_PROGRAM) break;
+    // The rollup can also take a moment to hold the clone after the hand-off.
+    await wait(400);
   }
+  if (lastErr && !info) throw lastErr;
   if (!info) return null;
   const b = info.data.subarray(8);
   const dv = new DataView(b.buffer, b.byteOffset, b.byteLength);
