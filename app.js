@@ -452,7 +452,7 @@ async function paintFunding() {
   const sol = (lamports / 1e9).toFixed(4);
   const cost = (wallet.ASSET_COST_LAMPORTS / 1e9).toFixed(4);
   box.classList.remove("hidden");
-  box.innerHTML = `<strong>This wallet holds ${sol} devnet SOL.</strong> Writing a record costs about ${cost} SOL plus a fee, so it cannot write one yet. <a href="#" id="wfund-go">Ask this site for 0.03 devnet SOL</a>. The drip sends 0.03 SOL, once per address ever, and at most three addresses per network per day. It is devnet: nothing here is real money, and nothing is charged for playing.`;
+  box.innerHTML = `<strong>This wallet holds ${sol} devnet SOL.</strong> Writing a record costs about ${cost} SOL plus a fee, so it cannot write one yet. <a href="#" id="wfund-go">Ask this site for 0.03 devnet SOL</a>. The drip sends 0.03 SOL, once per address ever, and at most three addresses per network per day. It is devnet: nothing here is real money, and nothing is charged for playing. The transaction carries one public memo: a hash derived from the network address the request came from, the amount, and the wallet it paid. The hash is not reversible and names no person, but it is written to devnet and stays on chain as long as devnet does, which is how the per-network daily limit is counted.`;
   const go = $("wfund-go");
   if (go) go.onclick = async (ev) => {
     ev.preventDefault();
@@ -1138,8 +1138,12 @@ async function wireWallet(t, verdict) {
             fragilityAtOpen: t.fragility === null ? 0 : t.fragility * 10,
             evidenceHash: t.evidence_hash || "",
             onStatus: (text) => {
+              // The layer is a fact about the chain, not about what one page happened to print.
+              // Each page reads the room's owner and the two screens then agree; before this, the
+              // host said "Ephemeral Rollup" and the second seat said "base layer" in the same round.
               if (/stayed on the base layer/i.test(text)) state.roundLayer = "base";
               else if (/belongs to the rollup|hand the room to the rollup/i.test(text)) state.roundLayer = "rollup";
+              wallet.layerOf(t.mint, shared.roomId).then((l) => { if (l) state.roundLayer = l; }).catch(() => {});
               setWriteStatus(text);
               if (/^sign:/.test(text)) btn.textContent = "signing in your wallet\u2026";
               // A phase line replaces the panel with the state the round is in. This is the line
@@ -1200,16 +1204,26 @@ async function wireWallet(t, verdict) {
           // 12 Dec this path told a player the round "did not go through" while its record was
           // already on chain. The chain is asked before the page says anything about the outcome.
           const why = e && e.message ? e.message : String(e);
+          // Two pages close the same room at the same second. One of them is refused, and the
+          // record the other one writes lands a moment later, so a single read here says "nothing"
+          // about a round that worked. On 22 Dec the second seat's screen ended on "the cluster
+          // refused it" while the record was on chain two seconds later. Wait for it, then say what
+          // happened instead of reporting a refusal as that player's failure.
           let seenHere = null;
-          try {
-            seenHere = await wallet.recordOutcome({ mint: t.mint, roomId: shared.roomId, player: wallet.connectedAddress() });
-          } catch (_) { seenHere = null; }
+          for (let i = 0; i < 12; i++) {
+            try {
+              seenHere = await wallet.recordOutcome({ mint: t.mint, roomId: shared.roomId, player: wallet.connectedAddress() });
+            } catch (_) { seenHere = null; }
+            if (seenHere && seenHere.state === "landed") break;
+            await new Promise((r) => setTimeout(r, 2000));
+          }
           if (seenHere && seenHere.state === "landed") {
             writeStarted = false;
             btn.disabled = true;
             btn.textContent = "Record written";
             setWriteStatus("record written");
-            setWriteMsg(`<strong>The record for room ${esc(String(shared.roomId))} is on chain.</strong> This page stopped with "${esc(why)}" before it could report that itself, so it read the room and the record back from devnet: the record exists at <span class="mono">${esc(String(seenHere.verdict).slice(0, 8))}\u2026${esc(String(seenHere.verdict).slice(-6))}</span>. Nothing else was signed, and no practice record was written.`);
+            const refused = /refused|custom program error|simulation failed/i.test(why);
+            setWriteMsg(`<strong>The round is closed and its record is on chain${refused ? ", written by the other seat" : ""}.</strong> ${refused ? "This page's own close was refused because the other seat had already closed the room, which is the outcome the round wanted: nothing is wrong with your ruling, and nothing you did failed." : `This page stopped with "${esc(why)}" before it could report that itself.`} The record is at <span class="mono">${esc(String(seenHere.verdict).slice(0, 8))}\u2026${esc(String(seenHere.verdict).slice(-6))}</span>, and the round page for room ${esc(String(shared.roomId))} shows it.`);
             return;
           }
           // The room is closed and its rulings are on it, but the record is not written: the close
@@ -1523,7 +1537,7 @@ function renderVerdict(verdict) {
   $("v-safe").textContent = isRug
     ? `The screen flagged this token on public data: fragility ${t.fragility === null ? "not available" : t.fragility.toFixed(1)}${t.partial ? " (partial)" : ""}. Your ruling is one assessment from that data, recorded on chain with the evidence hash.`
     : `Fragility ${t.fragility === null ? "not available" : t.fragility.toFixed(1)}${t.partial ? " (partial)" : ""}, no decisive flag. Your ruling is one assessment from public data, and closing the round signs it to a record on devnet from your wallet.`;
-  $("v-links").innerHTML = `Explorer: <a class="mono" href="${EXPLORER(PROGRAM)}" target="_blank" rel="noopener">program 98zjy28…Vqzys on devnet</a> · evidence hash <span class="mono">${esc(t.evidence_hash).slice(0, 14)}…</span>`;
+  $("v-links").innerHTML = `Explorer: <a class="mono" href="${EXPLORER(PROGRAM)}" target="_blank" rel="noopener">program ${PROGRAM.slice(0, 7)}…${PROGRAM.slice(-6)} on devnet</a> · evidence hash <span class="mono">${esc(t.evidence_hash).slice(0, 14)}…</span>`;
   $("v-disclaimer").textContent = DISCLAIMER;
   $("v-attrib").textContent =
     `The ruling is the player's and signed by their wallet. The flags are the screen's, from rule set ${ruleSetLabel(t.rule_set_version)} over CoinGecko, DexScreener, RugCheck and RPC data.`;

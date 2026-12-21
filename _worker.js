@@ -199,6 +199,18 @@ export default {
         await cardMeta(player[1], "player", `Player ${player[1].slice(0, 4)}…${player[1].slice(-4)} — Trutinar`, "Every seat this devnet key has taken, with the vote and the time.")
       );
     }
+    // An allowlist, not a denylist: a path is published only if it names a directory this site is
+    // made of, or a file at the root with an extension a page can use. Everything else answers 404,
+    // including the build and test trees that used to be served with their internal paths and key
+    // file names in them. A file has to be named here to be public.
+    const PUBLIC_DIRS = ["/room/", "/check/", "/player/", "/ledger/", "/record/", "/replay/", "/proof/", "/er/", "/how/", "/collection/", "/data/", "/badge/", "/fonts/", "/img/", "/vendor/", "/docs/", "/pin/", "/verdict/", "/reader/", "/outcomes/", "/wallets/"];
+    const ROOT_FILE = /^\/[A-Za-z0-9._-]+\.(?:html|js|mjs|css|svg|png|jpg|jpeg|webp|ico|txt|json|xml|webmanifest)$/;
+    const path = url.pathname;
+    const isPublic =
+      path === "/" ||
+      ROOT_FILE.test(path) ||
+      PUBLIC_DIRS.some((d) => path.startsWith(d));
+    if (!isPublic) return notFound();
     const res = await env.ASSETS.fetch(request);
     // A mint with no prerendered page gets the same live page as the ones that have one.
     const check = url.pathname.match(/^\/check\/([^/]+)\/?$/);

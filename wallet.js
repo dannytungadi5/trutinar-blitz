@@ -1063,6 +1063,21 @@ export async function writeRecordOnly({ mint, roomId, onStatus }) {
   return { alreadyWritten: false, recSig, verdictAddress: verdictPda.toBase58(), room: room.toBase58() };
 }
 
+/**
+ * Which layer owns the room right now: "rollup" while the delegation program owns it on the base
+ * layer, "base" once it has been handed back. Both pages read this, so the two screens cannot
+ * disagree about the layer in the same round.
+ */
+export async function layerOf(mint, roomId) {
+  try {
+    const owner = await roomOwnerOnBase(mint, roomId);
+    if (!owner) return null;
+    return owner === DELEGATION_PROGRAM ? "rollup" : "base";
+  } catch (_) {
+    return null;
+  }
+}
+
 /** Close the room on the rollup, hand it back, and write the record on the base layer. */
 async function closeOnRollupThenRecord({ room, me, verdictPda, frag, hash, mint, roomId, say }) {
   const { Connection, PublicKey, SystemProgram } = await web3();

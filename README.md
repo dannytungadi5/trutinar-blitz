@@ -11,6 +11,10 @@ The product in this repository was built in December 2026, between 10 and 12 Dec
 work, the Ephemeral Rollup path and the program it deploys were built on 21 December, and that is
 the build this README describes where the two differ.
 
+## Who can change the program
+
+The program is upgradeable. Its upgrade authority is `HznYHV9MtZ78wwKFeZwcyABkewMSYp5r5BDNqYYiTdzU`, the same key that hosts the round, and that key can replace the deployed logic at any time. Nothing here claims the logic is immutable. What is fixed is the record: a verdict account is written once, by the program as it was deployed at that moment, and its bytes do not change afterwards. When this README says "the program" it means the version deployed at the time the record was written, and the program address and the record's own contents are what you check it against.
+
 ## How Solana is used
 
 **The program.** One Anchor program on devnet,

@@ -114,7 +114,7 @@ export function payloadCardHTML(t) {
         `<div class="field"><div class="num">${f.n}</div><div><div class="label">${f.label}</div><div class="value">${f.value}</div><div class="src">${f.src}</div></div><div class="chip ${f.chip[0]}">${f.chip[1]}</div></div>`
     )
     .join("");
-  return `<div class="strip"><span>Case &middot; token on the table</span><span>devnet</span></div>
+  return `<div class="strip"><span>Case &middot; token on the table</span><span>mint and pool facts: mainnet &middot; record: devnet</span></div>
 <div class="sym">${esc(symOf(t))}</div>
 <div class="mint">${esc(t.mint.slice(0, 7))}…${esc(t.mint.slice(-6))}</div>
 <div class="rechead">${partial ? "partial score" : "five fields complete"} <span class="badge ${
