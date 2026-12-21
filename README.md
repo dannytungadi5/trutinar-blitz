@@ -48,27 +48,14 @@ list of seven mints by the hour number, and the page prints that derivation so i
 without trusting us. A room that never drew records `draw_nonce = 0`, and the room page says the
 case was not drawn.
 
-**The Ephemeral Rollup.** A room can be handed to a MagicBlock Ephemeral Rollup and written there.
-One room was taken through the whole path, and every step landed:
+**The Ephemeral Rollup.** A live room runs on a MagicBlock Ephemeral Rollup: both rulings and the
+close are rollup transactions, the room is then committed and handed back to this program, and the
+record is written on Solana from the state the rollup wrote. `/er/` shows one such round step by
+step, with the base-layer transactions as explorer links and the rollup transactions as plain text
+(no public explorer indexes them).
 
-- open, seat and start, on devnet `5DKBfujoDCd2AA2UWx4qtkvAdnSiTQH9VDhsaoqiQEHkAyhV9Wyj7LD7EgFDxAEYKxV3gm6jbauEjzT8YmbYCjy2`
-- prepare the delegation, on devnet `3vevJyc3eiWGG5fQfjtF9xABw6KjgFayTDqjUZBa8PPLwKZHoNJmCPgXvyTw2LSBiZJKzhP9JhHbEvWaPnmSDDU9`
-- hand the room to the delegation program, on devnet `4TsgSLLupwNVFx3Y7rn9jroWczMBKKy5vWXHGVJhDJzq9S3hei3dPV5M7wnUJKevuSvhVmt3DH4EwZz6kaaZ3xop`
-- delegate, on devnet `3Z3LYWM6ZyuDzGQeWfuRUQEakdMSfPenJpAnjD7vjtJAcjaZZ1NBJMeK9N4u8sPka6XmSd2WCE5zexw6oejpig8W`
-- the vote, on the rollup `3Y4RXVmdWj49hAX336NsSeKAYnmwWyWs1AYJ7LfzgAYXZUyNmXw3p92mohoav6Nhu6EuibUYydTyY4UPmKNHsoAQ`
-- the close, on the rollup `2h3zwxuMhhapjMgWvTKmhy4XLtfR4zpvbQ7EqtCKDM1cygz7p8gNvfX33Bnt4xYdhezUDEURWXGRssW2T6JYG42x`
-- the commit scheduled, on the rollup `7jyQebn4PGXRrP3zBGp7nF1xmqRQa2YJ3cuDMG8CfAjwhVpqEToRPb1sUpUwvEc1PXLAxuZXTZee4TwiiiHTy8d`
-- the commit landing, on devnet `JmuP2tUskPW53a2hniXfZ8ABgNb4upCswAgoDjYZCfA9cEJCvB2sJNJoMg6iNSedpkHpeH55WLtTKBo8u5F3juc`, slot 532110984
-
-After the commit the base-layer account holds the closed room: state 2, the window the rollup
-wrote, and the seat that voted. The commit's account keys carry the room and the delegation
-program `DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh`, and the delegation program ran inside it
-without error. The room is still owned by the delegation program, because a commit writes the
-state back and leaves ownership where it is; only undelegation moves ownership.
-
-The commit above is the one that settled this room: the delegation program ran inside it without
-error, and the base-layer account holds the closed state. `/er/` prints that same transaction, so
-the page and this paragraph read one run.
+The first build could not do this, and the reason was structural rather than a bug in the flow. The
+next section says what was missing and what was added.
 
 **What the rollup could not do in the first build, and what changed.** `record_result`, the
 instruction that writes the verdict account, cannot run on the rollup: it creates a new account,
