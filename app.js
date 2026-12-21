@@ -838,7 +838,9 @@ function renderPhase() {
   setWriteStatus(panel.status);
   setWriteMsg(panel.html);
   const wb = $("h-wconnect");
-  if (wb) { wb.textContent = panel.button; wb.disabled = true; wb.onclick = null; }
+  // Disabled already stops the click. The handler is kept, because a later state that re-enables
+  // this control must not leave it looking live with nothing attached.
+  if (wb) { wb.textContent = panel.button; wb.disabled = true; }
 }
 function paintPhase(next) {
   phaseState = { ...phaseState, ...next };
@@ -875,7 +877,6 @@ function paintWaiting({ seats, cap, roomId }) {
     // for one; this button states the fact and stays out of the way.
     wb.textContent = "Waiting for the second seat";
     wb.disabled = true;
-    wb.onclick = null;
   }
   if (waitPainted === seats && waitTimer) return;
   waitPainted = seats;
@@ -1098,6 +1099,11 @@ async function wireWallet(t, verdict) {
       // record it got, so nothing here can leave a visitor with a broken round.
       if (state.shared) {
         const shared = state.shared;
+        // The pick panel was written when the page may still have been describing a solo room, and
+        // nothing repainted it after the join. Clear it here, so the public round's own states are
+        // the only thing on the panel and the header cannot say public while the panel says practice.
+        setWriteStatus("not written yet");
+        setWriteMsg("");
         waitAbort = { aborted: false };
         wantSolo = false;
         rememberWait({ roomId: shared.roomId, mint: t.mint, at: Date.now() });
@@ -1281,6 +1287,8 @@ async function wireWallet(t, verdict) {
   const writeLabel = isSolo ? "Write the practice record with this wallet" : "Write the record with this wallet";
   btn.textContent = wallet.connectedAddress() ? writeLabel : "Connect a devnet wallet";
   btn.onclick = go;
+  // Kept so a later state can re-enable this control without losing what it does.
+  btn.__write = go;
 }
 
 /* The moment after a pick, made unmistakable. The pick is local; the write is the next action and
@@ -1291,7 +1299,7 @@ function paintPickNextStep(t, isRug) {
   const wb = $("h-wconnect");
   if (wb) {
     wb.classList.add("nextstep");
-    if (connected) { wb.textContent = `Write your ${word} ruling with this wallet`; wb.disabled = false; }
+    if (connected) { wb.textContent = `Write your ${word} ruling with this wallet`; wb.disabled = false; if (wb.__write) wb.onclick = wb.__write; }
   }
   const age = ageLine(t.fetched_at);
   const next = connected
