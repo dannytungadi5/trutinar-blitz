@@ -41,11 +41,13 @@
           <span class="hval">signed, and readable by anyone</span>
         </li>
       </ul>
-      <div class="herocta hero-in" style="--d:360ms"><button class="btn" id="go1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12h12"/><path d="M11.5 7.5l4.5 4.5-4.5 4.5"/><path d="M20 5.5v13"/></svg><span id="go1-label">Connect your wallet</span></button><button class="btn practice" id="go-practice"><span>Play a practice round in this browser</span><span class="hint">nothing written to devnet &middot; no wallet</span></button><button class="more" id="go-public" style="display:none;margin-left:12px">Join the hour's public round</button></div>
-      <p class="heromicro hero-in walletneed" id="h-needs" style="--d:330ms">Writing a record needs a Solana wallet on devnet: Phantom or Solflare, or any wallet that can sign on devnet. No email, no signup. This runs on Solana devnet with test funds: nothing you do here touches real money.</p>
+      <div class="herocta hero-in" style="--d:360ms"><button class="btn" id="go-practice"><span>Play a practice round now</span><span class="hint">no wallet &middot; nothing written to devnet</span></button><button class="btn practice" id="go1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12h12"/><path d="M11.5 7.5l4.5 4.5-4.5 4.5"/><path d="M20 5.5v13"/></svg><span id="go1-label">Play the public round</span></button><button class="more" id="go-public" style="display:none;margin-left:12px">Join the hour's public round</button></div>
+      <p class="heromicro hero-in walletneed" id="h-needs" style="--d:330ms">Two different doors. <strong>Practice</strong> needs no wallet and writes nothing to devnet: it is the round, played for the feel of it. <strong>The public round</strong> needs a devnet wallet (Phantom or Solflare, no email, no signup) and a second seat, and it is the one that writes a record on chain. Test funds only: nothing here touches real money.</p>
       <p class="heroin hero-in" id="case-now" style="--d:400ms"></p>
       <p class="heroin hero-in" id="round-when" style="--d:420ms"></p>
-      <p class="heromicro hero-in" id="h-pre" style="--d:430ms">Connect your wallet first. If there is none, the page will say so before the round, not after.</p>
+      <p class="heromicro hero-in" id="h-pre" style="--d:430ms">Practice starts immediately and asks for nothing. The public round asks for a devnet wallet before it starts, not after.</p>
+      <p class="heromicro hero-in" id="h-snapshot" style="--d:440ms"></p>
+      <div class="note hero-in" id="h-magicblock" style="--d:450ms;max-width:760px"><strong>What MagicBlock adds here, and where you can see it.</strong> Opening a room, taking a seat and writing the record happen on Solana devnet. The two rulings and the close happen on a MagicBlock <em>Ephemeral Rollup</em> (validator <span class="mono">MAS1Dt9qreoRMQ14YQuhg8UTZMMzDdKhmkZMECCzk57</span>), and the room is handed back to devnet before the record is written from it. See <a href="/er/">a round that ran on the rollup, step by step</a> and <a href="/proof/">every claim with the chain behind it</a>. This is the <strong>Blitz build on devnet</strong>; the program it deploys is <span class="mono">Bf7XB2MBKSEDGVJhs5P5orAiTQRw2twAPuH3r5Q48Mni</span>.</div>
     </section>
     <div class="grid step hidden" id="step2">
       <div class="col">

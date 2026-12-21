@@ -30,6 +30,10 @@
   <h1>Proof</h1>
   <p class="pf-lead">One row per claim this product makes, and the account or transaction behind it. Nothing here is a promise about the future: each row is something you can open right now on devnet, including the row where we do not do the thing.</p>
 
+  <div class="note" style="max-width:900px;margin:18px 0 6px">
+    <strong>Which program each row belongs to.</strong> This build deploys <span class="mono">Bf7XB2MBKSEDGVJhs5P5orAiTQRw2twAPuH3r5Q48Mni</span> (created on devnet on 21 December 2026), and the run it made is room <span class="mono">6kQp4FPViAcsYEP53dXN43VTbUoVrsWPRFtdRBdZGkY4</span> with its verdict <span class="mono">D6cpLuRWbMz3AfG73maNWAkSSoQgTiDSJZJBsx2tJaP4</span> and its record transaction <a href="https://explorer.solana.com/tx/KLzo6MCzHbopqL8Nqe2bhpcWJ3ZJ26CvbxSMULzjtKGd2vGqpX1En2s51Sjhzzq1SS5eFdj3uCxttomtRETVEeu?cluster=devnet">KLzo6MCz...</a>.<br>
+    Rows marked <em>earlier build</em> belong to the program this product ran on before the Blitz work, <span class="mono">98zjy28piQGP7cZqgZqoS3s6WaM1xyLwGryGUAbVqzys</span> (11 December 2026). Its verdict accounts are 304 bytes in an older layout, not the 228 bytes this build writes, and its records were made by the 12 December build. They are kept as evidence of what that build did, and they are not records this program wrote.
+  </div>
   <table class="pft">
     <thead><tr><th>Claim</th><th>What proves it</th></tr></thead>
     <tbody>
@@ -39,7 +43,7 @@
       </tr>
       <tr>
         <td class="claim">A record is a real account on chain, not a row in a database.</td>
-        <td class="proof"><span class="mono"><a href="https://explorer.solana.com/address/4sai8AJbEC83xW6iQUnL746gR22HhsS69EAcmQZvwXx6?cluster=devnet" target="_blank" rel="noopener">4sai8AJbEC83xW6iQUnL746gR22HhsS69EAcmQZvwXx6</a></span><br>the verdict account for room 499151, on devnet<br><span id="pf-live">reading the account now…</span></td>
+        <td class="proof"><span class="mono"><a href="https://explorer.solana.com/address/4sai8AJbEC83xW6iQUnL746gR22HhsS69EAcmQZvwXx6?cluster=devnet" target="_blank" rel="noopener">4sai8AJbEC83xW6iQUnL746gR22HhsS69EAcmQZvwXx6</a></span><br>the verdict account for room 499151, on devnet &middot; <em>earlier build</em>: owned by <span class="mono">98zjy28piQGP7cZqgZqoS3s6WaM1xyLwGryGUAbVqzys</span>, 304 bytes, not this build's program<br><span id="pf-live">reading the account now…</span></td>
       </tr>
       <tr>
         <td class="claim">The record was written by a transaction you can open in the explorer, and the wallet that wrote it held a seat.</td>
@@ -59,7 +63,7 @@
       </tr>
       <tr>
         <td class="claim">A public record needs two seats. One seat writes a practice record, and the chain says so.</td>
-        <td class="proof">The rule is in the program: record_result requires two or more seated rulings for a public record, and a solo room is written with mode 1, practice.<br>Two wallets, two seats, one public record: <a href="/room/EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm/499151">room 499151</a> (<span class="mono">Gh3JP3v7SvrTkcZJa5QM86dieRg4jTd67AHhPDFwBFwy</span>), the hour's case, opened as a live room with a seat cap of two, the room and a nonce committed to a hash before the window opened (a commitment, not randomness), both seats ruled inside the open window, one rug and one real, so the record it wrote is mode 0 and not practice.<br><a href="/how/">how the rules work</a></td>
+        <td class="proof">The rule is in the program: record_result requires two or more seated rulings for a public record, and a solo room is written with mode 1, practice.<br>Two wallets, two seats, one public record, from the <em>earlier build</em> (<span class="mono">98zjy28...</span>): <a href="/room/EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm/499151">room 499151</a> (<span class="mono">Gh3JP3v7SvrTkcZJa5QM86dieRg4jTd67AHhPDFwBFwy</span>), the hour's case, opened as a live room with a seat cap of two, the room and a nonce committed to a hash before the window opened (a commitment, not randomness), both seats ruled inside the open window, one rug and one real, so the record it wrote is mode 0 and not practice.<br><a href="/how/">how the rules work</a></td>
       </tr>
       <tr>
         <td class="claim">Anyone can read a record without an account, a login or our permission.</td>

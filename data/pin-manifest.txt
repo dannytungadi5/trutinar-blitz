@@ -6,7 +6,7 @@ da4c88d4436ffca285d9076252cfc3c0fa24b62d75ec9e4a3f1189bc3cdd8f54  ./404.html
 490f0e4ff93cbfcb633813ee756bfb0d8ca6835fe28d7008cab71d2c5beac3b5  ./Cargo.toml
 f68f591a147d6ce0153c24206fbe88f5b9a02d245b276eaed5fb134d7bb6f98f  ./LICENSE
 ec56597e74112064af329bf6fd0e6477b40a4dfe2756c5f5f0b94f1b17aeb311  ./README.md
-b36a5814518daac56dd55bd0208495d4360f36d5fd7b39366d3e5d078b7c3b56  ./app.js
+fb1e61119156a0ab7437ac8d6e07d9bede8b714a05958afe77c4fb4f931f0ce6  ./app.js
 23d894bc7c7dd3b6b954cb93395bd82131662fdebd29f1e7da44c41cfc13e375  ./assetapi.mjs
 7e38333154ab5ba15fa96464213921956cd2fa611eb4a277b83a5276d9f48b23  ./badge/4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R.svg
 eb4fedda7d6135fd5a3e42ecdc5ed35f51d77de7d49c2259263ccc92bc7f3c04  ./badge/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263.svg
@@ -509,7 +509,7 @@ eeedcf4f34689fa3feca7aebc83afe350b85994348f7acf382c176fc92837781  ./how/index.ht
 63bb2fec789a6e8f8f5e1ceeabfa8f62c645cb0066090e5d4d617561cf1f02ca  ./img/screens/proof.png
 0f68d2525f1e70447b1738d88ac132115336b1e83deffba7ddcd53f42d47bd4e  ./img/screens/replay-steps.png
 1d26ebbb2dd1e5d5bfed890fc9a688d346115d5c9df572f017d3c83e95d28414  ./img/screens/room-two-seats.png
-8ba203e1c2353542fe2c9e1c3d53a069f2b5da11747eb9bb04df9ccdebb5e464  ./index.html
+c212fc45158b90af7445deec773efc3a6a67eac1bbe3db750d1fade84a1fd8eb  ./index.html
 be98255373b9637dce0228c3dccb2f60f5ce10e442a8ea38a17ebb89727fc66c  ./ledger/index.html
 4fc6e60c9b867085118e51d8a890ff6a43af7a55b0695c18bac9b1bab7f550d3  ./ledgerblock.js
 fad3fd863b4ec2d0e0aecfe6c6493bcdb6ab85fe332d46387fd84d6f04b3069d  ./mintasset.js
@@ -521,7 +521,7 @@ fc6d4469e28614c3949329e0d4beae85cfa3705a85cdbbc7e242e588898f1f34  ./package.json
 731fd3540ecb42adc8c81e4bbf6a4b2b5919146188936a99fb3869f787cf668b  ./programs/trutinar/Cargo.toml
 2365a2e23fa27285746404af562a423f60a111574d32664e81d6b43426828ec5  ./programs/trutinar/src/lib.rs
 0785b431e0b0e5855c65ccd01d265dd2b64fbcc776ed47f3a08b9bb9e84ad642  ./programs/trutinar/src/state.rs
-d8b9e39a077439094b3054869f34d94e4c21e98fde4def07c3763d84eb452c8b  ./proof/index.html
+5fdd2d8564ec32abb555ea1f5463b2ab51902fd90fd41728eff3cdeaeb6c68c8  ./proof/index.html
 c019819cac0a015d2b834c7abc96fa0e251e10d416aa78533536e2dbb0acfabf  ./proof/proof.js
 864de8b4aa2ccfb840a7d127794218293d7ad07f8ef891a11a044004307efc44  ./reader/index.html
 82fa628f7b1ba1a818cbb1e0a4574f7c0bb1e9f6abef446696ae7747172b0edc  ./record/index.html

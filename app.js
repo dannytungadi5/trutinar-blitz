@@ -265,6 +265,21 @@ function setWriteMsg(html) {
 /* Public rounds happen on the hour. The case is fixed for each round, so everyone who
    opens this page in the same hour plays the same case; the seat is the only thing a
    visitor has to bring. This is the appointment line, and it says exactly that. */
+/* When the numbers behind every case were taken. The token cards already carry a "payload stale"
+   badge per card; this line says the same thing once, at the top, with the date, so nobody has to
+   infer the age of the data from a badge they may not scroll to. A market-themed product that
+   shows nine-day-old prices without saying so is the worst thing on the page. */
+function paintSnapshotLine() {
+  const el = $("h-snapshot");
+  if (!el || !state.tokens || !state.tokens.length) return;
+  const stamps = state.tokens.map((t) => t && t.fetched_at).filter(Boolean).map((x) => new Date(x)).filter((d) => !isNaN(d));
+  if (!stamps.length) { el.textContent = "The five facts behind each case are read from public sources; this build does not carry a timestamp for them."; return; }
+  const newest = new Date(Math.max(...stamps.map((d) => d.getTime())));
+  const days = Math.floor((Date.now() - newest.getTime()) / 86400000);
+  const iso = newest.toISOString().slice(0, 16).replace("T", " ");
+  el.innerHTML = `<strong>Snapshot: ${iso} UTC</strong>, ${days === 0 ? "taken today" : `${days} day${days === 1 ? "" : "s"} old`}. Every fragility score on this page is computed from that snapshot, and a card whose data is older than this build's freshness rule says so on the card. A record stores the hash of the inputs it scored, so a record is checkable against the snapshot it was written from whatever today's numbers are.`;
+}
+
 function paintRoundLine() {
   const el = $("round-when");
   if (!el) return;
@@ -2489,6 +2504,7 @@ async function boot() {
       fetch("/data/outcomes.json", { cache: "no-store" }).catch(() => null),
     ]);
     state.tokens = await resTok.json();
+    paintSnapshotLine();
     // The archive index carries the earlier payloads behind each mint, so a ledger row can
     // print what the same number was before this build without a second chain read.
     if (resOut && resOut.ok) {
