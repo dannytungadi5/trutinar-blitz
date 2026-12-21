@@ -1327,8 +1327,9 @@ function paintPickNextStep(t, isRug) {
   const next = connected
     ? `Next: press <em>Write your ${word} ruling with this wallet</em>, the button below. Your wallet will ask you to approve one transaction, and that approval is the write: nothing is on chain until it lands, and this page says so when it does.`
     : `Next: connect a devnet wallet in this browser, then press the write button. Your wallet will ask you to approve one transaction, and that approval is the write: nothing is on chain until it lands.`;
+  const staleMins = Number.isFinite(age.ms) ? Math.round(age.ms / 60000) : null;
   const stale = age.stale
-    ? ` <span class="stalenote"><strong>This case's numbers were taken ${age.label.replace(/^stale\s*\u00b7\s*/i, "")}, not today.</strong> The score you just ruled on is the score of that snapshot, not of the token as it stands now. Your ruling is still your ruling about that snapshot, and the record stores the hash of the inputs it scored, so anyone can check exactly what you ruled on. It does not tell you what the token is worth today.</span>`
+    ? ` <span class="stalenote"><strong>This case's numbers come from a snapshot taken ${staleMins === null ? "some time ago" : staleMins.toLocaleString("en-US") + " minutes ago"}, not today.</strong> The score you just ruled on is the score of that snapshot, not of the token as it stands now. Your ruling is still your ruling about that snapshot, and the record stores the hash of the inputs it scored, so anyone can check exactly what you ruled on. It does not tell you what the token is worth today.</span>`
     : "";
   const prev = ($("h-wmsg") && $("h-wmsg").innerHTML) || "";
   setWriteMsg(`<strong>Your pick is ${word}, and it is not written yet.</strong> ${next}${stale}${prev ? ` <span class="prevnote">${prev}</span>` : ""}`);
