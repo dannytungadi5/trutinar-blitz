@@ -4,13 +4,13 @@
 // a script; no third-party visitor has signed through this file yet, and the
 // README says so where it describes what is proven and what is not.
 const PROGRAM = "Bf7XB2MBKSEDGVJhs5P5orAiTQRw2twAPuH3r5Q48Mni";
-// All chain traffic goes through this site's own worker (/api/rpc), which forwards to the public
-// devnet endpoint. Talking to the public endpoint from the browser made a shared IP a single point
-// of failure: on 12 Dec every read from one network came back 429 and the page could not read a
-// room at all. No key lives here: if the upstream ever needs one it stays in the worker's env.
-// web3.js refuses a relative endpoint ("Endpoint URL must start with http: or https:"), so this is
-// the same-origin absolute form of the worker route. Still no key, still not the public endpoint.
-const RPC = (typeof location !== "undefined" ? location.origin : "") + "/api/rpc";
+// Base-layer traffic goes to the public devnet endpoint from the browser. It used to go through the
+// site's own worker (/api/rpc) so that a throttled shared IP would not turn into "the room could
+// not be read". That route is gone as of 21 Dec 2026: the public endpoint blocks Cloudflare's
+// egress addresses, so the worker got 403 "Your IP or provider is blocked from this endpoint" on
+// every call and the deployed page could read nothing. A visitor's own IP is not blocked, and the
+// CSP allows this origin. No key lives here either way.
+const RPC = "https://api.devnet.solana.com";
 // The rollup is reached through the same worker, because the public rollup endpoint sends no CORS
 // headers and a page cannot call it directly. Same route shape, different upstream.
 const ER_RPC = (typeof location !== "undefined" ? location.origin : "") + "/api/er";

@@ -14,16 +14,13 @@ export const DISCLAIMER =
 export const NETWORK = {
   name: "devnet",
   cluster: "devnet",
-  // Same-origin: every read and write goes through this site's worker (/api/rpc), which forwards
-  // to the public devnet endpoint. The browser never talks to the public endpoint itself, so a
-  // throttled shared IP no longer turns into "the room could not be read".
-  // In the browser: same origin, so every read and write goes through this site's worker (/api/rpc)
-  // and the public endpoint is never contacted from a visitor's IP. Under node (the build scripts
-  // read devnet to prerender) a relative URL cannot be fetched, so the build keeps the public one.
-  rpc:
-    typeof window === "undefined"
-      ? "https://api.devnet.solana.com"
-      : location.origin + "/api/rpc",
+  // The public devnet endpoint, from the browser and from the build alike. This used to go through
+  // the site's own worker (/api/rpc) to dodge a throttled shared IP. That route was removed on
+  // 21 Dec 2026: Solana blocks Cloudflare's egress addresses, so every call the worker made came
+  // back 403 "Your IP or provider is blocked from this endpoint" and no page could read a room.
+  // A visitor's browser is not on that range, and the CSP allows this one origin, so the browser
+  // asks devnet itself.
+  rpc: "https://api.devnet.solana.com",
   explorer: "https://explorer.solana.com",
   program: "Bf7XB2MBKSEDGVJhs5P5orAiTQRw2twAPuH3r5Q48Mni",
   label: "devnet",
