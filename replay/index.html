@@ -33,8 +33,8 @@
 
 <div class="rp">
   <h1>Replay: a round that ran on the rollup, step by step</h1>
-  <p class="rp-lead">This is a round that already happened on devnet, replayed from the chain: room <span class="mono">6kQp4FPViAcsYEP53dXN43VTbUoVrsWPRFtdRBdZGkY4</span>, opened at 03:52 UTC on 21 December 2026 and closed two minutes later. It is here so that one person arriving alone can see the whole mechanism, including the part that runs on MagicBlock's Ephemeral Rollup, without waiting for a second player.</p>
-  <p class="rp-lead"><strong>What this is, exactly.</strong> Two kinds of run are on this site, and this page replays one of them: room <span class="mono">6kQp4FPViAcsYEP53dXN43VTbUoVrsWPRFtdRBdZGkY4</span>, a run driven by this build's own harness with two keys it holds, with the case chosen for that run rather than derived from the hour, and no wallet signed it. That is what it is, and it is why it is here: the sequence of transactions, in order, on devnet and on the rollup, and the record they produced. The round in the entry is a different one: the 02:00 round on 22 December, room <span class="mono">499410</span>, record <span class="mono">B3nQNin8qMyxPiQpHL65H7ozuYxwzLGRRcoHAiRwDa76</span>, was played through the pages, each seat connected a wallet through the page's own wallet code and signed its own ruling and its own close, and the provider that signed it was supplied by the build's own harness in a headless browser, presenting the same interface a browser wallet exposes, with both seats operated by the builder.</p>
+  <p class="rp-lead">This is a round that already happened on devnet, replayed from the chain: room <span class="mono">wAtZ6kasnbaVFXcHPdsiwiwP6n2xjkurB1RUDRecYy3</span>, the 02:00 round on 22 December 2026, opened at 18:00:30 UTC on 21 December and recorded two minutes later. It is here so that one person arriving alone can see the whole mechanism, including the part that runs on MagicBlock's Ephemeral Rollup, without waiting for a second player.</p>
+  <p class="rp-lead"><strong>What this is, exactly.</strong> This page replays the round in the entry: the 02:00 round on 22 December, room <span class="mono">499410</span>, record <span class="mono">B3nQNin8qMyxPiQpHL65H7ozuYxwzLGRRcoHAiRwDa76</span>. Both seats were played through the pages: each one connected a wallet through the page's own wallet code, signed its own ruling and signed its own close, and the record came out of that flow. The provider that signed was supplied by the build's own harness in a headless browser, presenting the same interface a browser wallet exposes, rather than a person's extension on their own machine, and both seats were operated by the builder, so it shows the mechanism working rather than two independent people meeting. One transaction in the room was refused and it is in the history: the second seat's close arrived after the first seat had already closed the room, the program refused it with error 3007, and the room was closed once. What follows is the sequence of transactions, in order, on devnet and on the rollup, and the record they produced.</p>
 
   <h2>The round, as it happened</h2>
   <table class="rpt">
@@ -83,7 +83,7 @@
       <tr>
         <td class="when">03:54:04</td>
         <td class="what"><strong>The record was written on devnet</strong>, from the state the rollup left: <span class="mono">record_result</span> on the base layer. This is the transaction the record page reads.</td>
-        <td class="tx"><a class="mono" href="https://explorer.solana.com/tx/KLzo6MCzHbopqL8Nqe2bhpcWJ3ZJ26CvbxSMULzjtKGd2vGqpX1En2s51Sjhzzq1SS5eFdj3uCxttomtRETVEeu?cluster=devnet" target="_blank" rel="noopener">KLzo6MCzHbop...</a></td>
+        <td class="tx"><a class="mono" href="https://explorer.solana.com/tx/5Tp3fXkvGjU5TZDVRGovTuWEmCai7Rg9pTnMwCaRh6v1qttghPG9arF944jhpnSFR9Bzm6HhJendQAdQXJdV7vYc?cluster=devnet" target="_blank" rel="noopener">KLzo6MCzHbop...</a></td>
       </tr>
     </tbody>
   </table>
@@ -104,10 +104,10 @@
   </table>
 
   <h2>What this replay does not show</h2>
-  <p class="rpnote">It does not show a wallet extension signing. Both seats were driven by the build's harness with keys it holds, so the wallet path a visitor takes is not what produced these signatures.</p>
-  <p class="rpnote">It does not show two people finding each other. The room is real and the record is real; the two seats are not two strangers.</p>
+  <p class="rpnote">It does not show a browser extension signing. The provider that signed was supplied by the build's own harness in a headless browser, presenting the same interface an extension exposes, so the wallet code a visitor runs is what produced these signatures, but the signer was not a person's extension.</p>
+  <p class="rpnote">It does not show two people finding each other. The room is real and the record is real; both seats were operated by the builder, so the two seats are not two strangers.</p>
   <p class="rpnote">The evidence card behind the record is a file this site serves, not something the chain can check. The chain holds a 32 byte hash of the inputs the score was computed from, and the card is checked against that hash when it is served.</p>
-  <p class="rpnote">Devnet only. These accounts hold no money. <a href="/room/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/166692">Open the room page</a> for the same accounts with every field and its offset, <a href="/proof/">the proof page</a> for every claim this product makes, or <a href="/er/">/er/</a> for the earlier run kept as it was.</p>
+  <p class="rpnote">Devnet only. These accounts hold no money. <a href="/room/EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm/499410">Open the room page</a> for the same accounts with every field and its offset, <a href="/proof/">the proof page</a> for every claim this product makes, or <a href="/er/">/er/</a> for the earlier run kept as it was.</p>
 </div>
 <script type="module" src="/replay/replay.js"></script>
 </body>

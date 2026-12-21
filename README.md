@@ -72,7 +72,7 @@ current program, after the audit fixes: one transaction delegates the room befor
 the window there, the two rulings and the close are rollup transactions, the commit and hand-back are
 rollup transactions, the delegation program calls this program's callback on the base layer, and the
 record is written on base from the returned room. The most recent run is the one described under
-`/proof/`: room `6kQp4FPViAcsYEP53dXN43VTbUoVrsWPRFtdRBdZGkY4`, delegated while open, undelegated
+`/proof/`: room `wAtZ6kasnbaVFXcHPdsiwiwP6n2xjkurB1RUDRecYy3`, delegated while open, undelegated
 after the close, and the room came back closed with both votes.
 
 The delegation must be one transaction. Split across three, the room sits zeroed between the buffer
@@ -325,13 +325,21 @@ One finished round replayed step by step, including the transaction that failed:
 
 MIT, in [`LICENSE`](LICENSE). The devnet program, the payloads and the pages are all under it.
 
-## Both seats are people
+## Both seats are signed, and both were operated by the builder
 
-A public room has two seats and both are a person's. The first player to join opens the room and
-holds one seat; the second person to join takes the other, and the sixty-second ruling window starts
-when they do. Nothing in this build takes a seat on its own, so a room with one player waits: the
-waiting panel says so, offers the solo practice record, and points at `/replay/`, where a real
-two-person round can be read from the chain without playing one.
+A public room has two seats, and each seat signs its own ruling and its own close with the wallet
+that holds it. Nothing in this build takes a seat on its own, so a room with one player waits: the
+waiting panel says so, offers the solo practice record, and points at `/replay/`, where the round in
+the entry can be read from the chain without playing one.
 
-An earlier build ran an automated clerk that could take the second seat. It is not part of this
-build, no page claims it, and the seat table shows only the player addresses the program has.
+What that round is not: two independent people finding each other. Both seats were operated by the
+builder, and the provider that signed them was supplied by the build's own harness in a headless
+browser, presenting the same interface a browser wallet exposes. The wallet path is exercised end to
+end and the record is real; the two seats are not two strangers, and `/proof/` and `/replay/` both
+say so in their own words.
+
+One transaction in that round was refused, and it is kept: both seats press the same close when the
+window ends, only one of them can close the room, and the second seat's close was refused with error
+3007 a second after the first one landed. That is the rule working, and the page that lost the race
+now says so instead of reporting an error.
+

@@ -2,8 +2,8 @@
 // from. Nothing here writes: three reads, decoded by hand, and an honest line if a read fails.
 import { failLine } from "../foundation.js";
 const RPC = "https://api.devnet.solana.com";
-const ROOM = "6kQp4FPViAcsYEP53dXN43VTbUoVrsWPRFtdRBdZGkY4";
-const VERDICT = "D6cpLuRWbMz3AfG73maNWAkSSoQgTiDSJZJBsx2tJaP4";
+const ROOM = "wAtZ6kasnbaVFXcHPdsiwiwP6n2xjkurB1RUDRecYy3";
+const VERDICT = "B3nQNin8qMyxPiQpHL65H7ozuYxwzLGRRcoHAiRwDa76";
 
 const MODES = { 0: "live (public room)", 1: "practice", 2: "solo" };
 const STATES = { 0: "open", 1: "live", 2: "closing", 3: "recorded" };
