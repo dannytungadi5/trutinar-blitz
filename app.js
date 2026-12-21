@@ -204,7 +204,7 @@ function renderFragility(t) {
   const age = ageLine(t.fetched_at);
   $("frag-value").textContent = t.fragility === null ? "n/a" : t.fragility.toFixed(1);
   $("frag-value").className = "big" + (partial ? " partial" : "") + (age.stale ? " stale" : "");
-  $("frag-caption").textContent = (partial ? "partial · not ranked" : "as seen at open") + ` · ${age.text}`;
+  $("frag-caption").textContent = (partial ? "partial · not ranked" : "at snapshot time") + ` · ${age.text}`;
   $("frag-status").textContent = partial
     ? `PARTIAL. Empty: ${t.missing.join(", ")}. ${t.missing_reasons.join("; ")}`
     : "All four components present.";
@@ -1747,7 +1747,7 @@ async function renderTokenCheck(mint) {
       <div class="rechead">${sym(t)} · ${partial ? "partial score" : "five fields complete"} <span class="badge ${partial ? "nodraw" : "drawn"}">${partial ? "partial, not ranked" : "full score"}</span> <span class="badge ${age.stale ? "nodraw" : "drawn"}">${age.stale ? "payload stale" : "payload current"}</span></div>
       <div class="mono" style="font-size:11.5px;color:var(--grey2);margin-bottom:12px">${t.mint}</div>
       <div class="scoreline"><span class="scorenum ${partial ? "partial" : ""}">${t.fragility === null ? "n/a" : t.fragility.toFixed(1)}</span>
-        <span class="scorenote">fragility as seen at open · higher is easier to break<br>score window: one hour (txns.h1) · five-minute flow is context only<br>computed ${t.fetched_at} · ${age.text}</span></div>
+        <span class="scorenote">fragility at snapshot time · higher is easier to break<br>score window: one hour (txns.h1) · five-minute flow is context only<br>computed ${t.fetched_at} · ${age.text}</span></div>
       ${renderFields(t)}
       <div class="rechead" style="margin-top:20px">CoinGecko inputs behind this score</div>
       ${coingeckoPanel(t)}

@@ -124,7 +124,7 @@ export function payloadCardHTML(t) {
     t.fragility === null ? "n/a" : t.fragility.toFixed(1)
   }</span>
 <div class="cg-attr"><a href="https://www.coingecko.com" target="_blank" rel="noopener" title="CoinGecko"><img src="/img/coingecko-logo.svg" alt="CoinGecko" height="16" width="96"></a><span>Price data provided by CoinGecko</span></div>
-<span class="scorenote">fragility as seen at open · higher is easier to break<br>score window: one hour (txns.h1) · five-minute flow is context only<br>computed ${
+<span class="scorenote">fragility at snapshot time · higher is easier to break<br>score window: one hour (txns.h1) · five-minute flow is context only<br>computed ${
     esc(t.fetched_at)
   } · <span id="score-age" data-ts="${esc(t.fetched_at)}">${age.text}</span></span></div>
 ${componentGrid(t)}
