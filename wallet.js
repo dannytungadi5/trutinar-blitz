@@ -967,8 +967,19 @@ export async function roomOwnerOnBase(mint, roomId) {
 // A second seat can be told to leave the close to the host: ?close=host. It then waits for the
 // record instead of signing a close of its own, which is what a round between two operators needs:
 // the guest signs the join and the ruling, and nothing else.
+// The flag has to survive a click: the play flow lives on the home page and the room view is a
+// different page, so a guest who arrives with ?close=host keeps it for the whole tab, and a page
+// that was never opened with it never sees it.
+const CLOSE_KEY = "trutinar.close";
+try {
+  if (/(^|[?&])close=host(&|$)/.test(String(location.search || ""))) sessionStorage.setItem(CLOSE_KEY, "host");
+} catch (e) { /* private mode: the query string still works on this page */ }
+
 function closeIsHostOnly() {
-  try { return /(^|[?&])close=host(&|$)/.test(String(location.search || "")); } catch (e) { return false; }
+  try {
+    if (/(^|[?&])close=host(&|$)/.test(String(location.search || ""))) return true;
+    return sessionStorage.getItem(CLOSE_KEY) === "host";
+  } catch (e) { return false; }
 }
 
 // Wait for the record this page did not write, and report it as the outcome it is.
