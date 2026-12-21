@@ -38,7 +38,7 @@
 
   <h2>The round, as it happened</h2>
   <table class="rpt">
-    <thead><tr><th>When (UTC)</th><th>What happened</th><th>The transaction</th></tr></thead>
+    <thead><tr><th>When (UTC)</th><th>What happened</th><th>The transaction<br><span class="rpnote">linked: on Solana devnet · plain text: on the Ephemeral Rollup, which no public explorer indexes and which the rollup endpoint returns</span></th></tr></thead>
     <tbody>
       <tr>
         <td class="when">18:00:30</td>
@@ -58,32 +58,32 @@
       <tr>
         <td class="when">18:00:37</td>
         <td class="what">The second seat joins <em>on the rollup</em>: <span class="mono">join_room</span>. This is the transaction that opens the sixty second window, 18:00:37 to 18:01:37.</td>
-        <td class="tx"><a class="mono" href="https://explorer.solana.com/tx/4UeB6EkimdrhwUbgcjrVybaBkvJrzZXrwhpTWNRi5wqnu9uRZqvEWWuK2g9yg3FeJLLW9j5ggWhWLfkwWZrcd5xH?cluster=devnet" target="_blank" rel="noopener">4UeB6Ekim...</a></td>
+        <td class="tx"><span class="mono" title="on the Ephemeral Rollup">4UeB6Ekim...</span></td>
       </tr>
       <tr>
         <td class="when">18:00:39</td>
         <td class="what">A ruling is submitted on the rollup: <span class="mono">submit_verdict</span>.</td>
-        <td class="tx"><a class="mono" href="https://explorer.solana.com/tx/3c22krjC1dU8xRApWnaXnTTCNsTT7ch3UqxY4UMfqWu2VrZiz1pEKdXhCKtCcsfg1nGi6dcWZW3CUhiJgC6rCThk?cluster=devnet" target="_blank" rel="noopener">3c22krjC1...</a></td>
+        <td class="tx"><span class="mono" title="on the Ephemeral Rollup">3c22krjC1...</span></td>
       </tr>
       <tr>
         <td class="when">18:00:39</td>
         <td class="what">The other ruling is submitted on the rollup: <span class="mono">submit_verdict</span>.</td>
-        <td class="tx"><a class="mono" href="https://explorer.solana.com/tx/42gRJHAzuCmoDNawkwp5VhPKtZVUeHay2s3btiN3KHZJ2ioZDuuo9ngMpJ5hcjwqtnmQ1MYNJ6MLXagKzghvBows?cluster=devnet" target="_blank" rel="noopener">42gRJHAzu...</a></td>
+        <td class="tx"><span class="mono" title="on the Ephemeral Rollup">42gRJHAzu...</span></td>
       </tr>
       <tr>
         <td class="when">18:01:45</td>
         <td class="what">The window has closed and the room is closed on the rollup: <span class="mono">close_room</span>.</td>
-        <td class="tx"><a class="mono" href="https://explorer.solana.com/tx/4ma4X51PqHHZoKqQRSNgLQMEiPnjFeRsEJ46mZ6jSmfQTh4dcm8o9hJ4MH6c4r1KXdA3Eq6dyRy2ra5TLEjadnEQ?cluster=devnet" target="_blank" rel="noopener">4ma4X51Pq...</a></td>
+        <td class="tx"><span class="mono" title="on the Ephemeral Rollup">4ma4X51Pq...</span></td>
       </tr>
       <tr>
         <td class="when">18:01:46</td>
         <td class="what"><strong>The other seat's close is refused, and this is the interesting one.</strong> Both seats press the same close when the window ends and only one can close the room. This <span class="mono">close_room</span> arrived after the room was already closed, the program refused it with custom error <strong>3007</strong>, and it stays in the history: the refusal is the rule working, not a fault.</td>
-        <td class="tx"><a class="mono" href="https://explorer.solana.com/tx/61UgdVkogUaM5GPoFVE8FSAsutmETbGmoPY6uamKZNAnNVD94DcPKJYPwrFudsUefaMj8MCwH92qqeEkA9eV7ex7?cluster=devnet" target="_blank" rel="noopener">61UgdVkog...</a></td>
+        <td class="tx"><span class="mono" title="on the Ephemeral Rollup">61UgdVkog...</span></td>
       </tr>
       <tr>
         <td class="when">18:01:46</td>
         <td class="what">The room is handed back: <span class="mono">undelegate_room</span> on the rollup.</td>
-        <td class="tx"><a class="mono" href="https://explorer.solana.com/tx/5E1xmUJmpjktG9d8H5WTVuZqwLY1XrQv7HoWoqPm3eqebCNkbBrUmYxqqa8NcudzuvSnjHR2e7HbahD1jMPf74ep?cluster=devnet" target="_blank" rel="noopener">5E1xmUJmp...</a></td>
+        <td class="tx"><span class="mono" title="on the Ephemeral Rollup">5E1xmUJmp...</span></td>
       </tr>
       <tr>
         <td class="when">18:01:49</td>
