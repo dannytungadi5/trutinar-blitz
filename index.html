@@ -2,7 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="Trutinar — truth, put to a vote">
+<meta property="og:description" content="Two seats, one ruling each, sixty seconds, and a record on devnet anyone can read back.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Trutinar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Trutinar — truth, put to a vote">
+<meta name="twitter:description" content="Two seats, one ruling each, sixty seconds, and a record on devnet anyone can read back.">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Trutinar — truth, put to a vote</title>
 <meta name="description" content="Trutinar: a room where players rule on a Solana token from five evidence fields, in sixty seconds. With a wallet connected, the ruling is written to a devnet record anyone can read back.">
 <!--OG-->
@@ -48,7 +55,7 @@
       <p class="heroin hero-in" id="round-when" style="--d:420ms"></p>
       <p class="heromicro hero-in" id="h-pre" style="--d:430ms">Practice starts immediately and asks for nothing. The public round asks for a devnet wallet before it starts, not after.</p>
       <p class="heromicro hero-in" id="h-snapshot" style="--d:440ms"></p>
-      <div class="note hero-in" id="h-magicblock" style="--d:450ms;max-width:760px"><strong>What MagicBlock adds here, and where you can see it.</strong> Opening a room, taking a seat and writing the record happen on Solana devnet. The two rulings and the close happen on a MagicBlock <em>Ephemeral Rollup</em> (validator <span class="mono">MAS1Dt9qreoRMQ14YQuhg8UTZMMzDdKhmkZMECCzk57</span>), and the room is handed back to devnet before the record is written from it. See <a href="/replay/">a round that ran on the rollup, replayed from the chain</a>, <a href="/er/">the earlier run kept as it was</a>, and <a href="/proof/">every claim with the chain behind it</a>. This is the <strong>Blitz build on devnet</strong>; the program it deploys is <span class="mono">Bf7XB2MBKSEDGVJhs5P5orAiTQRw2twAPuH3r5Q48Mni</span>.</div>
+      <div class="note hero-in" id="h-magicblock" style="--d:450ms;max-width:760px"><strong>Why this needs the rollup.</strong> Both seats' rulings land on a MagicBlock <em>Ephemeral Rollup</em> inside the sixty second window, so neither vote waits on a base-layer confirmation and no vote costs a base-layer fee; the window opens the moment the second seat joins on the rollup, and the room comes back to Solana before the record is written from it. What the rollup does not do is make the record: the record is a base-layer account, and that hand-back is the point. This is what the rollup adds, not a claim that the round is impossible without it: on the base layer each vote waits its own confirmation, and a sixty second window between two strangers is what that wait breaks. <strong>Where you can see it.</strong> Opening a room, taking a seat and writing the record happen on Solana devnet. The two rulings and the close happen on a MagicBlock <em>Ephemeral Rollup</em> (validator <span class="mono">MAS1Dt9qreoRMQ14YQuhg8UTZMMzDdKhmkZMECCzk57</span>), and the room is handed back to devnet before the record is written from it. See <a href="/replay/">a round that ran on the rollup, replayed from the chain</a>, <a href="/er/">the earlier run kept as it was</a>, and <a href="/proof/">every claim with the chain behind it</a>. This is the <strong>Blitz build on devnet</strong>; the program it deploys is&nbsp;<span class="mono">Bf7XB2MBKSEDGVJhs5P5orAiTQRw2twAPuH3r5Q48Mni</span>.</div>
     </section>
     <div class="grid step hidden" id="step2">
       <div class="col">

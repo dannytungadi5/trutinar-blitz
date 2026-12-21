@@ -1491,7 +1491,8 @@ function loadToken(i) {
   paintKickerRoom();
   if ($("strip-clock")) $("strip-clock").textContent = new Date().toISOString().slice(0, 16).replace("T", " ") + " UTC";
   $("fields").innerHTML = renderFields(t);
-  const trimmable = isHomeFlow();
+  // The hero promises five facts, so the card shows all five: nothing is hidden behind a control.
+  const trimmable = false;
   $("fields").classList.toggle("trim", trimmable);
   const moreBtn = $("btn-more");
   if (moreBtn) moreBtn.classList.toggle("hidden", !trimmable);

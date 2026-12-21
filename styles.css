@@ -130,8 +130,10 @@ details.subs summary{cursor:pointer;font-family:var(--mono);font-size:10px;lette
 /* ── verdict screen ────────────────────────────────────────── */
 .sharp{font-family:var(--display);font-weight:700;font-stretch:condensed;font-size:clamp(34px,5.4vw,60px);line-height:.92;letter-spacing:-.01em;text-transform:uppercase;margin:4px 0 12px}
 .safe{font-size:15px;line-height:1.5;max-width:60ch}
-.stampwrap{display:flex;justify-content:center;padding:10px 0 4px}
-.stamp{font-family:var(--display);font-weight:700;font-stretch:condensed;font-size:clamp(44px,7vw,74px);letter-spacing:.1em;padding:12px 30px;border:6px solid currentColor;text-transform:uppercase;transform:rotate(-8deg);animation:slam 320ms cubic-bezier(.2,1.6,.4,1) both}
+/* The stamp is rotated, so its corners sit outside its own box: the wrap keeps enough room
+   above and below that it cannot land on the line under it. */
+.stampwrap{display:flex;justify-content:center;padding:22px 0 28px;overflow:visible}
+.stamp{line-height:1.02;font-family:var(--display);font-weight:700;font-stretch:condensed;font-size:clamp(44px,7vw,74px);letter-spacing:.1em;padding:12px 30px;border:6px solid currentColor;text-transform:uppercase;transform:rotate(-8deg);animation:slam 320ms cubic-bezier(.2,1.6,.4,1) both}
 .stamp small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.3em;margin-top:6px;opacity:.85;font-weight:400}
 .stamp.rug{color:var(--stamp)}
 .stamp.real{color:var(--ledger)}
