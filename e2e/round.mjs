@@ -48,7 +48,14 @@ const K = (pubkey, isSigner = false, isWritable = false) => ({ pubkey, isSigner,
 
 async function send(conn, ixs, signers, label) {
   const tx = new Transaction().add(...ixs);
-  const sig = await sendAndConfirmTransaction(conn, tx, signers, { commitment: "confirmed" });
+  let sig;
+  try {
+    sig = await sendAndConfirmTransaction(conn, tx, signers, { commitment: "confirmed" });
+  } catch (e) {
+    console.log(`  ${label} FAILED: ${e.message}`);
+    try { const lg = await e.getLogs(conn); console.log("  logs:", JSON.stringify(lg)); } catch (x) { console.log("  no logs:", x.message); }
+    throw e;
+  }
   log(`  ${label}: ${sig}`);
   log(`    ${link(sig)}`);
   return sig;
@@ -91,16 +98,19 @@ async function owner(conn, key) {
   }
 
   // 3. hand the room to the rollup: buffer, owner move, delegation CPI
-  await send(base, [ix([
-    K(host.publicKey, true, true), K(roomPda, false, true), K(bufferPda, false, true), K(SystemProgram.programId),
-  ], cat(disc("prepare_delegate_room"), MINT.toBuffer(), u64(roomId)))], [host], "prepare_delegate_room (base)");
-  await send(base, [ix([
-    K(host.publicKey, true, true), K(roomPda, false, true), K(DLP), K(SystemProgram.programId),
-  ], cat(disc("assign_delegate_room"), MINT.toBuffer(), u64(roomId)))], [host], "assign_delegate_room (base)");
-  await send(base, [ix([
-    K(host.publicKey, true, true), K(roomPda, false, true), K(bufferPda, false, true),
-    K(delRecord, false, true), K(delMeta, false, true), K(DLP), K(PROGRAM), K(SystemProgram.programId),
-  ], cat(disc("delegate_room"), MINT.toBuffer(), u64(roomId), u32(0), new PublicKey("MAS1Dt9qreoRMQ14YQuhg8UTZMMzDdKhmkZMECCzk57").toBuffer()))], [host], "delegate_room (base)");
+  // The three delegation steps go in ONE transaction. Split across three, the room
+  // sits zeroed between the buffer copy and the delegation CPI, and the rollup can
+  // clone that zeroed state, after which every write to the room fails its
+  // discriminator check.
+  await send(base, [
+    ix([K(host.publicKey, true, true), K(roomPda, false, true), K(bufferPda, false, true), K(SystemProgram.programId)],
+      cat(disc("prepare_delegate_room"), MINT.toBuffer(), u64(roomId))),
+    ix([K(host.publicKey, true, true), K(roomPda, false, true), K(DLP), K(SystemProgram.programId)],
+      cat(disc("assign_delegate_room"), MINT.toBuffer(), u64(roomId))),
+    ix([K(host.publicKey, true, true), K(roomPda, false, true), K(bufferPda, false, true), K(delRecord, false, true),
+      K(delMeta, false, true), K(DLP), K(PROGRAM), K(SystemProgram.programId)],
+      cat(disc("delegate_room"), MINT.toBuffer(), u64(roomId), u32(0), new PublicKey("MAS1Dt9qreoRMQ14YQuhg8UTZMMzDdKhmkZMECCzk57").toBuffer())),
+  ], [host], "delegate_room (base, one transaction)");
   log(`  room owner after delegate: ${await owner(base, roomPda)}`);
   log(`  delegation program is ${DLP.toBase58()}`);
   for (let i = 0; i < 30; i++) {

@@ -57,13 +57,17 @@ step, with the base-layer transactions as explorer links and the rollup transact
 The first build could not do this, and the reason was structural rather than a bug in the flow. The
 next section says what was missing and what was added.
 
-**Status of this build, honestly.** The rollup path was verified end to end on devnet against the
-program as it stood at commit 64c3f81 (room `AjXbY3sb…`, verdict `7rc1kLuR…`, both shown on `/er/`).
-After the audit fixes in commit 2192637 the program was redeployed and the same script now fails at
-the first rollup write with the rollup's error `0xbba`, at transaction verification, while the
-delegation itself still lands and the rollup still serves the room. That is unresolved at the time of
-writing, so this repository does not claim the rollup path works on the current program until a green
-run replaces this paragraph.
+**Status of this build, honestly.** The rollup path is verified end to end on devnet against the
+current program, after the audit fixes: one transaction delegates the room (prepare, owner move and
+the delegation CPI together), the two rulings and the close are rollup transactions, the commit and
+hand-back are rollup transactions, the delegation program calls this program's callback on the base
+layer, and the record is written on base from the returned room. `/er/` shows that run.
+
+The delegation must be one transaction. Split across three, the room sits zeroed between the buffer
+copy and the delegation CPI, and the rollup can clone that zeroed state; every later write to the
+room then fails its own discriminator check with the rollup's error `3002`. That is not a rollup
+quirk to work around, it is this program's delegation being unsafe in three steps, and it is why the
+site sends all three instructions in one transaction.
 
 **What the rollup could not do in the first build, and what changed.** `record_result`, the
 instruction that writes the verdict account, cannot run on the rollup: it creates a new account,

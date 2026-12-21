@@ -896,42 +896,47 @@ export async function delegateRoom({ mint, roomId, onStatus }) {
   const freq = new Uint8Array(4);
   const validator = new PublicKey(ER_VALIDATOR).toBuffer();
 
-  say("sign: buffer the room for the rollup");
-  const prepare = await sendIxs([{
-    keys: [
-      { pubkey: (await assertSignableNow(selected())), isSigner: true, isWritable: true },
-      { pubkey: room, isSigner: false, isWritable: true },
-      { pubkey: buffer, isSigner: false, isWritable: true },
-      { pubkey: SystemProgram.programId, isSigner: false, isWritable: false },
-    ],
-    data: cat(await disc("prepare_delegate_room"), mintBuf, idBuf),
-  }]);
-
-  say("sign: hand the room's owner to the delegation program");
-  const assign = await sendIxs([{
-    keys: [
-      { pubkey: (await assertSignableNow(selected())), isSigner: true, isWritable: true },
-      { pubkey: room, isSigner: false, isWritable: true },
-      { pubkey: new PublicKey(DELEGATION_PROGRAM), isSigner: false, isWritable: false },
-      { pubkey: SystemProgram.programId, isSigner: false, isWritable: false },
-    ],
-    data: cat(await disc("assign_delegate_room"), mintBuf, idBuf),
-  }]);
-
-  say("sign: delegate the room to the rollup");
-  const delegate = await sendIxs([{
-    keys: [
-      { pubkey: (await assertSignableNow(selected())), isSigner: true, isWritable: true },
-      { pubkey: room, isSigner: false, isWritable: true },
-      { pubkey: buffer, isSigner: false, isWritable: true },
-      { pubkey: delegationRecord, isSigner: false, isWritable: true },
-      { pubkey: delegationMetadata, isSigner: false, isWritable: true },
-      { pubkey: new PublicKey(DELEGATION_PROGRAM), isSigner: false, isWritable: false },
-      { pubkey: programId, isSigner: false, isWritable: false },
-      { pubkey: SystemProgram.programId, isSigner: false, isWritable: false },
-    ],
-    data: cat(await disc("delegate_room"), mintBuf, idBuf, freq, validator),
-  }]);
+  // All three steps in ONE transaction. Split across three, the room sits zeroed
+  // between the buffer copy and the delegation CPI, and the rollup can clone that
+  // zeroed state; every write to the room then fails its discriminator check with
+  // the rollup's error 3002. One transaction leaves no such window.
+  say("sign: hand the room to the rollup");
+  const delegation = await sendIxs([
+    {
+      keys: [
+        { pubkey: (await assertSignableNow(selected())), isSigner: true, isWritable: true },
+        { pubkey: room, isSigner: false, isWritable: true },
+        { pubkey: buffer, isSigner: false, isWritable: true },
+        { pubkey: SystemProgram.programId, isSigner: false, isWritable: false },
+      ],
+      data: cat(await disc("prepare_delegate_room"), mintBuf, idBuf),
+    },
+    {
+      keys: [
+        { pubkey: (await assertSignableNow(selected())), isSigner: true, isWritable: true },
+        { pubkey: room, isSigner: false, isWritable: true },
+        { pubkey: new PublicKey(DELEGATION_PROGRAM), isSigner: false, isWritable: false },
+        { pubkey: SystemProgram.programId, isSigner: false, isWritable: false },
+      ],
+      data: cat(await disc("assign_delegate_room"), mintBuf, idBuf),
+    },
+    {
+      keys: [
+        { pubkey: (await assertSignableNow(selected())), isSigner: true, isWritable: true },
+        { pubkey: room, isSigner: false, isWritable: true },
+        { pubkey: buffer, isSigner: false, isWritable: true },
+        { pubkey: delegationRecord, isSigner: false, isWritable: true },
+        { pubkey: delegationMetadata, isSigner: false, isWritable: true },
+        { pubkey: new PublicKey(DELEGATION_PROGRAM), isSigner: false, isWritable: false },
+        { pubkey: programId, isSigner: false, isWritable: false },
+        { pubkey: SystemProgram.programId, isSigner: false, isWritable: false },
+      ],
+      data: cat(await disc("delegate_room"), mintBuf, idBuf, freq, validator),
+    },
+  ]);
+  const prepare = delegation;
+  const assign = delegation;
+  const delegate = delegation;
   return { prepare, assign, delegate, room: room.toBase58() };
 }
 
