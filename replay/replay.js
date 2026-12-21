@@ -1,10 +1,9 @@
-// Reads the accounts behind the 07:00 round and prints them with the byte range each field comes
+// Reads the accounts behind the 03:52 UTC round of 21 December and prints them with the byte range each field comes
 // from. Nothing here writes: three reads, decoded by hand, and an honest line if a read fails.
 import { failLine } from "../foundation.js";
 const RPC = "https://api.devnet.solana.com";
-const ROOM = "Gh3JP3v7SvrTkcZJa5QM86dieRg4jTd67AHhPDFwBFwy";
-const VERDICT = "4sai8AJbEC83xW6iQUnL746gR22HhsS69EAcmQZvwXx6";
-const DRAW = "57Z83wNpfD4VFX4nAo2uv8Hs4VnkoHK3ANcUp98s1LZd";
+const ROOM = "6kQp4FPViAcsYEP53dXN43VTbUoVrsWPRFtdRBdZGkY4";
+const VERDICT = "D6cpLuRWbMz3AfG73maNWAkSSoQgTiDSJZJBsx2tJaP4";
 
 const MODES = { 0: "live (public room)", 1: "practice", 2: "solo" };
 const STATES = { 0: "open", 1: "live", 2: "closing", 3: "recorded" };
@@ -44,7 +43,7 @@ function rows(tbody, list) {
 }
 
 (async () => {
-  const [roomRaw, verdictRaw, drawRaw] = await Promise.all([readAccount(ROOM), readAccount(VERDICT), readAccount(DRAW)]);
+  const [roomRaw, verdictRaw] = await Promise.all([readAccount(ROOM), readAccount(VERDICT)]);
   const roomBody = document.getElementById("rp-room");
   const verdictBody = document.getElementById("rp-verdict");
 
@@ -79,12 +78,10 @@ function rows(tbody, list) {
     ]);
   }
 
-  if (drawRaw) {
-    const d = drawRaw.subarray(8);
-    const ddv = new DataView(d.buffer, d.byteOffset, d.byteLength);
-    if (roomBody) {
-      roomBody.innerHTML += `<tr><td>draw account</td><td><span class="mono">${DRAW}</span> holds nonce ${ddv.getBigUint64(32, true).toString()} and hash <span class="mono">${hex(d.subarray(40, 72))}</span>, marked used at ${when(ddv.getBigInt64(72, true))}</td><td class="mono">draw account, byte 40 onward</td></tr>`;
-    }
+  // This room carries no draw account: the harness that ran it did not write one. Saying so is
+  // better than printing an empty row for an account that was never created.
+  if (roomBody) {
+    roomBody.innerHTML += `<tr><td>draw</td><td>none: no draw account was written for this room, so the case hash here was not committed before the window opened</td><td class="mono">no draw PDA for this room</td></tr>`;
   }
 
   if (!verdictRaw) {
