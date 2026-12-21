@@ -1236,6 +1236,10 @@ export async function roomSnapshot(mint, roomId) {
     mode: b[72],
     seatCap: b[73],
     state: b[74],
+    // The room's own clock, not the client's reading of its id: opened_at is written by
+    // create_room, and the window the program enforces starts and ends from there.
+    openedAt: Number(dv.getBigInt64(75, true)),
+    windowStart: Number(dv.getBigInt64(83, true)),
     windowEnd: Number(dv.getBigInt64(91, true)),
     seats,
   };
@@ -1399,7 +1403,17 @@ export async function runPublicRound({ mint, roomId, verdict, fragilityAtOpen, e
   // The room belongs to the hour, so the honest deadline is the end of that hour. It is
   // checked against this browser's clock, which can drift; the cluster has the last word,
   // and start_room's RoomNotOpen above is what reports a room that ran past its hour.
-  const deadline = (Number(roomId) + 1) * 3600_000 + 5000;
+  // The deadline is the room's, not the client's guess from its id. opened_at is the timestamp
+  // create_room wrote, so the hour this room belongs to comes from the account itself: a room
+  // opened at 12:59 keeps the same hour boundary as one opened at 12:01, and a room id that is
+  // not an hour bucket (a solo round's id is a clock reading) no longer produces a deadline in
+  // the wrong century. A room that cannot be read falls back to the id, which is what the page
+  // opens public rooms with.
+  let deadline = (Number(roomId) + 1) * 3600_000 + 5000;
+  try {
+    const opened = await roomSnapshot(mint, roomId);
+    if (opened && opened.openedAt > 0) deadline = (Math.floor(opened.openedAt / 3600) + 1) * 3600_000 + 5000;
+  } catch (e) { /* keep the id-based fallback */ }
   let started = false;
   while (!started) {
     if (signal && signal.aborted) { const e = new Error("left the round before it started"); e.code = "LEFT"; throw e; }
