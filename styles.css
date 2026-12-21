@@ -1060,3 +1060,6 @@ header.bar nav{flex:1 1 100%;justify-content:flex-start;margin-left:0;margin-top
    and then waited for a wallet prompt that never came is the defect this marks against. */
 #h-wconnect.nextstep{outline:2px solid currentColor;outline-offset:2px;font-weight:600}
 .stalenote{display:block;margin-top:6px;font-size:.92em;opacity:.9}
+
+/* The visible marker for a proof row that is not part of the round in the entry. */
+.pf-tag{display:inline-block;font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;padding:2px 7px;margin:0 8px 4px 0;border:1px solid var(--caution);color:#7A5B12;background:var(--cautionTint)}

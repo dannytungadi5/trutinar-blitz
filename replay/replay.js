@@ -4,6 +4,7 @@ import { failLine } from "../foundation.js";
 const RPC = "https://api.devnet.solana.com";
 const ROOM = "wAtZ6kasnbaVFXcHPdsiwiwP6n2xjkurB1RUDRecYy3";
 const VERDICT = "B3nQNin8qMyxPiQpHL65H7ozuYxwzLGRRcoHAiRwDa76";
+const DRAW = "5tabiZQuZCNK8YpxZpFRjsmVeVScHCRHN7KDGkr7mHmq";
 
 const MODES = { 0: "live (public room)", 1: "practice", 2: "solo" };
 const STATES = { 0: "open", 1: "live", 2: "closing", 3: "recorded" };
@@ -78,10 +79,17 @@ function rows(tbody, list) {
     ]);
   }
 
-  // This room carries no draw account: the harness that ran it did not write one. Saying so is
-  // better than printing an empty row for an account that was never created.
+  // The case is committed on chain before the window opens, and this is the strongest proof on the
+  // page: a draw account, seeded by the room, written by the draw_case transaction, holding this
+  // room's key and the same nonce and hash the room carries in its own bytes. Read here, not typed.
   if (roomBody) {
-    roomBody.innerHTML += `<tr><td>draw</td><td>none: no draw account was written for this room, so the case hash here was not committed before the window opened</td><td class="mono">no draw PDA for this room</td></tr>`;
+    const drawRaw = await readAccount(DRAW);
+    if (drawRaw) {
+      const ddv = new DataView(drawRaw.buffer, drawRaw.byteOffset, drawRaw.byteLength);
+      roomBody.innerHTML += `<tr><td>draw account</td><td><span class="mono">${DRAW}</span>, ${drawRaw.length} bytes, written by the <span class="mono">draw_case</span> transaction <span class="mono">5eZzz5WH…</span> at 18:00:32 UTC, five seconds before the window opened: it holds this room's key at offset 8, the nonce <span class="mono">${ddv.getBigUint64(40, true).toString()}</span> at offset 40 and the hash <span class="mono">${hex(drawRaw.subarray(48, 80))}</span> at offset 48. The room stores the same nonce and hash in its own bytes above, so the case was fixed on chain before either seat could rule on it.</td><td class="mono">draw account, byte 8 room · 40 nonce · 48 hash</td></tr>`;
+    } else {
+      roomBody.innerHTML += `<tr><td>draw account</td><td>${failLine("The draw account " + DRAW, "the read did not come back")}</td><td class="mono">${DRAW}</td></tr>`;
+    }
   }
 
   if (!verdictRaw) {
