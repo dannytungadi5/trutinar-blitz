@@ -1,590 +1,159 @@
 {
- "generated_at": "2026-12-12T10:35:21.073Z",
+ "generated_at": "2026-12-21T06:09:33.773Z",
  "history_n": 5,
  "rooms": {
-  "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263:1796895587554": {
-   "title": "Room 1796895587554 · BONK",
-   "description": "open room, no ruling yet · fragility n/a at open · 2026-12-10T09:39:52.000Z · devnet"
-  },
-  "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263:1796900126009": {
-   "title": "Room 1796900126009 · BONK",
-   "description": "1 rug / 1 real · fragility 60.6 at open · 2026-12-10T10:56:56.000Z · devnet"
-  },
-  "3WBe9EuEkNKGvzmakuWn8D3GP93q4RhhJL6xC84cMyPJ:1796913165045005": {
-   "title": "Room 1796913165045005 · 3WBe9E",
-   "description": "open room, no ruling yet · fragility n/a at open · not recorded · devnet"
-  },
-  "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v:1796881942": {
-   "title": "Room 1796881942 · EPjFWd",
-   "description": "2 rug / 1 real · fragility 30.0 at open · 2026-12-10T05:54:07.000Z · devnet"
-  },
-  "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v:1796881406": {
-   "title": "Room 1796881406 · EPjFWd",
-   "description": "open room, no ruling yet · fragility n/a at open · not recorded · devnet"
-  },
-  "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v:1796880533": {
-   "title": "Room 1796880533 · EPjFWd",
-   "description": "open room, no ruling yet · fragility n/a at open · 2026-12-10T05:28:13.000Z · devnet"
-  },
-  "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263:499178": {
-   "title": "Room 499178 · BONK",
-   "description": "open room, no ruling yet · fragility 61.8 at open · 2026-12-12T03:14:05.000Z · devnet"
-  },
-  "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v:1796880463": {
-   "title": "Room 1796880463 · EPjFWd",
-   "description": "open room, no ruling yet · fragility n/a at open · 2026-12-10T05:26:58.000Z · devnet"
-  },
-  "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263:499150": {
-   "title": "Room 499150 · BONK",
-   "description": "1 rug / 1 real · fragility 60.2 at open · 2026-12-10T22:03:08.000Z · devnet"
-  },
-  "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v:1796881944": {
-   "title": "Room 1796881944 · EPjFWd",
-   "description": "open room, no ruling yet · fragility n/a at open · not recorded · devnet"
-  },
-  "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm:499186": {
-   "title": "Room 499186 · WIF",
-   "description": "1 rug / 1 real · fragility 55.2 at open · 2026-12-12T10:01:35.000Z · devnet"
-  },
-  "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN:1796929123195": {
-   "title": "Room 1796929123195 · JUP",
-   "description": "open room, no ruling yet · fragility 69.2 at open · 2026-12-10T18:58:59.000Z · devnet"
-  },
-  "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263:1797044400": {
-   "title": "Room 1797044400 · BONK",
-   "description": "open room, no ruling yet · fragility 50.0 at open · 2026-12-12T03:18:42.000Z · devnet"
-  },
-  "3WBe9EuEkNKGvzmakuWn8D3GP93q4RhhJL6xC84cMyPJ:1796913157544002": {
-   "title": "Room 1796913157544002 · 3WBe9E",
-   "description": "1 rug / 1 real · fragility 100.0 at open · 2026-12-10T14:36:23.000Z · devnet"
-  },
-  "3WBe9EuEkNKGvzmakuWn8D3GP93q4RhhJL6xC84cMyPJ:1796913095141000": {
-   "title": "Room 1796913095141000 · 3WBe9E",
-   "description": "1 rug / 1 real · fragility 100.0 at open · 2026-12-10T14:36:26.000Z · devnet"
-  },
-  "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v:1796880204": {
-   "title": "Room 1796880204 · EPjFWd",
-   "description": "open room, no ruling yet · fragility n/a at open · not recorded · devnet"
-  },
-  "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R:499184": {
-   "title": "Room 499184 · RAY",
-   "description": "open room, no ruling yet · fragility 61.5 at open · 2026-12-12T08:00:27.000Z · devnet"
-  },
-  "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN:499148": {
-   "title": "Room 499148 · JUP",
-   "description": "1 rug / 1 real · fragility 50.0 at open · 2026-12-10T20:44:57.000Z · devnet"
-  },
-  "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263:1796900318278": {
-   "title": "Room 1796900318278 · BONK",
-   "description": "2 rug / 0 real · fragility 60.7 at open · 2026-12-10T10:59:50.000Z · devnet"
-  },
-  "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v:1796880221": {
-   "title": "Room 1796880221 · EPjFWd",
-   "description": "open room, no ruling yet · fragility n/a at open · not recorded · devnet"
-  },
-  "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN:1796916072183": {
-   "title": "Room 1796916072183 · JUP",
-   "description": "open room, no ruling yet · fragility n/a at open · not recorded · devnet"
-  },
-  "3WBe9EuEkNKGvzmakuWn8D3GP93q4RhhJL6xC84cMyPJ:1796913153933001": {
-   "title": "Room 1796913153933001 · 3WBe9E",
-   "description": "open room, no ruling yet · fragility n/a at open · 2026-12-10T14:32:36.000Z · devnet"
-  },
-  "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN:1796929101411": {
-   "title": "Room 1796929101411 · JUP",
-   "description": "0 rug / 1 real · fragility 69.1 at open · 2026-12-10T18:59:29.000Z · devnet"
-  },
-  "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v:1796880205": {
-   "title": "Room 1796880205 · EPjFWd",
-   "description": "open room, no ruling yet · fragility n/a at open · not recorded · devnet"
-  },
-  "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN:1796927777001": {
-   "title": "Room 1796927777001 · JUP",
-   "description": "1 rug / 0 real · fragility 50.0 at open · 2026-12-10T17:54:10.000Z · devnet"
-  },
-  "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v:1796881943": {
-   "title": "Room 1796881943 · EPjFWd",
-   "description": "1 rug / 0 real · fragility 30.0 at open · 2026-12-10T05:54:10.000Z · devnet"
-  },
-  "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v:1796881729": {
-   "title": "Room 1796881729 · EPjFWd",
-   "description": "open room, no ruling yet · fragility n/a at open · not recorded · devnet"
-  },
-  "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R:499156": {
-   "title": "Room 499156 · RAY",
-   "description": "open room, no ruling yet · fragility 63.5 at open · not recorded · devnet"
-  },
-  "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263:1796900203920": {
-   "title": "Room 1796900203920 · BONK",
-   "description": "1 rug / 0 real · fragility 60.7 at open · 2026-12-10T10:57:55.000Z · devnet"
-  },
-  "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v:1796880392": {
-   "title": "Room 1796880392 · EPjFWd",
-   "description": "2 rug / 1 real · fragility 30.0 at open · 2026-12-10T05:28:32.000Z · devnet"
-  },
-  "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN:1796910152319": {
-   "title": "Room 1796910152319 · JUP",
-   "description": "1 rug / 0 real · fragility 68.8 at open · 2026-12-10T13:44:10.000Z · devnet"
-  },
-  "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v:1796880393": {
-   "title": "Room 1796880393 · EPjFWd",
-   "description": "1 rug / 0 real · fragility 30.0 at open · 2026-12-10T05:28:36.000Z · devnet"
-  },
-  "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263:1796895598501": {
-   "title": "Room 1796895598501 · BONK",
-   "description": "open room, no ruling yet · fragility n/a at open · 2026-12-10T09:40:03.000Z · devnet"
-  },
-  "3WBe9EuEkNKGvzmakuWn8D3GP93q4RhhJL6xC84cMyPJ:1796913177873011": {
-   "title": "Room 1796913177873011 · 3WBe9E",
-   "description": "open room, no ruling yet · fragility n/a at open · not recorded · devnet"
-  },
-  "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v:1796880218": {
-   "title": "Room 1796880218 · EPjFWd",
-   "description": "1 rug / 1 real · fragility 30.0 at open · 2026-12-10T05:25:05.000Z · devnet"
-  },
-  "3WBe9EuEkNKGvzmakuWn8D3GP93q4RhhJL6xC84cMyPJ:1796913111839003": {
-   "title": "Room 1796913111839003 · 3WBe9E",
-   "description": "open room, no ruling yet · fragility n/a at open · not recorded · devnet"
-  },
-  "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v:1796882103": {
-   "title": "Room 1796882103 · EPjFWd",
-   "description": "open room, no ruling yet · fragility n/a at open · 2026-12-10T05:54:23.000Z · devnet"
-  },
-  "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN:1796901751728": {
-   "title": "Room 1796901751728 · JUP",
-   "description": "2 rug / 0 real · fragility 68.8 at open · 2026-12-10T11:23:51.000Z · devnet"
-  },
-  "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL:499154": {
-   "title": "Room 499154 · JTO",
-   "description": "open room, no ruling yet · fragility 60.0 at open · not recorded · devnet"
-  },
-  "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN:1796915430920": {
-   "title": "Room 1796915430920 · JUP",
-   "description": "1 rug / 0 real · fragility 69.3 at open · 2026-12-10T15:11:43.000Z · devnet"
-  },
-  "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263:1796900415976": {
-   "title": "Room 1796900415976 · BONK",
-   "description": "1 rug / 0 real · fragility 60.7 at open · 2026-12-10T11:01:26.000Z · devnet"
-  },
-  "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN:1796928615434": {
-   "title": "Room 1796928615434 · JUP",
-   "description": "open room, no ruling yet · fragility 69.1 at open · not recorded · devnet"
-  },
-  "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN:1796916271223": {
-   "title": "Room 1796916271223 · JUP",
-   "description": "1 rug / 0 real · fragility 69.3 at open · 2026-12-10T15:28:48.000Z · devnet"
-  },
-  "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263:1796900117403": {
-   "title": "Room 1796900117403 · BONK",
-   "description": "open room, no ruling yet · fragility n/a at open · not recorded · devnet"
-  },
-  "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN:1796928998272": {
-   "title": "Room 1796928998272 · JUP",
-   "description": "open room, no ruling yet · fragility 69.1 at open · 2026-12-10T18:56:38.000Z · devnet"
-  },
-  "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN:1797044400": {
-   "title": "Room 1797044400 · JUP",
-   "description": "open room, no ruling yet · fragility 50.0 at open · 2026-12-12T03:15:03.000Z · devnet"
-  },
-  "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263:1796901718572": {
-   "title": "Room 1796901718572 · BONK",
-   "description": "1 rug / 1 real · fragility 60.3 at open · 2026-12-10T11:23:43.000Z · devnet"
-  },
-  "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v:1796881501": {
-   "title": "Room 1796881501 · EPjFWd",
-   "description": "open room, no ruling yet · fragility n/a at open · not recorded · devnet"
-  },
-  "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN:1796928618117": {
-   "title": "Room 1796928618117 · JUP",
-   "description": "0 rug / 1 real · fragility 69.1 at open · 2026-12-10T18:51:29.000Z · devnet"
-  },
-  "3WBe9EuEkNKGvzmakuWn8D3GP93q4RhhJL6xC84cMyPJ:1796913101597001": {
-   "title": "Room 1796913101597001 · 3WBe9E",
-   "description": "open room, no ruling yet · fragility n/a at open · 2026-12-10T14:31:43.000Z · devnet"
-  },
-  "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v:1796881306": {
-   "title": "Room 1796881306 · EPjFWd",
-   "description": "open room, no ruling yet · fragility n/a at open · not recorded · devnet"
-  },
-  "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v:1796881353": {
-   "title": "Room 1796881353 · EPjFWd",
-   "description": "open room, no ruling yet · fragility n/a at open · not recorded · devnet"
-  },
-  "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263:1796898793464": {
-   "title": "Room 1796898793464 · BONK",
-   "description": "1 rug / 0 real · fragility 60.7 at open · 2026-12-10T10:34:24.000Z · devnet"
-  },
-  "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v:1796880206": {
-   "title": "Room 1796880206 · EPjFWd",
-   "description": "open room, no ruling yet · fragility n/a at open · not recorded · devnet"
-  },
-  "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN:1797042107150": {
-   "title": "Room 1797042107150 · JUP",
-   "description": "1 rug / 0 real · fragility 50.0 at open · 2026-12-12T02:22:55.000Z · devnet"
-  },
-  "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v:1796880391": {
-   "title": "Room 1796880391 · EPjFWd",
-   "description": "1 rug / 1 real · fragility 30.0 at open · 2026-12-10T05:27:59.000Z · devnet"
-  },
-  "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN:1796907618347": {
-   "title": "Room 1796907618347 · JUP",
-   "description": "1 rug / 0 real · fragility 68.8 at open · 2026-12-10T13:02:25.000Z · devnet"
-  },
-  "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN:1796929238286": {
-   "title": "Room 1796929238286 · JUP",
-   "description": "open room, no ruling yet · fragility 50.0 at open · not recorded · devnet"
-  },
-  "orcaEKTdK7LKz57vaAYr9QeNsVEPfiu6QeMU1kektZE:499183": {
-   "title": "Room 499183 · ORCA",
-   "description": "1 rug / 1 real · fragility 70.3 at open · 2026-12-12T07:02:02.000Z · devnet"
-  },
-  "3WBe9EuEkNKGvzmakuWn8D3GP93q4RhhJL6xC84cMyPJ:1796913105690002": {
-   "title": "Room 1796913105690002 · 3WBe9E",
-   "description": "open room, no ruling yet · fragility n/a at open · 2026-12-10T14:31:49.000Z · devnet"
-  },
-  "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v:1796881437": {
-   "title": "Room 1796881437 · EPjFWd",
-   "description": "open room, no ruling yet · fragility n/a at open · not recorded · devnet"
-  },
-  "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v:1796880369": {
-   "title": "Room 1796880369 · EPjFWd",
-   "description": "open room, no ruling yet · fragility n/a at open · not recorded · devnet"
-  },
-  "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN:1796901730173": {
-   "title": "Room 1796901730173 · JUP",
-   "description": "0 rug / 2 real · fragility 68.8 at open · 2026-12-10T11:23:48.000Z · devnet"
-  },
-  "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v:1796880203": {
-   "title": "Room 1796880203 · EPjFWd",
-   "description": "open room, no ruling yet · fragility n/a at open · 2026-12-10T05:23:27.000Z · devnet"
-  },
-  "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v:1796881786": {
-   "title": "Room 1796881786 · EPjFWd",
-   "description": "open room, no ruling yet · fragility n/a at open · not recorded · devnet"
-  },
-  "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v:1796880374": {
-   "title": "Room 1796880374 · EPjFWd",
-   "description": "open room, no ruling yet · fragility n/a at open · 2026-12-10T05:25:29.000Z · devnet"
-  },
-  "orcaEKTdK7LKz57vaAYr9QeNsVEPfiu6QeMU1kektZE:1797059414815": {
-   "title": "Room 1797059414815 · ORCA",
-   "description": "1 rug / 0 real · fragility 70.3 at open · 2026-12-12T07:12:28.000Z · devnet"
-  },
-  "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263:1796899919570": {
-   "title": "Room 1796899919570 · BONK",
-   "description": "open room, no ruling yet · fragility n/a at open · not recorded · devnet"
-  },
-  "3WBe9EuEkNKGvzmakuWn8D3GP93q4RhhJL6xC84cMyPJ:1796913168007009": {
-   "title": "Room 1796913168007009 · 3WBe9E",
-   "description": "open room, no ruling yet · fragility n/a at open · not recorded · devnet"
-  },
-  "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v:1796881708": {
-   "title": "Room 1796881708 · EPjFWd",
-   "description": "open room, no ruling yet · fragility n/a at open · not recorded · devnet"
-  },
-  "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN:1796935205873": {
-   "title": "Room 1796935205873 · JUP",
-   "description": "1 rug / 1 real · fragility 50.0 at open · 2026-12-10T20:41:26.000Z · devnet"
-  },
-  "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v:1796881941": {
-   "title": "Room 1796881941 · EPjFWd",
-   "description": "1 rug / 1 real · fragility 30.0 at open · 2026-12-10T05:54:01.000Z · devnet"
-  },
-  "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263:1796901724794": {
-   "title": "Room 1796901724794 · BONK",
-   "description": "2 rug / 0 real · fragility 60.3 at open · 2026-12-10T11:23:46.000Z · devnet"
-  },
-  "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN:1796915932988": {
-   "title": "Room 1796915932988 · JUP",
-   "description": "open room, no ruling yet · fragility n/a at open · not recorded · devnet"
-  },
-  "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263:1796895615057": {
-   "title": "Room 1796895615057 · BONK",
-   "description": "1 rug / 1 real · fragility 60.7 at open · 2026-12-10T09:41:28.000Z · devnet"
-  },
-  "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN:1796910386510": {
-   "title": "Room 1796910386510 · JUP",
-   "description": "1 rug / 0 real · fragility 68.8 at open · 2026-12-10T13:47:55.000Z · devnet"
-  },
-  "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v:1796880394": {
-   "title": "Room 1796880394 · EPjFWd",
-   "description": "open room, no ruling yet · fragility n/a at open · not recorded · devnet"
-  },
-  "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v:1796881468": {
-   "title": "Room 1796881468 · EPjFWd",
-   "description": "open room, no ruling yet · fragility n/a at open · not recorded · devnet"
-  },
-  "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm:499179": {
-   "title": "Room 499179 · WIF",
-   "description": "1 rug / 1 real · fragility 55.2 at open · 2026-12-12T03:11:55.000Z · devnet"
-  },
-  "3WBe9EuEkNKGvzmakuWn8D3GP93q4RhhJL6xC84cMyPJ:1796913183947013": {
-   "title": "Room 1796913183947013 · 3WBe9E",
-   "description": "1 rug / 1 real · fragility 99.9 at open · 2026-12-10T14:34:32.000Z · devnet"
-  },
-  "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN:1796917460092": {
-   "title": "Room 1796917460092 · JUP",
-   "description": "1 rug / 0 real · fragility 69.3 at open · 2026-12-10T15:48:38.000Z · devnet"
-  },
-  "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN:1796918417554": {
-   "title": "Room 1796918417554 · JUP",
-   "description": "1 rug / 0 real · fragility 69.3 at open · 2026-12-10T16:04:33.000Z · devnet"
-  },
-  "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN:499154": {
-   "title": "Room 499154 · JUP",
-   "description": "open room, no ruling yet · fragility 61.8 at open · not recorded · devnet"
-  },
-  "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R:499149": {
-   "title": "Room 499149 · RAY",
-   "description": "1 rug / 1 real · fragility 50.0 at open · 2026-12-10T21:02:03.000Z · devnet"
-  },
-  "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v:1796880219": {
-   "title": "Room 1796880219 · EPjFWd",
-   "description": "2 rug / 1 real · fragility 30.0 at open · 2026-12-10T05:25:08.000Z · devnet"
-  },
-  "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v:1796880220": {
-   "title": "Room 1796880220 · EPjFWd",
-   "description": "1 rug / 0 real · fragility 30.0 at open · 2026-12-10T05:25:10.000Z · devnet"
-  },
-  "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN:1796928609966": {
-   "title": "Room 1796928609966 · JUP",
-   "description": "open room, no ruling yet · fragility 69.1 at open · not recorded · devnet"
-  },
-  "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN:1796920990203": {
-   "title": "Room 1796920990203 · JUP",
-   "description": "1 rug / 0 real · fragility 69.3 at open · 2026-12-10T16:47:26.000Z · devnet"
-  },
-  "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN:1796911295071": {
-   "title": "Room 1796911295071 · JUP",
-   "description": "1 rug / 0 real · fragility 68.8 at open · 2026-12-10T14:05:05.000Z · devnet"
-  },
-  "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN:1796928819062": {
-   "title": "Room 1796928819062 · JUP",
-   "description": "open room, no ruling yet · fragility 69.2 at open · not recorded · devnet"
-  },
-  "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263:1797044411": {
-   "title": "Room 1797044411 · BONK",
-   "description": "1 rug / 1 real · fragility 50.0 at open · 2026-12-12T03:31:07.000Z · devnet"
-  },
-  "3WBe9EuEkNKGvzmakuWn8D3GP93q4RhhJL6xC84cMyPJ:1796913170017010": {
-   "title": "Room 1796913170017010 · 3WBe9E",
-   "description": "open room, no ruling yet · fragility n/a at open · 2026-12-10T14:32:54.000Z · devnet"
-  },
-  "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm:499151": {
-   "title": "Room 499151 · WIF",
-   "description": "1 rug / 1 real · fragility 56.6 at open · 2026-12-10T23:02:25.000Z · devnet"
-  },
-  "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263:1796900280587": {
-   "title": "Room 1796900280587 · BONK",
-   "description": "open room, no ruling yet · fragility n/a at open · 2026-12-10T10:58:02.000Z · devnet"
-  },
-  "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263:1796900490857": {
-   "title": "Room 1796900490857 · BONK",
-   "description": "2 rug / 0 real · fragility 60.7 at open · 2026-12-10T11:02:42.000Z · devnet"
-  },
-  "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v:1796881550": {
-   "title": "Room 1796881550 · EPjFWd",
-   "description": "open room, no ruling yet · fragility n/a at open · not recorded · devnet"
-  },
-  "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3:499180": {
-   "title": "Room 499180 · PYTH",
-   "description": "open room, no ruling yet · fragility 63.6 at open · 2026-12-12T04:06:52.000Z · devnet"
-  },
-  "3WBe9EuEkNKGvzmakuWn8D3GP93q4RhhJL6xC84cMyPJ:1796913194047014": {
-   "title": "Room 1796913194047014 · 3WBe9E",
-   "description": "1 rug / 1 real · fragility 50.0 at open · 2026-12-10T14:34:26.000Z · devnet"
-  },
-  "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN:1796928613336": {
-   "title": "Room 1796928613336 · JUP",
-   "description": "open room, no ruling yet · fragility 69.1 at open · not recorded · devnet"
-  },
-  "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263:1796899977612": {
-   "title": "Room 1796899977612 · BONK",
-   "description": "1 rug / 0 real · fragility 60.6 at open · 2026-12-10T10:54:10.000Z · devnet"
-  },
-  "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263:499185": {
-   "title": "Room 499185 · BONK",
-   "description": "open room, no ruling yet · fragility 61.8 at open · 2026-12-12T09:00:33.000Z · devnet"
-  },
-  "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R:1796961792286": {
-   "title": "Room 1796961792286 · RAY",
-   "description": "1 rug / 0 real · fragility 63.5 at open · 2026-12-11T04:05:34.000Z · devnet"
+  "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263:302169": {
+   "title": "Room 302169 · BONK",
+   "description": "open room, no ruling yet · fragility 42.0 at open · 2026-12-21T03:38:25.000Z · devnet"
+  },
+  "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263:683578": {
+   "title": "Room 683578 · BONK",
+   "description": "open room, no ruling yet · fragility 42.0 at open · 2026-12-21T03:11:27.000Z · devnet"
+  },
+  "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3:499397": {
+   "title": "Room 499397 · PYTH",
+   "description": "open room, no ruling yet · fragility 65.8 at open · not recorded · devnet"
+  },
+  "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263:101418": {
+   "title": "Room 101418 · BONK",
+   "description": "open room, no ruling yet · fragility 42.0 at open · not recorded · devnet"
+  },
+  "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN:499398": {
+   "title": "Room 499398 · JUP",
+   "description": "open room, no ruling yet · fragility 69.0 at open · 2026-12-21T06:01:48.000Z · devnet"
+  },
+  "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263:853036": {
+   "title": "Room 853036 · BONK",
+   "description": "1 rug / 1 real · fragility 42.0 at open · 2026-12-21T04:05:31.000Z · devnet"
+  },
+  "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263:166692": {
+   "title": "Room 166692 · BONK",
+   "description": "1 rug / 1 real · fragility 42.0 at open · 2026-12-21T03:54:04.000Z · devnet"
+  },
+  "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263:609990": {
+   "title": "Room 609990 · BONK",
+   "description": "1 rug / 0 real · fragility 42.0 at open · 2026-12-21T03:28:05.000Z · devnet"
+  },
+  "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263:373572": {
+   "title": "Room 373572 · BONK",
+   "description": "open room, no ruling yet · fragility 42.0 at open · 2026-12-21T03:39:37.000Z · devnet"
+  },
+  "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263:32414": {
+   "title": "Room 32414 · BONK",
+   "description": "1 rug / 1 real · fragility 42.0 at open · 2026-12-21T04:08:30.000Z · devnet"
+  },
+  "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263:675002": {
+   "title": "Room 675002 · BONK",
+   "description": "open room, no ruling yet · fragility 42.0 at open · 2026-12-21T03:11:19.000Z · devnet"
+  },
+  "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263:715054": {
+   "title": "Room 715054 · BONK",
+   "description": "1 rug / 1 real · fragility 42.0 at open · 2026-12-21T04:53:12.000Z · devnet"
+  },
+  "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263:543912": {
+   "title": "Room 543912 · BONK",
+   "description": "1 rug / 1 real · fragility 42.0 at open · 2026-12-21T04:50:22.000Z · devnet"
+  },
+  "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263:610359": {
+   "title": "Room 610359 · BONK",
+   "description": "open room, no ruling yet · fragility 42.0 at open · not recorded · devnet"
+  },
+  "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263:787053": {
+   "title": "Room 787053 · BONK",
+   "description": "1 rug / 1 real · fragility 42.0 at open · 2026-12-21T03:14:23.000Z · devnet"
+  },
+  "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263:698625": {
+   "title": "Room 698625 · BONK",
+   "description": "1 rug / 1 real · fragility 42.0 at open · 2026-12-21T03:46:13.000Z · devnet"
+  },
+  "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263:337037": {
+   "title": "Room 337037 · BONK",
+   "description": "open room, no ruling yet · fragility 42.0 at open · 2026-12-21T03:39:01.000Z · devnet"
+  },
+  "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263:499393": {
+   "title": "Room 499393 · BONK",
+   "description": "open room, no ruling yet · fragility 43.0 at open · not recorded · devnet"
   }
  },
  "players": {
-  "HznYHV9MtZ78wwKFeZwcyABkewMSYp5r5BDNqYYiTdzU": {
-   "title": "Player HznY…TdzU",
-   "description": "31 seat(s) taken · last ruling 2026-12-10T10:54:10.000Z · devnet",
-   "seats": 31
+  "GTvgYQsLnPnHYN1ccrxPARCbesZWhQwtQE6rv3SdZuJd": {
+   "title": "Player GTvg…ZuJd",
+   "description": "16 seat(s) taken · last ruling not recorded · devnet",
+   "seats": 16
   },
-  "9pyJ6wodDZ5MdZgFPtg329cAiua6bRaHVkzsnMS6Lbeb": {
-   "title": "Player 9pyJ…Lbeb",
-   "description": "6 seat(s) taken · last ruling 2026-12-10T09:41:28.000Z · devnet",
-   "seats": 6
-  },
-  "DRK8qGYYm59quekGKF2ANQwNerbd94uxdy2ALc2q6yX2": {
-   "title": "Player DRK8…6yX2",
-   "description": "5 seat(s) taken · last ruling 2026-12-10T11:23:46.000Z · devnet",
-   "seats": 5
-  },
-  "H5NyUJqELFvoGW69L6Bi6pe7pQXsrnBtjpJYcUrWuzxV": {
-   "title": "Player H5Ny…uzxV",
-   "description": "2 seat(s) taken · last ruling 2026-12-10T05:54:10.000Z · devnet",
-   "seats": 2
-  },
-  "ATP4ZFHcher9iW4a6mKEiiP9LirERvJE3pgDrqF598jj": {
-   "title": "Player ATP4…98jj",
-   "description": "1 seat(s) taken · last ruling 2026-12-10T05:28:13.000Z · devnet",
+  "3absXvfzVKnSZuQ65me8F62JLHZCtQFCvdidiu8xXSyb": {
+   "title": "Player 3abs…XSyb",
+   "description": "1 seat(s) taken · last ruling 2026-12-21T03:38:25.000Z · devnet",
    "seats": 1
   },
-  "B14dWkpiHP4Uk6r8SCYKnuZmQ7AUfNj1QEokZ7hcQ9pF": {
-   "title": "Player B14d…Q9pF",
-   "description": "2 seat(s) taken · last ruling 2026-12-12T03:11:55.000Z · devnet",
-   "seats": 2
-  },
-  "DFmKJ3WYEHuKEtmnwSGGVoqBDciQXqgsYEYJirNdjeKy": {
-   "title": "Player DFmK…jeKy",
-   "description": "7 seat(s) taken · last ruling 2026-12-12T09:00:33.000Z · devnet",
-   "seats": 7
-  },
-  "Fvk7PkcHiH3gzECRXX1LCqqYbtTCCtwhbzx1DAX5DKEf": {
-   "title": "Player Fvk7…DKEf",
-   "description": "1 seat(s) taken · last ruling 2026-12-10T05:26:58.000Z · devnet",
+  "FFoe4nxks8FK5SnQmEEUWtpoCsEfCskvzCzretepamns": {
+   "title": "Player FFoe…amns",
+   "description": "1 seat(s) taken · last ruling 2026-12-21T03:11:27.000Z · devnet",
    "seats": 1
   },
-  "Dr1CxVSNwuQnVvzqbjy4vZXAxWuXqkC8qoXxYS2BEWeX": {
-   "title": "Player Dr1C…EWeX",
-   "description": "5 seat(s) taken · last ruling 2026-12-10T23:02:25.000Z · devnet",
-   "seats": 5
-  },
-  "7j9ZbZebnC3xVLLVrxfhQsyZwYmiLMNF6J8msibETUq4": {
-   "title": "Player 7j9Z…TUq4",
-   "description": "6 seat(s) taken · last ruling 2026-12-10T23:02:25.000Z · devnet",
-   "seats": 6
-  },
-  "7NDRCVtejwYPbLTkCwpfftgaVNr8XYZb38EdXc5PLLBs": {
-   "title": "Player 7NDR…LLBs",
-   "description": "5 seat(s) taken · last ruling 2026-12-12T09:00:33.000Z · devnet",
-   "seats": 5
-  },
-  "7mFGfEs2FSAn5PU28L45tit8XoWx8WX8jsRV4RAkinva": {
-   "title": "Player 7mFG…inva",
-   "description": "3 seat(s) taken · last ruling not recorded · devnet",
-   "seats": 3
-  },
-  "7Q6JBykEPPRzNFYJsSRXm7EDQ2JQQz9fFR2a5NTWcF71": {
-   "title": "Player 7Q6J…cF71",
-   "description": "1 seat(s) taken · last ruling 2026-12-12T03:18:42.000Z · devnet",
+  "AiZ8rUjtxK6o3Tmy3BmuX8mX5UFg7RKBaqSNAdrjJYrG": {
+   "title": "Player AiZ8…JYrG",
+   "description": "1 seat(s) taken · last ruling not recorded · devnet",
    "seats": 1
   },
-  "E5VaCyEXD5uqtKyu1oacanuJ52G1r9yazaFCH9bhbBjC": {
-   "title": "Player E5Va…bBjC",
-   "description": "8 seat(s) taken · last ruling 2026-12-10T14:34:26.000Z · devnet",
-   "seats": 8
-  },
-  "7QaWKTpSfwGdEPazhMjwqEMkVdyg1ap7uUcsLuupD5Pj": {
-   "title": "Player 7QaW…D5Pj",
-   "description": "7 seat(s) taken · last ruling 2026-12-10T14:34:26.000Z · devnet",
-   "seats": 7
-  },
-  "FvaHpoJvfCkjGNVuHBRhiUQW4pnqfkqFgEusBxwJhHUa": {
-   "title": "Player FvaH…hHUa",
-   "description": "6 seat(s) taken · last ruling 2026-12-10T11:02:42.000Z · devnet",
-   "seats": 6
-  },
-  "ALvzvZxD3ZoQcttbFMLdttVzchGMumaZNarFhTMmouBN": {
-   "title": "Player ALvz…ouBN",
-   "description": "3 seat(s) taken · last ruling 2026-12-10T11:02:42.000Z · devnet",
-   "seats": 3
-  },
-  "FomPFi8VgJXWzvnyvnez5LMFqBe8CzhUbJTPWhVyuqT4": {
-   "title": "Player FomP…uqT4",
-   "description": "2 seat(s) taken · last ruling 2026-12-11T04:05:34.000Z · devnet",
-   "seats": 2
-  },
-  "9UByZbFdkxM5YNkysCy8DYhADVv8PnsknReQ4Mrer621": {
-   "title": "Player 9UBy…r621",
-   "description": "3 seat(s) taken · last ruling 2026-12-10T05:27:59.000Z · devnet",
-   "seats": 3
-  },
-  "67H5PXzxEJUs9qubNfBLMDpMVBwEZT9iKc6koSSsbYp1": {
-   "title": "Player 67H5…bYp1",
-   "description": "2 seat(s) taken · last ruling 2026-12-10T05:28:36.000Z · devnet",
-   "seats": 2
-  },
-  "3vfPnuyScySn2x4RHQSq3M2tjeoSZKbpZ4S3vLBXspiS": {
-   "title": "Player 3vfP…spiS",
-   "description": "1 seat(s) taken · last ruling 2026-12-10T13:44:10.000Z · devnet",
+  "FRGTgX1HXq4tqocvApJDGGWm9srN1deN6aXMzkSaAa4m": {
+   "title": "Player FRGT…Aa4m",
+   "description": "1 seat(s) taken · last ruling 2026-12-21T06:01:48.000Z · devnet",
    "seats": 1
   },
-  "BgF4DBV6BtkoTa6vy9ChPDir6HHowR2zUeEC279WMkfq": {
-   "title": "Player BgF4…Mkfq",
-   "description": "3 seat(s) taken · last ruling 2026-12-10T05:25:10.000Z · devnet",
-   "seats": 3
-  },
-  "B3qsDMwWs6sfY4tvRrsFUYR5VE6hcMr1MNCdiccwaz2P": {
-   "title": "Player B3qs…az2P",
-   "description": "1 seat(s) taken · last ruling 2026-12-10T05:54:23.000Z · devnet",
+  "4kPb4hrEsqQzZZspFi36Tp42brPNkfgvubosJzFdGNG4": {
+   "title": "Player 4kPb…GNG4",
+   "description": "1 seat(s) taken · last ruling 2026-12-21T06:01:48.000Z · devnet",
    "seats": 1
   },
-  "9KGVPRgUuLHeP236hpsXjNjmVPCf2UdKKYXZaL4yFUME": {
-   "title": "Player 9KGV…FUME",
-   "description": "1 seat(s) taken · last ruling 2026-12-10T15:11:43.000Z · devnet",
+  "2qz37sF1QgcjrzPzpiRyEdH4PMu9CZCKNBZg8i9uyubu": {
+   "title": "Player 2qz3…yubu",
+   "description": "1 seat(s) taken · last ruling 2026-12-21T04:05:31.000Z · devnet",
    "seats": 1
   },
-  "Ehxff9RJ7rsasxG1ABLSwVvzP3fEQhQxCrNHFQd1qoRZ": {
-   "title": "Player Ehxf…qoRZ",
-   "description": "1 seat(s) taken · last ruling 2026-12-10T15:28:48.000Z · devnet",
+  "Hs8bmqvrd5rJFwLqW62RdCQ5AEcf9UDrTeAGr2fYT1da": {
+   "title": "Player Hs8b…T1da",
+   "description": "1 seat(s) taken · last ruling 2026-12-21T03:54:04.000Z · devnet",
    "seats": 1
   },
-  "2bEKfwufcDx6H4NrD3cWFuBDQLdtM2mfvj2xMCiwnfqw": {
-   "title": "Player 2bEK…nfqw",
-   "description": "2 seat(s) taken · last ruling 2026-12-10T18:51:29.000Z · devnet",
-   "seats": 2
-  },
-  "AhonkXsb64n8z29S7MnEBXJwNhqBuXpbpcsoidJnwDoB": {
-   "title": "Player Ahon…wDoB",
-   "description": "1 seat(s) taken · last ruling 2026-12-12T03:15:03.000Z · devnet",
+  "8wCQ3QN2mmVhzFRMQdVHr8pGfPGjGy5WvH3Eyoj4GYAk": {
+   "title": "Player 8wCQ…GYAk",
+   "description": "1 seat(s) taken · last ruling 2026-12-21T03:39:37.000Z · devnet",
    "seats": 1
   },
-  "DL3fedoKRQQympKa8tVT5YMcpURyJz3nEJKeK6NQA8fs": {
-   "title": "Player DL3f…A8fs",
-   "description": "1 seat(s) taken · last ruling 2026-12-10T05:23:27.000Z · devnet",
+  "CQrxig69b4z73GbtEcc9iEugzgPZnHRrsNvjBqzMVmWT": {
+   "title": "Player CQrx…VmWT",
+   "description": "1 seat(s) taken · last ruling 2026-12-21T04:08:30.000Z · devnet",
    "seats": 1
   },
-  "EocaoiFTrnAqrKcRoUUmLJTGL9WxzvJBwxsm2r7xv8Fs": {
-   "title": "Player Eoca…v8Fs",
-   "description": "1 seat(s) taken · last ruling 2026-12-10T05:25:29.000Z · devnet",
+  "CsHvcc4aZsQK2ApM1ZKHHNV572NQ6SKyniGqcsZUzpSp": {
+   "title": "Player CsHv…zpSp",
+   "description": "1 seat(s) taken · last ruling 2026-12-21T03:11:19.000Z · devnet",
    "seats": 1
   },
-  "7f2N8vMHwQvuxQTf7dEa7odvH6Pmn2VJrLtDSCfPX2qP": {
-   "title": "Player 7f2N…X2qP",
-   "description": "2 seat(s) taken · last ruling 2026-12-12T04:06:52.000Z · devnet",
-   "seats": 2
-  },
-  "2zMBGvu2zXUBPzhZvK2bp77ioBuTc7dJ1zxBjdBGWAE3": {
-   "title": "Player 2zMB…WAE3",
-   "description": "1 seat(s) taken · last ruling 2026-12-10T13:47:55.000Z · devnet",
+  "EX4sVmA4Mtg2xt9gPJZnJDjTnWAbunTCzunf3UnWe8AQ": {
+   "title": "Player EX4s…e8AQ",
+   "description": "1 seat(s) taken · last ruling 2026-12-21T04:53:12.000Z · devnet",
    "seats": 1
   },
-  "7wWsaN2BcFGJa2Hgu6DRNZsxCKEkxFJTtR5qFxjvRmN1": {
-   "title": "Player 7wWs…RmN1",
-   "description": "3 seat(s) taken · last ruling 2026-12-10T16:47:26.000Z · devnet",
-   "seats": 3
-  },
-  "Bf6S6McmqZ4Gy6bdBrhfDRc5EVXPoNHE59D5nPEpwq9n": {
-   "title": "Player Bf6S…wq9n",
-   "description": "2 seat(s) taken · last ruling 2026-12-10T05:25:10.000Z · devnet",
-   "seats": 2
-  },
-  "DUVDp7xH38VZ7TTG8fC9Pn11RKnkGzteFEkRZvJAG3nP": {
-   "title": "Player DUVD…G3nP",
-   "description": "1 seat(s) taken · last ruling 2026-12-10T14:05:05.000Z · devnet",
+  "E9tymFTYKLq9DPKVWAwSEDM2LGpTRrBM4V1EmacMU2VS": {
+   "title": "Player E9ty…U2VS",
+   "description": "1 seat(s) taken · last ruling 2026-12-21T04:50:22.000Z · devnet",
    "seats": 1
   },
-  "8CVyyZPMJP39EsFhRWKZrNV4Wop88ES2xLKCRF8DwhVi": {
-   "title": "Player 8CVy…whVi",
-   "description": "1 seat(s) taken · last ruling 2026-12-12T03:31:07.000Z · devnet",
+  "AawgZPXgte92KgAbyD7qcJQMKmsmQmQePWPuoHBc1Yki": {
+   "title": "Player Aawg…1Yki",
+   "description": "1 seat(s) taken · last ruling 2026-12-21T03:14:23.000Z · devnet",
+   "seats": 1
+  },
+  "CtB3MzAgVZpZwidNaC3bJ8q8sXuZwFRZhfCC1StoEKoK": {
+   "title": "Player CtB3…EKoK",
+   "description": "1 seat(s) taken · last ruling 2026-12-21T03:46:13.000Z · devnet",
+   "seats": 1
+  },
+  "BAcMVCoP2TnGQUzKnCbvk4koRvb7cR7GZTA55FW9NjHK": {
+   "title": "Player BAcM…NjHK",
+   "description": "1 seat(s) taken · last ruling 2026-12-21T03:39:01.000Z · devnet",
    "seats": 1
   }
  }

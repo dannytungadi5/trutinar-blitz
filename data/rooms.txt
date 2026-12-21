@@ -1,0 +1,56 @@
+<div class="note">A build-time copy of the docket, written when this build ran: 18 rooms from 18 room accounts, 8 with a verdict. The page at /room/ reads the cluster when it opens and is not this file.</div>
+<div class="rg"><span>JUP</span><span>1 room</span></div><div class="row"><div class="rk">01</div>
+      <div><div class="tk"><a href="/room/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN/499398/">JUP &middot; room 499398</a></div>
+      <div class="rmeta">closed &middot; no votes &middot; public &middot; opened 2026-12-21 &middot; no record</div></div>
+      <div class="sc">no record</div></div><div class="rg"><span>PYTH</span><span>1 room</span></div><div class="row"><div class="rk">01</div>
+      <div><div class="tk"><a href="/room/HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3/499397/">PYTH &middot; room 499397</a></div>
+      <div class="rmeta">open &middot; public &middot; opened 2026-12-21 &middot; no votes yet</div></div>
+      <div class="sc">open</div></div><div class="rg"><span>Bonk</span><span>16 rooms &middot; 8 with a verdict</span></div><div class="row"><div class="rk">01</div>
+      <div><div class="tk"><a href="/room/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/715054/">Bonk &middot; room 715054</a></div>
+      <div class="rmeta">recorded &middot; public &middot; opened 2026-12-21 &middot; public record &middot; 1 rug / 1 real &middot; 50.00% split &middot; 1 dissent</div></div>
+      <div class="sc">split</div></div><div class="row"><div class="rk">02</div>
+      <div><div class="tk"><a href="/room/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/543912/">Bonk &middot; room 543912</a></div>
+      <div class="rmeta">recorded &middot; public &middot; opened 2026-12-21 &middot; public record &middot; 1 rug / 1 real &middot; 50.00% split &middot; 1 dissent</div></div>
+      <div class="sc">split</div></div><div class="row"><div class="rk">03</div>
+      <div><div class="tk"><a href="/room/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/32414/">Bonk &middot; room 32414</a></div>
+      <div class="rmeta">recorded &middot; public &middot; opened 2026-12-21 &middot; public record &middot; 1 rug / 1 real &middot; 50.00% split &middot; 1 dissent</div></div>
+      <div class="sc">split</div></div><div class="row"><div class="rk">04</div>
+      <div><div class="tk"><a href="/room/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/499393/">Bonk &middot; room 499393</a></div>
+      <div class="rmeta">open &middot; public &middot; opened 2026-12-21 &middot; no votes yet</div></div>
+      <div class="sc">open</div></div><div class="row"><div class="rk">05</div>
+      <div><div class="tk"><a href="/room/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/853036/">Bonk &middot; room 853036</a></div>
+      <div class="rmeta">recorded &middot; public &middot; opened 2026-12-21 &middot; public record &middot; 1 rug / 1 real &middot; 50.00% split &middot; 1 dissent</div></div>
+      <div class="sc">split</div></div><div class="row"><div class="rk">06</div>
+      <div><div class="tk"><a href="/room/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/166692/">Bonk &middot; room 166692</a></div>
+      <div class="rmeta">recorded &middot; public &middot; opened 2026-12-21 &middot; public record &middot; 1 rug / 1 real &middot; 50.00% split &middot; 1 dissent</div></div>
+      <div class="sc">split</div></div><div class="row"><div class="rk">07</div>
+      <div><div class="tk"><a href="/room/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/101418/">Bonk &middot; room 101418</a></div>
+      <div class="rmeta">open &middot; public &middot; opened 2026-12-21 &middot; no votes yet</div></div>
+      <div class="sc">open</div></div><div class="row"><div class="rk">08</div>
+      <div><div class="tk"><a href="/room/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/698625/">Bonk &middot; room 698625</a></div>
+      <div class="rmeta">recorded &middot; public &middot; opened 2026-12-21 &middot; public record &middot; 1 rug / 1 real &middot; 50.00% split &middot; 1 dissent</div></div>
+      <div class="sc">split</div></div><div class="row"><div class="rk">09</div>
+      <div><div class="tk"><a href="/room/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/610359/">Bonk &middot; room 610359</a></div>
+      <div class="rmeta">open &middot; public &middot; opened 2026-12-21 &middot; no votes yet</div></div>
+      <div class="sc">open</div></div><div class="row"><div class="rk">10</div>
+      <div><div class="tk"><a href="/room/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/373572/">Bonk &middot; room 373572</a></div>
+      <div class="rmeta">closed &middot; no votes &middot; public &middot; opened 2026-12-21 &middot; no record</div></div>
+      <div class="sc">no record</div></div><div class="row"><div class="rk">11</div>
+      <div><div class="tk"><a href="/room/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/337037/">Bonk &middot; room 337037</a></div>
+      <div class="rmeta">closed &middot; no votes &middot; public &middot; opened 2026-12-21 &middot; no record</div></div>
+      <div class="sc">no record</div></div><div class="row"><div class="rk">12</div>
+      <div><div class="tk"><a href="/room/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/302169/">Bonk &middot; room 302169</a></div>
+      <div class="rmeta">closed &middot; no votes &middot; public &middot; opened 2026-12-21 &middot; no record</div></div>
+      <div class="sc">no record</div></div><div class="row"><div class="rk">13</div>
+      <div><div class="tk"><a href="/room/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/609990/">Bonk &middot; room 609990</a></div>
+      <div class="rmeta">recorded &middot; solo &middot; opened 2026-12-21 &middot; practice record &middot; 1 rug / 0 real &middot; 0.00% split &middot; 0 dissent</div></div>
+      <div class="sc">rug</div></div><div class="row"><div class="rk">14</div>
+      <div><div class="tk"><a href="/room/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/787053/">Bonk &middot; room 787053</a></div>
+      <div class="rmeta">recorded &middot; public &middot; opened 2026-12-21 &middot; public record &middot; 1 rug / 1 real &middot; 50.00% split &middot; 1 dissent</div></div>
+      <div class="sc">split</div></div><div class="row"><div class="rk">15</div>
+      <div><div class="tk"><a href="/room/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/683578/">Bonk &middot; room 683578</a></div>
+      <div class="rmeta">closed &middot; no votes &middot; public &middot; opened 2026-12-21 &middot; no record</div></div>
+      <div class="sc">no record</div></div><div class="row"><div class="rk">16</div>
+      <div><div class="tk"><a href="/room/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/675002/">Bonk &middot; room 675002</a></div>
+      <div class="rmeta">closed &middot; no votes &middot; public &middot; opened 2026-12-21 &middot; no record</div></div>
+      <div class="sc">no record</div></div>
