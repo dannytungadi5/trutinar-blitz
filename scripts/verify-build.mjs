@@ -124,7 +124,19 @@ console.log("case derivation:\n  " + table.join("\n  "));
     }
     return out;
   };
-  const files = walk(".");
+  // The scan reads the tree that ships, and that is the tracked tree, not the working directory. On
+  // 21 December this check reported absolute build-machine paths in target/ as "served files":
+  // target/ is not tracked, the site answers 404 for it, and the check was describing the machine
+  // that ran it. A checkout without git falls back to the disk walk, so a tarball still gets scanned.
+  let files;
+  try {
+    const { execFileSync } = await import("node:child_process");
+    const listed = execFileSync("git", ["ls-files", "-z"], { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
+    files = listed.split("\0").filter(Boolean).filter((f) => /\.(js|mjs|css|html|json|txt|md|svg|webmanifest|xml|sh|toml)$/i.test(f) && !skip.test(f));
+    if (!files.length) files = walk(".");
+  } catch (e) {
+    files = walk(".");
+  }
   const nameHits = [];
   const pathHits = [];
   for (const f of files) {
