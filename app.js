@@ -33,18 +33,10 @@ import {
 
 const PROGRAM = NETWORK.program;
 
-/* One seat in a public room can be taken by an automated clerk this project runs, not by a second
-   person. The program has no field for that: a seat carries a player key and a simulated byte the
-   program never sets from the seat itself, so a clerk seat reads back as an ordinary seat with
-   simulated = 0. The address list below is the only place the difference can be stated, so every
-   page that names a seat checks it, and the build refuses to ship if the list is empty while the
-   pages still speak of an automated seat. */
-const AUTOMATED = ["DFmKJ3WYEHuKEtmnwSGGVoqBDciQXqgsYEYJirNdjeKy"];
-const isAutomated = (addr) => typeof addr === "string" && AUTOMATED.includes(addr);
-/* The official sentence, used word for word on the page, in the README and in the video: the
-   full address stays in it, never shortened. */
-const CLERK_SENTENCE =
-  "The second seat in a public room is an automated clerk, not a person: wallet DFmKJ3WYEHuKEtmnwSGGVoqBDciQXqgsYEYJirNdjeKy rules rug when fragility at open reads 50.0 or higher and real below that, and every transaction it signs carries a memo saying so.";
+/* Both seats in a public room are people. An earlier build had the second seat taken by an
+   automated clerk; that clerk is not part of this build, nothing here takes a seat on its own, and
+   no page may say a seat is automated. The room account is the whole truth: two player keys, two
+   votes, and nobody else. */
 /* Is this room over? The program's state byte says so from 2 up, and the window says so once its
    sixty seconds plus the grace have passed. For a room nobody closed those two disagree: the state
    still reads LIVE while the clock says the round is finished. Every surface asks this one question
@@ -67,9 +59,7 @@ const closedWord = (r) => {
 
 const seatComposition = (seats) => {
   const list = Array.isArray(seats) ? seats : [];
-  const auto = list.filter((x) => x && isAutomated(x.player)).length;
-  const human = list.length - auto;
-  return `${human} human${human === 1 ? "" : "s"}${auto ? `, ${auto} automated clerk${auto === 1 ? "" : "s"}` : ""}`;
+  return `${list.length} human${list.length === 1 ? "" : "s"}`;
 };
 
 /* Every byte label on a page is read from the same field table the decoder uses, so a
@@ -582,11 +572,10 @@ function paintKickerRoom() {
   const h = currentHour();
   const bucket = h.bucket;
   if (el) el.textContent = " \u00b7 room " + String(bucket);
-  // This hour's room can already be finished, and with an automated clerk taking the second seat
-  // that is the ordinary case: a person opens the room, the clerk sits, and the round closes about
-  // a minute later. A judge reading the front page deserves to know that before pressing anything,
-  // so the kicker reads the room's state once and says it. Only the words change here: the bucket,
-  // the case and the room id are untouched, and if the read fails the plain room number stands.
+  // This hour's room can already be finished by two other people, and then Join is a dead end. A
+  // judge reading the front page deserves to know that before pressing anything, so the kicker
+  // reads the room's state once and says it. Only the words change here: the bucket, the case and
+  // the room id are untouched, and if the read fails the plain room number stands.
   if (!h.token || typeof wallet === "undefined" || !wallet || typeof wallet.roomSnapshot !== "function") return;
   // Fail closed. Until the room has been read the page must not name a room to join and must not
   // leave the join enabled, because "unknown" is not "open": on 12 Dec three of seven fresh loads
@@ -836,7 +825,7 @@ function paintWaiting({ seats, cap, roomId }) {
   }
   if (waitPainted === seats && waitTimer) return;
   waitPainted = seats;
-  el.innerHTML = `<strong>You hold seat ${seats} of ${cap} in the ${hourLabel(roomId)} public round.</strong> Your seat is on chain; nothing is being signed right now and nothing is written until a second player takes the other seat. The second seat is taken automatically by this project\u2019s automated clerk if no person takes it, and the seat table names that seat. Waiting is optional: a solo practice record writes now, and the chain marks it <strong>practice</strong>. The clock starts the moment a second player arrives, and the ruling window is sixty seconds from then. The next public round opens at ${hourLabel(Number(roomId) + 1)} your local time, in <span id="h-waitclock">${clockToNextHour()}</span>. You can check the seat yourself: <a class="mono" href="/room/${state.tokens[state.index].mint}/${roomId}/">room ${roomId} on devnet</a> <a href="#" id="h-solo-now">Write a solo practice record now</a> \u00b7 <a href="#" id="h-leave">Leave this round</a>`;
+  el.innerHTML = `<strong>You hold seat ${seats} of ${cap} in the ${hourLabel(roomId)} public round.</strong> Your seat is on chain; nothing is being signed right now and nothing is written until a second player takes the other seat. A public round needs two people, and nobody takes that seat for you. Waiting is optional: a solo practice record writes now, and the chain marks it <strong>practice</strong>. The clock starts the moment a second player arrives, and the ruling window is sixty seconds from then. The next public round opens at ${hourLabel(Number(roomId) + 1)} your local time, in <span id="h-waitclock">${clockToNextHour()}</span>. If you would rather watch a real two-person round before you play one, <a href="/replay/">the replay page walks through one</a>. You can check the seat yourself: <a class="mono" href="/room/${state.tokens[state.index].mint}/${roomId}/">room ${roomId} on devnet</a> <a href="#" id="h-solo-now">Write a solo practice record now</a> \u00b7 <a href="#" id="h-leave">Leave this round</a>`;
   const sn = $("h-solo-now");
   if (sn) sn.onclick = (ev) => {
     ev.preventDefault();
@@ -1126,7 +1115,7 @@ async function wireWallet(t, verdict) {
             return;
           }
           // A failure on this page is not proof the round failed: the room may have been closed
-          // and recorded by the second seat, by the clerk, or by the other player's browser. On
+          // and recorded by the second seat or by the other player's browser. On
           // 12 Dec this path told a player the round "did not go through" while its record was
           // already on chain. The chain is asked before the page says anything about the outcome.
           const why = e && e.message ? e.message : String(e);
@@ -1500,8 +1489,7 @@ function recordHtml(rec, address, archived) {
   } else {
     rows.push(kv("state", roomIsOver(rec) && Number(rec.state) < 2 ? closedWord(rec) : STATE_NAMES[rec.state] || rec.state));
     rows.push(kv("seat cap", rec.seat_cap));
-    const chkAuto = (rec.seats || []).filter((x) => x && isAutomated(x.player)).length;
-    rows.push(kv("seats filled", chkAuto ? `${rec.seats.length} of ${rec.seat_cap} \u00b7 ${seatComposition(rec.seats)}` : `${rec.seats.length} (${rec.seats.filter((s) => s.simulated).length} simulated)`));
+    rows.push(kv("seats filled", `${rec.seats.length} of ${rec.seat_cap} \u00b7 ${seatComposition(rec.seats)}`));
     rows.push(kv("window", windowText(rec.window_start, rec.window_end)));
     rows.push(kv("seat votes", rec.seats.map((s) => VOTE_NAMES[s.verdict] || s.verdict).join(", ") || "none yet"));
     rows.push(kv("draw nonce", rec.draw_nonce));
@@ -1624,20 +1612,6 @@ async function renderPlayerPage(address) {
   const box = $("pp-body");
   const ppAddr = $("pp-addr");
   ppAddr.textContent = address;
-  // A clerk seat is opened by people clicking the address in a room table, so the page it lands
-  // on has to say what that address is before it shows a single vote.
-  if (isAutomated(address)) {
-    const chip = document.createElement("span");
-    chip.className = "badge drawn";
-    chip.textContent = "automated clerk";
-    chip.style.marginLeft = "10px";
-    ppAddr.after(chip);
-    const banner = document.createElement("div");
-    banner.className = "note";
-    banner.style.marginTop = "12px";
-    banner.textContent = CLERK_SENTENCE + " This address is not a person, and the record it appears in does not say so on chain.";
-    chip.after(banner);
-  }
   box.innerHTML = `<div class="note">reading the program accounts from devnet…</div>`;
   let rooms;
   let verdicts;
@@ -1830,7 +1804,7 @@ async function renderRoomPage(mint, roomId) {
         <div class="note">Read ${rooms.length} room accounts from devnet and none carries this mint with room id ${esc(roomId)}. Nothing is shown rather than a guessed room.</div>
         <div class="note">A room is opened by the first player who joins it, so a link to a room nobody opened has nothing to show. The room open now is <strong>${esc(String(h.bucket))}</strong>, the ${esc(hourLabel(h.bucket))} round, case <strong>${esc(hourCaseName(h))}</strong>.${openNow ? " That is the room in this address: it has not been opened yet." : ""}</div>
         <div class="rulingwrap" style="margin-top:14px"><button class="btn" id="rr-join" style="min-width:0;padding:14px 18px;font-size:19px">Join room ${esc(String(h.bucket))} \u00b7 ${esc(hourCaseName(h))}</button></div>
-        <div class="note" id="rr-join-note">Joining takes one of the room's two seats and opens it if it is not open yet. Once a person has opened the room, this project's automated clerk takes the second seat: it votes RUG at fragility 50.0 or higher and REAL below that, by a fixed rule, and its transactions carry a memo saying so.${door ? " " + door : ""}</div>`;
+        <div class="note" id="rr-join-note">Joining takes one of the room's two seats and opens it if it is not open yet. The other seat is a person's: a public round needs two people, and nobody sits there for you. If you are alone in the room the round waits, and a solo practice record is the other way in. <a href="/replay/">The replay page</a> walks through a real two-person round.${door ? " " + door : ""}</div>`;
       const jb = $("rr-join");
       if (jb) jb.onclick = () => { if (startPublicJoin) startPublicJoin(); };
       return;
@@ -1878,10 +1852,8 @@ async function renderRoomPage(mint, roomId) {
     const nowScore = hashMatches && payload ? payload.fragility : null;
     const nowAge = payload ? ageLine(payload.fetched_at) : null;
 
-    const autoSeats = r.seats.filter((x) => x && isAutomated(x.player)).length;
     const composition = seatComposition(r.seats);
-    const humanSeats = r.seats.length - autoSeats;
-    const seatLine = `${r.seats.length} seat${r.seats.length === 1 ? "" : "s"} \u00b7 ${humanSeats} human${humanSeats === 1 ? "" : "s"}${autoSeats ? ` \u00b7 ${autoSeats} automated clerk${autoSeats === 1 ? "" : "s"}` : ""}`;
+    const seatLine = `${r.seats.length} seat${r.seats.length === 1 ? "" : "s"} \u00b7 ${composition}`;
     const rows = [
       ["room account", `<a class="mono" href="https://explorer.solana.com/address/${esc(room.address)}?cluster=devnet" target="_blank" rel="noopener">${esc(room.address)}</a>`, "the account this page read"],
       ["state", `${stateWord}${roomIsOver(r) && Number(r.state) < 2 ? " (window closed, state byte still " + r.state + ")" : ""}`, roomByte("state")],
@@ -1933,7 +1905,7 @@ async function renderRoomPage(mint, roomId) {
         <table class="sourcetable"><thead><tr><th>seat</th><th>vote</th><th>player</th><th>submitted</th></tr></thead><tbody>
         ${against.map(({ v, i }) => {
           const st = roomSeat(i);
-          return `<tr><td>${i + 1}</td><td>${VOTE_NAMES[v]}</td><td class="mono">${st ? `<a class="plink" href="/player/${st.player}">${st.player.slice(0, 8)}…</a>${isAutomated(st.player) ? ' <span class="badge drawn">automated clerk</span>' : ""}` : "not in the room account"}</td><td class="src">${st ? new Date(st.submitted_at * 1000).toISOString() : "—"}</td></tr>`;
+          return `<tr><td>${i + 1}</td><td>${VOTE_NAMES[v]}</td><td class="mono">${st ? `<a class="plink" href="/player/${st.player}">${st.player.slice(0, 8)}…</a>` : "not in the room account"}</td><td class="src">${st ? new Date(st.submitted_at * 1000).toISOString() : "—"}</td></tr>`;
         }).join("")}
         </tbody></table>
         <div class="note">${signal.ok ? `Signal tag from the VerdictSubmitted event in transaction <span class="mono">${signal.signature.slice(0, 12)}…</span>` : signal.reason + ". The account stores the votes, not why a seat voted that way."}</div>`;
@@ -1963,18 +1935,12 @@ async function renderRoomPage(mint, roomId) {
              <table class="sourcetable"><thead><tr><th>seat</th><th>player</th><th>vote</th><th>submitted</th></tr></thead><tbody>${r.seats
                .map(
                  (s, i) =>
-                   `<tr><td>${i + 1}</td><td class="mono" style="white-space:nowrap"><a class="plink" href="/player/${s.player}">${s.player.slice(0, 10)}…</a>${
-                       isAutomated(s.player) ? '<br><span class="badge drawn">automated clerk</span>' : ""
-                     }</td><td>${VOTE_NAMES[s.verdict] || "no vote"}${
+                   `<tr><td>${i + 1}</td><td class="mono" style="white-space:nowrap"><a class="plink" href="/player/${s.player}">${s.player.slice(0, 10)}…</a></td><td>${VOTE_NAMES[s.verdict] || "no vote"}${
                      s.simulated ? " sim" : ""
                    }</td><td class="src">${Number(s.submitted_at) ? new Date(Number(s.submitted_at) * 1000).toISOString().slice(0, 19).replace("T", " ") : "—"}</td></tr>`
                )
                .join("")}</tbody></table>
-             <div class="note">Every seat on the room account, each linked to that player's record: every seat they took, the vote, and when. The account stores the vote byte, not a reason, so the player page never gives one.</div>${
-               autoSeats
-                 ? `<div class="note" style="margin-top:10px"><strong>The automated clerk seat.</strong> ${CLERK_SENTENCE} The program has no field that marks a seat as automated and no instruction that can set one, so the simulated count stored on chain reads 0 even while a clerk holds a seat: the seat's player address is the evidence, not that number.</div>`
-                 : ""
-             }`
+             <div class="note">Every seat on the room account, each linked to that player's record: every seat they took, the vote, and when. The account stores the vote byte, not a reason, so the player page never gives one.</div>`
           : ""
       }
       ${
@@ -2145,9 +2111,7 @@ async function renderRooms() {
             if (placeholderHashPrefix(r.evidence_hash) !== null) {
               return `<div class="row"><div class="rk">${String(i + 1).padStart(2, "0")}</div>
       <div><div class="tk"><a href="/room/${mint}/${r.room_id}/">${symOf(mint)} &middot; room ${r.room_id}</a></div>
-      <div class="rmeta">${MODE_NAMES[r.mode] || "mode " + r.mode} &middot; opened ${when} &middot; not published by this build${
-                (r.seats || []).some((x) => x && isAutomated(x.player)) ? ' &middot; <span class="badge drawn">1 automated clerk seat</span>' : ""
-              }</div></div>
+      <div class="rmeta">${MODE_NAMES[r.mode] || "mode " + r.mode} &middot; opened ${when} &middot; not published by this build</div></div>
       <div class="sc"></div></div>`;
             }
             const v = verdictFor(r.room_id);
@@ -2158,9 +2122,7 @@ async function renderRooms() {
             const word = v ? (v.rug_votes === v.real_votes ? "split" : v.rug_votes > v.real_votes ? "rug" : "real") : over ? "no record" : "open";
             return `<div class="row"><div class="rk">${String(i + 1).padStart(2, "0")}</div>
       <div><div class="tk"><a href="/room/${mint}/${r.room_id}/">${symOf(mint)} &middot; room ${r.room_id}</a></div>
-      <div class="rmeta">${roomIsOver(r) && Number(r.state) < 2 ? closedWord(r) : STATE_NAMES[r.state] || "state " + r.state} &middot; room opened ${MODE_NAMES[r.mode] || "mode " + r.mode} &middot; ${when} &middot; ${verdictBit}${
-                (r.seats || []).some((x) => x && isAutomated(x.player)) ? ' &middot; <span class="badge drawn">1 automated clerk seat</span>' : ""
-              }</div></div>
+      <div class="rmeta">${roomIsOver(r) && Number(r.state) < 2 ? closedWord(r) : STATE_NAMES[r.state] || "state " + r.state} &middot; room opened ${MODE_NAMES[r.mode] || "mode " + r.mode} &middot; ${when} &middot; ${verdictBit}</div></div>
       <div class="sc">${word}</div></div>`;
           })
           .join("");
@@ -2387,10 +2349,8 @@ async function boot() {
         }
       }
     }
-    // A room this hour can already be finished, and now that an automated clerk takes the second
-    // seat that is the ordinary case rather than a rare one: a person opens the room, the clerk
-    // sits, and the round closes about a minute later. Offering Join there is a dead end, so the
-    // page says the hour's room is finished and names the next one instead of sending a judge
+    // A room this hour can already be finished by two other people, and then Join is a dead end:
+    // the page says the hour's room is finished and names the next one instead of sending a judge
     // into a closed room.
     if (hourRoomFinished) {
       const pre0 = $("h-pre");

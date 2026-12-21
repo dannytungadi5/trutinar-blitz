@@ -319,6 +319,13 @@ One finished round replayed step by step, including the transaction that failed:
 
 MIT, in [`LICENSE`](LICENSE). The devnet program, the payloads and the pages are all under it.
 
-## The automated clerk seat
+## Both seats are people
 
-A public room has two seats. Once a person has opened the room, an automated clerk run by this project can take the second seat (devnet address `DFmKJ3WYEHuKEtmnwSGGVoqBDciQXqgsYEYJirNdjeKy`). It is not a second person, and the room page says so: the seat carries an "automated clerk" chip, the seat line reads "seats filled 2 of 2 · 1 human, 1 automated clerk", and the page states the clerk's rule. The rule is fixed and public: the clerk votes RUG when the token's fragility is 50.0 or higher and REAL below that, with no discretion, and every transaction it sends carries a memo saying it is the automated clerk. The clerk only ever joins a room a person opened; it never opens a room, never writes a record on its own, and never sits in a practice round. The program itself has no bot field and no instruction that can set one, so the simulated count stored on chain reads 0 even while the clerk holds a seat: the seat's player address is the evidence, not that number.
+A public room has two seats and both are a person's. The first player to join opens the room and
+holds one seat; the second person to join takes the other, and the sixty-second ruling window starts
+when they do. Nothing in this build takes a seat on its own, so a room with one player waits: the
+waiting panel says so, offers the solo practice record, and points at `/replay/`, where a real
+two-person round can be read from the chain without playing one.
+
+An earlier build ran an automated clerk that could take the second seat. It is not part of this
+build, no page claims it, and the seat table shows only the player addresses the program has.

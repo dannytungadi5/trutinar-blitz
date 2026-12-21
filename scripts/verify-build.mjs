@@ -89,20 +89,19 @@ for (let h = 0; h < 4; h++) {
 }
 console.log("case derivation:\n  " + table.join("\n  "));
 
-// The automated clerk can only be named by the address list in app.js: the program stores no bot
-// flag, so a clerk seat reads back as an ordinary seat with simulated = 0. If that list goes empty
-// while the pages still speak of an automated seat, the honest label silently becomes a false one.
-// A build that cannot tell a clerk seat from a person must not ship.
+// Both seats in a public room are people. An earlier build had an automated clerk take the second
+// seat; that clerk is not part of this build, so a page that still claims one is claiming something
+// the deployment cannot do. This refuses to ship a page that names a clerk seat, and it refuses to
+// ship one that still carries the old address list, because the list is what made the claim look
+// verified.
 {
   const fsx = await import("node:fs");
   const src = fsx.readFileSync("app.js", "utf8");
-  const m = src.match(/const AUTOMATED = \[([\s\S]*?)\]/);
-  const keys = m ? [...m[1].matchAll(/"([1-9A-HJ-NP-Za-km-z]{32,44})"/g)].map((x) => x[1]) : [];
-  if (!keys.length) problems.push("app.js: AUTOMATED is empty or missing, but the pages name an automated seat");
-  const mentions = (src.match(/automated clerk/g) || []).length;
-  if (mentions < 3) problems.push(`app.js: the automated clerk is disclosed in ${mentions} place(s), expected at least 3 (seat chip, composition line, voting rule)`);
-  for (const f of ["index.html", "room/index.html"]) {
-    if (fsx.existsSync(f) && /0 simulated/.test(fsx.readFileSync(f, "utf8"))) problems.push(`${f}: carries a bare "0 simulated" claim`);
+  if (/const AUTOMATED\s*=|isAutomated\(/.test(src)) problems.push("app.js: still carries the automated-clerk address list; this build has no clerk, so a seat must not be labelled one");
+  const claims = (src.match(/automated clerk/gi) || []).length;
+  if (claims > 1) problems.push(`app.js: names an automated clerk in ${claims} places; this build has none, so only the note explaining its absence may say the words`);
+  for (const f of ["index.html", "room/index.html", "check/index.html"]) {
+    if (fsx.existsSync(f) && /automated clerk/i.test(fsx.readFileSync(f, "utf8"))) problems.push(`${f}: still claims an automated clerk seat`);
   }
 }
 
