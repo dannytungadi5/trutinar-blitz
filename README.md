@@ -13,7 +13,7 @@ the build this README describes where the two differ.
 
 ## Who can change the program
 
-The program is upgradeable. Its upgrade authority is `HznYHV9MtZ78wwKFeZwcyABkewMSYp5r5BDNqYYiTdzU`, the same key that hosts the round, and that key can replace the deployed logic at any time. Nothing here claims the logic is immutable. What is fixed is the record: a verdict account is written once, by the program as it was deployed at that moment, and its bytes do not change afterwards. When this README says "the program" it means the version deployed at the time the record was written, and the program address and the record's own contents are what you check it against.
+The program is upgradeable, and the authority is named per program rather than once, because the two programs on this site do not share one. The program that writes the records of this build, `Bf7XB2MBKSEDGVJhs5P5orAiTQRw2twAPuH3r5Q48Mni`, has upgrade authority `GTvgYQsLnPnHYN1ccrxPARCbesZWhQwtQE6rv3SdZuJd`, the key that deployed it, and that key can replace the deployed logic at any time. The earlier program whose records are kept as evidence, `98zjy28piQGP7cZqgZqoS3s6WaM1xyLwGryGUAbVqzys`, has a different authority, `HznYHV9MtZ78wwKFeZwcyABkewMSYp5r5BDNqYYiTdzU`, and nothing the new program wrote sits under it. Both were read from the program accounts on devnet on 22 December 2026; read them off the accounts yourself (program, then its programData) rather than from this file, because an upgrade can change the authority. Nothing here claims the logic is immutable. What is fixed is the record: a verdict account is written once, by the program as it was deployed at that moment, and its bytes do not change afterwards. When this README says "the program" it means the version deployed at the time the record was written, and the program address and the record's own contents are what you check it against.
 
 ## How Solana is used
 
@@ -232,10 +232,12 @@ from the chain step by step, including the transaction that failed.
   devnet and its instruction interface matches what that program accepts; byte-for-byte identity with
   the deployed binary is not claimed here.
 - `data/pin-manifest.txt` and `data/pin.json`: the manifest of the build this site serves, one sha256
-  per file the host served, and the fingerprint it hashes to. `_worker.js`, `_headers`, `programs/`,
-  `Anchor.toml` and the `Cargo` files are read as configuration by the host or not served at all, so
-  they are not in it. The build rewrites both on every run, so after a rebuild they describe the
-  rebuild, not the served site.
+  per file the host serves, and the fingerprint it hashes to. It lists exactly the paths the host
+  publishes, so every line in it can be opened at this host. The part of this tree that is not
+  published is not in it: the build scripts under `scripts/`, the test harness under `e2e/`,
+  `programs/`, `Anchor.toml`, the `Cargo` files, `_headers`, `_worker.js` and the server modules the
+  worker imports. The repository, not the manifest, is what pins that code. The build rewrites both
+  on every run, so after a rebuild they describe the rebuild, not the served site.
 
 **A clone does not rebuild the same bytes.** Every page that prints a number is written at build
 time from a live devnet read, so the HTML in this repository and the HTML a build produces from it

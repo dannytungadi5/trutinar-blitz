@@ -7,6 +7,7 @@
 import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
+import { isPublished } from "../publish.mjs";
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 // _headers and _worker.js are read by the host as configuration and are never served at their
@@ -35,7 +36,14 @@ const files = [];
   }
 })(root);
 
-const lines = files.map((rel) => `${createHash("sha256").update(fs.readFileSync(path.join(root, rel))).digest("hex")}  ./${rel}`);
+// The manifest lists exactly what the host publishes, from the same list the worker refuses
+// everything else by. A line a reader cannot open is a claim a reader can disprove, so the
+// unpublished part of this tree (build scripts, the test harness, the program source, the
+// worker's server modules) is not listed here; the repository pins that code.
+const served = files.filter(isPublished);
+const skippedUnserved = files.length - served.length;
+
+const lines = served.map((rel) => `${createHash("sha256").update(fs.readFileSync(path.join(root, rel))).digest("hex")}  ./${rel}`);
 const manifest = lines.join("\n") + "\n";
 fs.writeFileSync(path.join(root, "data/pin-manifest.txt"), manifest);
 const fingerprint = createHash("sha256").update(manifest).digest("hex");
@@ -45,14 +53,15 @@ fs.writeFileSync(
     {
       fingerprint,
       algorithm: "sha256 of the file data/pin-manifest.txt, which lists one sha256 per file",
-      files: files.length,
+      files: served.length,
+      unserved_paths_not_listed: skippedUnserved,
       generated_at: new Date().toISOString(),
       manifest: "/data/pin-manifest.txt",
       excludes: [...SKIP],
-      note: "The five excluded paths are the manifest, this document, the page that prints them, and the two files the host reads as configuration instead of serving (_headers and _worker.js). Every other file in the deployed tree is listed, and every listed path resolves on the host.",
+      note: "The manifest lists exactly the paths the host publishes, taken from the same list the worker uses to refuse everything else, so every line resolves on the host. The five excluded paths are the manifest, this document, the page that prints them, and the two files the host reads as configuration instead of serving (_headers and _worker.js). The parts of the repository that are not published (build scripts, the test harness, the program source, the worker's server modules) are not listed here; the repository pins those.",
     },
     null,
     2
   ) + "\n"
 );
-console.log(`pin: ${files.length} files, fingerprint ${fingerprint}`);
+console.log(`pin: ${served.length} served files (${skippedUnserved} unserved paths not listed), fingerprint ${fingerprint}`);

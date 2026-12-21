@@ -32,6 +32,11 @@ import {
   failLine,
 } from "./foundation.js";
 
+// The faucet writes a memo on chain. A person has to be told what becomes public before the
+// request goes out, so this one string is used by every path that asks for a drip, and the
+// request waits a beat after it is shown. Same words on the play path and on the write path.
+const DRIP_NOTICE = "The site's faucet writes one public memo with that transfer: a hash derived from the network address this request comes from, the amount, and this wallet. The hash is not reversible and names no person, but it is on devnet and stays as long as devnet does, which is how the per-address and per-network limits are counted.";
+
 const PROGRAM = NETWORK.program;
 
 /* Both seats in a public room are people. An earlier build had the second seat taken by an
@@ -533,7 +538,8 @@ async function ensureWallet() {
     const who = wallet.confirmedAddress() || (await wallet.connect());
     let lamports = await wallet.balanceLamports(who);
     if (!lamports) {
-      say("This wallet has 0 devnet SOL, so the site is sending it 0.03…");
+      say(`This wallet has 0 devnet SOL, so the site is sending it 0.03… ${DRIP_NOTICE}`);
+      await new Promise((r) => setTimeout(r, 700));
       let j;
       try {
         const r = await fetch("/api/drip", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ address: who }) });
@@ -1051,7 +1057,8 @@ async function wireWallet(t, verdict) {
         // A newcomer connects and plays. A zero balance fills itself,
         // with no control to hunt for, and one line says what happened.
         setWriteStatus("balance is zero \u00b7 asking the site for devnet SOL");
-        setWriteMsg("This wallet has 0 devnet SOL, so the site is sending it 0.03\u2026");
+        setWriteMsg(`This wallet has 0 devnet SOL, so the site is sending it 0.03\u2026 ${DRIP_NOTICE}`);
+        await new Promise((r) => setTimeout(r, 700));
         let j;
         try {
           const r = await fetch("/api/drip", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ address: who }) });

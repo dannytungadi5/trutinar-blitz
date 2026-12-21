@@ -1,8 +1,9 @@
 {
-  "fingerprint": "5cdfa92cb13fd71420854e918f5bdf9f090a9816df6164875c2b50b5a749be58",
+  "fingerprint": "c87bc5472d4837f5b4c5977d422016832ff03e7d0649ecdb1ed94c3c7e5cd65f",
   "algorithm": "sha256 of the file data/pin-manifest.txt, which lists one sha256 per file",
-  "files": 588,
-  "generated_at": "2026-12-21T18:09:45.863Z",
+  "files": 542,
+  "unserved_paths_not_listed": 49,
+  "generated_at": "2026-12-21T18:19:32.601Z",
   "manifest": "/data/pin-manifest.txt",
   "excludes": [
     "data/pin-manifest.txt",
@@ -11,5 +12,5 @@
     "_headers",
     "_worker.js"
   ],
-  "note": "The five excluded paths are the manifest, this document, the page that prints them, and the two files the host reads as configuration instead of serving (_headers and _worker.js). Every other file in the deployed tree is listed, and every listed path resolves on the host."
+  "note": "The manifest lists exactly the paths the host publishes, taken from the same list the worker uses to refuse everything else, so every line resolves on the host. The five excluded paths are the manifest, this document, the page that prints them, and the two files the host reads as configuration instead of serving (_headers and _worker.js). The parts of the repository that are not published (build scripts, the test harness, the program source, the worker's server modules) are not listed here; the repository pins those."
 }

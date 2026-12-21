@@ -1,7 +1,11 @@
 {
- "generated_at": "2026-12-21T06:09:33.773Z",
+ "generated_at": "2026-12-21T18:19:24.787Z",
  "history_n": 5,
  "rooms": {
+  "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL:499399": {
+   "title": "Room 499399 · JTO",
+   "description": "open room, no ruling yet · fragility 61.1 at open · not recorded · devnet"
+  },
   "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263:302169": {
    "title": "Room 302169 · BONK",
    "description": "open room, no ruling yet · fragility 42.0 at open · 2026-12-21T03:38:25.000Z · devnet"
@@ -9,6 +13,10 @@
   "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263:683578": {
    "title": "Room 683578 · BONK",
    "description": "open room, no ruling yet · fragility 42.0 at open · 2026-12-21T03:11:27.000Z · devnet"
+  },
+  "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm:499410": {
+   "title": "Room 499410 · WIF",
+   "description": "1 rug / 1 real · fragility 55.3 at open · 2026-12-21T18:01:49.000Z · devnet"
   },
   "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3:499397": {
    "title": "Room 499397 · PYTH",
@@ -22,6 +30,14 @@
    "title": "Room 499398 · JUP",
    "description": "open room, no ruling yet · fragility 69.0 at open · 2026-12-21T06:01:48.000Z · devnet"
   },
+  "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263:1797847800796": {
+   "title": "Room 1797847800796 · BONK",
+   "description": "1 rug / 0 real · fragility 66.2 at open · 2026-12-21T10:11:17.000Z · devnet"
+  },
+  "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R:499401": {
+   "title": "Room 499401 · RAY",
+   "description": "open room, no ruling yet · fragility 61.5 at open · not recorded · devnet"
+  },
   "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263:853036": {
    "title": "Room 853036 · BONK",
    "description": "1 rug / 1 real · fragility 42.0 at open · 2026-12-21T04:05:31.000Z · devnet"
@@ -29,6 +45,10 @@
   "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263:166692": {
    "title": "Room 166692 · BONK",
    "description": "1 rug / 1 real · fragility 42.0 at open · 2026-12-21T03:54:04.000Z · devnet"
+  },
+  "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL:1797837760177": {
+   "title": "Room 1797837760177 · JTO",
+   "description": "1 rug / 0 real · fragility 61.1 at open · 2026-12-21T07:23:53.000Z · devnet"
   },
   "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263:609990": {
    "title": "Room 609990 · BONK",
@@ -62,6 +82,14 @@
    "title": "Room 787053 · BONK",
    "description": "1 rug / 1 real · fragility 42.0 at open · 2026-12-21T03:14:23.000Z · devnet"
   },
+  "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263:499402": {
+   "title": "Room 499402 · BONK",
+   "description": "open room, no ruling yet · fragility 66.2 at open · not recorded · devnet"
+  },
+  "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3:499404": {
+   "title": "Room 499404 · PYTH",
+   "description": "1 rug / 1 real · fragility 65.8 at open · 2026-12-21T12:03:39.000Z · devnet"
+  },
   "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263:698625": {
    "title": "Room 698625 · BONK",
    "description": "1 rug / 1 real · fragility 42.0 at open · 2026-12-21T03:46:13.000Z · devnet"
@@ -70,12 +98,21 @@
    "title": "Room 337037 · BONK",
    "description": "open room, no ruling yet · fragility 42.0 at open · 2026-12-21T03:39:01.000Z · devnet"
   },
+  "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263:1797847715331": {
+   "title": "Room 1797847715331 · BONK",
+   "description": "1 rug / 0 real · fragility 66.2 at open · 2026-12-21T10:09:50.000Z · devnet"
+  },
   "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263:499393": {
    "title": "Room 499393 · BONK",
    "description": "open room, no ruling yet · fragility 43.0 at open · not recorded · devnet"
   }
  },
  "players": {
+  "5ZeShPSMizcRmHksQZdor1P1wEQPrwkB1nhHzRTCvVZ5": {
+   "title": "Player 5ZeS…vVZ5",
+   "description": "1 seat(s) taken · last ruling not recorded · devnet",
+   "seats": 1
+  },
   "GTvgYQsLnPnHYN1ccrxPARCbesZWhQwtQE6rv3SdZuJd": {
    "title": "Player GTvg…ZuJd",
    "description": "16 seat(s) taken · last ruling not recorded · devnet",
@@ -89,6 +126,16 @@
   "FFoe4nxks8FK5SnQmEEUWtpoCsEfCskvzCzretepamns": {
    "title": "Player FFoe…amns",
    "description": "1 seat(s) taken · last ruling 2026-12-21T03:11:27.000Z · devnet",
+   "seats": 1
+  },
+  "66EnhBYJoTLj27LAtpS9WoYin664AqtKjvuRFo2LWYGv": {
+   "title": "Player 66En…WYGv",
+   "description": "1 seat(s) taken · last ruling 2026-12-21T18:01:49.000Z · devnet",
+   "seats": 1
+  },
+  "ELuXAMEk3dxWvRL7LVuKBrURsfLBv4DzarAq1WLv9cd2": {
+   "title": "Player ELuX…9cd2",
+   "description": "1 seat(s) taken · last ruling 2026-12-21T18:01:49.000Z · devnet",
    "seats": 1
   },
   "AiZ8rUjtxK6o3Tmy3BmuX8mX5UFg7RKBaqSNAdrjJYrG": {
@@ -106,6 +153,16 @@
    "description": "1 seat(s) taken · last ruling 2026-12-21T06:01:48.000Z · devnet",
    "seats": 1
   },
+  "6F3rrhvriKauFijmZKMWLM97AaRmRiXf3eJvGufKpCRA": {
+   "title": "Player 6F3r…pCRA",
+   "description": "1 seat(s) taken · last ruling 2026-12-21T10:11:17.000Z · devnet",
+   "seats": 1
+  },
+  "HyxhWezX4Y2VmhEp4E1zKUkPsF4FHN5zaevMuJAwvNLr": {
+   "title": "Player Hyxh…vNLr",
+   "description": "1 seat(s) taken · last ruling not recorded · devnet",
+   "seats": 1
+  },
   "2qz37sF1QgcjrzPzpiRyEdH4PMu9CZCKNBZg8i9uyubu": {
    "title": "Player 2qz3…yubu",
    "description": "1 seat(s) taken · last ruling 2026-12-21T04:05:31.000Z · devnet",
@@ -114,6 +171,11 @@
   "Hs8bmqvrd5rJFwLqW62RdCQ5AEcf9UDrTeAGr2fYT1da": {
    "title": "Player Hs8b…T1da",
    "description": "1 seat(s) taken · last ruling 2026-12-21T03:54:04.000Z · devnet",
+   "seats": 1
+  },
+  "8eB7qfB67gqjAxHeCd5T1qBSBQDSA4MNvGJWe3o7MEW6": {
+   "title": "Player 8eB7…MEW6",
+   "description": "1 seat(s) taken · last ruling 2026-12-21T07:23:53.000Z · devnet",
    "seats": 1
   },
   "8wCQ3QN2mmVhzFRMQdVHr8pGfPGjGy5WvH3Eyoj4GYAk": {
@@ -146,6 +208,21 @@
    "description": "1 seat(s) taken · last ruling 2026-12-21T03:14:23.000Z · devnet",
    "seats": 1
   },
+  "G3U6ZiWzSYiXrsS9VWSxEZ8dhRMi9pfEQ6qESqfXtTWM": {
+   "title": "Player G3U6…tTWM",
+   "description": "1 seat(s) taken · last ruling not recorded · devnet",
+   "seats": 1
+  },
+  "3mFb2LPua6x8sZHDzxM3NDkTbJ8vfLEFRDG1xfrEhNcb": {
+   "title": "Player 3mFb…hNcb",
+   "description": "1 seat(s) taken · last ruling 2026-12-21T12:03:39.000Z · devnet",
+   "seats": 1
+  },
+  "6aDqMuGxasr48Ch43KyiSwGptCGn6dKwnLnjmoZbQxVs": {
+   "title": "Player 6aDq…QxVs",
+   "description": "1 seat(s) taken · last ruling 2026-12-21T12:03:39.000Z · devnet",
+   "seats": 1
+  },
   "CtB3MzAgVZpZwidNaC3bJ8q8sXuZwFRZhfCC1StoEKoK": {
    "title": "Player CtB3…EKoK",
    "description": "1 seat(s) taken · last ruling 2026-12-21T03:46:13.000Z · devnet",
@@ -154,6 +231,11 @@
   "BAcMVCoP2TnGQUzKnCbvk4koRvb7cR7GZTA55FW9NjHK": {
    "title": "Player BAcM…NjHK",
    "description": "1 seat(s) taken · last ruling 2026-12-21T03:39:01.000Z · devnet",
+   "seats": 1
+  },
+  "G7yfdhJHNZqrUXpCjgNSkmJQiSXcQR5CkqsDu4L2bQsN": {
+   "title": "Player G7yf…bQsN",
+   "description": "1 seat(s) taken · last ruling 2026-12-21T10:09:50.000Z · devnet",
    "seats": 1
   }
  }

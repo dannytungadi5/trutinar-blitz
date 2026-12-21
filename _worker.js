@@ -8,6 +8,7 @@
 import { handleDrip } from "./dripapi.mjs";
 import { handleAsset } from "./assetapi.mjs";
 import { handleCollection } from "./collectionapi.mjs";
+import { PUBLIC_DIRS, PUBLIC_ROOT } from "./publish.mjs";
 
 // The rollup's public endpoint sends no CORS headers, so the page cannot call it directly. This
 // route forwards the page's JSON-RPC to the devnet rollup from the worker, where CORS does not
@@ -203,16 +204,6 @@ export default {
     // made of, or a file at the root with an extension a page can use. Everything else answers 404,
     // including the build and test trees that used to be served with their internal paths and key
     // file names in them. A file has to be named here to be public.
-    const PUBLIC_DIRS = ["/room/", "/check/", "/player/", "/ledger/", "/record/", "/replay/", "/proof/", "/er/", "/how/", "/collection/", "/data/", "/badge/", "/fonts/", "/img/", "/vendor/", "/docs/", "/pin/", "/verdict/", "/reader/", "/outcomes/", "/wallets/"];
-    // Named one by one, not by extension: the pages load these files, and the worker's own modules
-    // (the faucet, the asset and collection routes, the drip core) are server code that no page
-    // asks for, so they are not on the list. An extension rule published them by accident.
-    const PUBLIC_ROOT = new Set([
-      "/404.html", "/index.html", "/robots.txt", "/styles.css", "/seal.svg",
-      "/app.js", "/wallet.js", "/card.js", "/check-live.js", "/decoders.generated.js",
-      "/evidence.js", "/fairness.js", "/foundation.js", "/ledgerblock.js", "/mintasset.js",
-      "/outcomes.js", "/record.js", "/recordblock.js", "/roundpanel.js", "/wallets.js",
-    ]);
     const path = url.pathname;
     const isPublic =
       path === "/" ||
