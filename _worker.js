@@ -12,9 +12,53 @@ import { handleCollection } from "./collectionapi.mjs";
 // The rollup's public endpoint sends no CORS headers, so the page cannot call it directly. This
 // route forwards the page's JSON-RPC to the devnet rollup from the worker, where CORS does not
 // apply. It forwards only the body the page sends and returns only the answer: no key, no secrets.
+// What this relay will carry. The page's own wallet code asks for accounts, blockhashes, fee
+// quotes, signature status and transaction submission, and nothing else; an open JSON-RPC relay
+// would also answer getProgramAccounts, requestAirdrop and anything a future method adds, which is
+// not what this route is for. A method outside this list is refused here rather than forwarded.
+const ROLLUP_METHODS = new Set([
+  "getAccountInfo", "getMultipleAccounts", "getBalance", "getMinimumBalanceForRentExemption",
+  "getLatestBlockhash", "getBlockhash", "isBlockhashValid", "getSlot", "getBlockHeight",
+  "getEpochInfo", "getHealth", "getVersion", "getGenesisHash", "getFeeForMessage",
+  "getRecentPrioritizationFees", "getSignatureStatuses", "getTransaction", "getSignaturesForAddress",
+  "simulateTransaction", "sendTransaction",
+]);
+const ROLLUP_BODY_LIMIT = 128 * 1024;
+
 async function handleRollup(request) {
   if (request.method !== "POST") return new Response("method not allowed", { status: 405 });
+  // Same origin only, when the caller states one. A browser always does; a page on another site
+  // would otherwise be able to spend this route's reach for its own traffic.
+  const origin = request.headers.get("origin");
+  if (origin) {
+    let host = null;
+    try { host = new URL(origin).host; } catch (e) { host = null; }
+    if (host !== new URL(request.url).host) {
+      return new Response(JSON.stringify({ error: "this route answers this site only" }), {
+        status: 403,
+        headers: { "content-type": "application/json", "cache-control": "no-store" },
+      });
+    }
+  }
   const body = await request.text();
+  if (body.length > ROLLUP_BODY_LIMIT) {
+    return new Response(JSON.stringify({ error: "request body too large" }), {
+      status: 413,
+      headers: { "content-type": "application/json", "cache-control": "no-store" },
+    });
+  }
+  let asked = null;
+  try { asked = JSON.parse(body); } catch (e) { asked = null; }
+  const calls = Array.isArray(asked) ? asked : [asked];
+  for (const call of calls) {
+    const method = call && typeof call.method === "string" ? call.method : null;
+    if (!method || !ROLLUP_METHODS.has(method)) {
+      return new Response(JSON.stringify({ error: `this route does not carry ${method || "that request"}` }), {
+        status: 400,
+        headers: { "content-type": "application/json", "cache-control": "no-store" },
+      });
+    }
+  }
   let upstream;
   try {
     upstream = await fetch("https://devnet.magicblock.app", {
