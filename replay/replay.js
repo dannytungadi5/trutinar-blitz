@@ -1,4 +1,4 @@
-// Reads the accounts behind the 22:09 UTC round of 21 December (the 06:24 round on 22 December) and prints them with the byte range each field comes
+// Reads the accounts behind the 22:24 UTC round of 21 December (the 06:24 round on 22 December) and prints them with the byte range each field comes
 // from. Nothing here writes: three reads, decoded by hand, and an honest line if a read fails.
 import { failLine } from "../foundation.js";
 const RPC = "https://api.devnet.solana.com";
