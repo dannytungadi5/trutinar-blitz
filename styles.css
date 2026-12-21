@@ -862,7 +862,12 @@ body:not(.is-home) #h-wconnect{display:none!important}
   #view-room #step2 aside .panel .note{font-size:11.5px}
   #view-room #step3{grid-template-columns:290px minmax(0,1fr) 390px;gap:6px 18px}
   #view-room #step3>.stampwrap{grid-column:1;grid-row:1;padding-right:38px}
-  #view-room #step3>.h-match{grid-column:2;grid-row:1;margin:0}
+  /* The explanation of the score comes before the number it explains on this layout too:
+     the grid was placing the score line in row 1 and every note below it, which put the
+     number first however the document was ordered. The first note takes row 1, the score
+     line row 2. */
+  #view-room #step3>.h-why:first-of-type{grid-column:2;grid-row:1;margin:0 0 6px}
+  #view-room #step3>.h-match{grid-column:2;grid-row:2;margin:0}
   #view-room #step3>.h-why{grid-column:2;margin:6px 0}
   #view-room #step3>.h-done{grid-column:2}
   #view-room #step3>.rsummary{grid-column:3;grid-row:1/span 3}
