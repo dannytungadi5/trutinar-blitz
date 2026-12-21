@@ -402,6 +402,59 @@ function paintWalletState() {
       : sup.ok
         ? "wallet not connected"
         : "wallet cannot sign on devnet";
+  // Fire and forget: the balance is a separate read and the header must not wait on it.
+  paintFunding();
+}
+
+/* The drip, in front of the player instead of behind the write. A fresh devnet wallet has no SOL,
+   and a record costs about 0.0136 SOL plus fees, so without this the first thing a new player meets
+   is a refusal at the moment they press the ruling. The figure below is the wallet module's own
+   constant, so the sentence and the balance check cannot drift apart. */
+const FUND_FLOOR_LAMPORTS = 20_000_000; // 0.02 SOL: above one record's cost, below two
+async function paintFunding() {
+  const st = $("wstat");
+  if (!st || !st.parentNode) return;
+  let box = $("wfund");
+  if (!box) {
+    box = document.createElement("div");
+    box.id = "wfund";
+    box.className = "note";
+    box.style.marginTop = "6px";
+    st.parentNode.insertBefore(box, st.nextSibling);
+  }
+  const who = wallet.connectedAddress();
+  if (!who) { box.classList.add("hidden"); box.innerHTML = ""; return; }
+  let lamports = null;
+  try { lamports = await wallet.balanceLamports(who); } catch (e) { lamports = null; }
+  if (lamports === null) { box.classList.add("hidden"); box.innerHTML = ""; return; }
+  if (lamports >= FUND_FLOOR_LAMPORTS) { box.classList.add("hidden"); box.innerHTML = ""; return; }
+  const sol = (lamports / 1e9).toFixed(4);
+  const cost = (wallet.ASSET_COST_LAMPORTS / 1e9).toFixed(4);
+  box.classList.remove("hidden");
+  box.innerHTML = `<strong>This wallet holds ${sol} devnet SOL.</strong> Writing a record costs about ${cost} SOL plus a fee, so it cannot write one yet. <a href="#" id="wfund-go">Ask this site for 0.03 devnet SOL</a>. The drip sends 0.03 SOL, once per address ever, and at most three addresses per network per day. It is devnet: nothing here is real money, and nothing is charged for playing.`;
+  const go = $("wfund-go");
+  if (go) go.onclick = async (ev) => {
+    ev.preventDefault();
+    go.textContent = "asking the drip\u2026";
+    let j = null;
+    try {
+      j = await wallet.requestDrip(who);
+    } catch (e) {
+      box.innerHTML = `The drip could not be reached (${(e && e.message) || e}). Nothing was sent. You can also fund this address from any devnet faucet and reload.`;
+      return;
+    }
+    if (j && j.ok) {
+      box.innerHTML = `The drip sent 0.03 devnet SOL to <span class="mono">${shortAddr(who)}</span>. It lands in a few seconds; reload this page and the round will be able to write.`;
+      setTimeout(paintFunding, 6000);
+      return;
+    }
+    const why = String((j && j.error) || "unknown reason");
+    if (/already took its drip/i.test(why)) {
+      box.innerHTML = `This address already had its drip, and there is no second one for an address. Fund it from a devnet faucet instead: <a href="https://faucet.solana.com" target="_blank" rel="noopener">faucet.solana.com</a>.`;
+    } else {
+      box.innerHTML = `The drip did not send: ${why}. Nothing was charged. <a href="https://faucet.solana.com" target="_blank" rel="noopener">faucet.solana.com</a> sends devnet SOL too.`;
+    }
+  };
 }
 
 /* Connecting is one step on its own. It either succeeds, or it says what the wallet
