@@ -31,6 +31,9 @@ pub const DELEGATION_PROGRAM_ID: Pubkey = pubkey!("DELeGGvXpWV2fqJUhqcF5ZSYMS4JT
 pub const DELEGATION_BUFFER_SEED: &[u8] = b"buffer";
 /// Buffer the delegation program leaves the committed bytes in for the callback.
 pub const UNDELEGATE_BUFFER_SEED: &[u8] = b"undelegate-buffer";
+/// The rollup this program delegates to. Pinned, because a delegation that names
+/// an unexpected validator hands the room to a cluster we did not choose.
+pub const ER_VALIDATOR: Pubkey = pubkey!("MAS1Dt9qreoRMQ14YQuhg8UTZMMzDdKhmkZMECCzk57");
 /// The magic program and its context account, where commits are scheduled.
 pub const MAGIC_PROGRAM_ID: Pubkey = pubkey!("Magic11111111111111111111111111111111111111");
 pub const MAGIC_CONTEXT_ID: Pubkey = pubkey!("MagicContext1111111111111111111111111111111");
@@ -412,6 +415,13 @@ pub mod trutinar {
         {
             let data = room_info.try_borrow_data()?;
             require!(&data[..8] == Room::DISCRIMINATOR, TrutinarError::Unauthorized);
+            // Who may hand a room to the rollup, and when. Without this any wallet
+            // could zero any room in one transaction, and a room that failed to
+            // delegate would sit there with its rent stuck and no owner to ask.
+            let payer = ctx.accounts.payer.key();
+            require!(holds_room(&data, &payer), TrutinarError::Unauthorized);
+            let state = data[OFF_STATE];
+            require!(state == STATE_LIVE || state == STATE_CLOSING, TrutinarError::RoomNotLive);
         }
 
         let lamports = Rent::get()?.minimum_balance(data_len);
@@ -446,6 +456,63 @@ pub mod trutinar {
         Ok(())
     }
 
+    /// Put a room back when a delegation did not land. If the room was buffered
+    /// and then the owner move or the delegation failed, the room is left zeroed
+    /// and its bytes are still in the buffer. The host named in those bytes, or a
+    /// wallet holding a seat in them, can copy them back and close the buffer, so
+    /// a failed delegation costs a transaction and not the room.
+    pub fn restore_room_from_buffer(ctx: Context<RestoreRoom>, mint: Pubkey, room_id: u64) -> Result<()> {
+        let room_info = ctx.accounts.room.to_account_info();
+        let buffer = ctx.accounts.buffer.to_account_info();
+        let (expected, _) = Pubkey::find_program_address(
+            &[ROOM_SEED, mint.as_ref(), &room_id.to_le_bytes()],
+            &crate::ID,
+        );
+        require_keys_eq!(room_info.key(), expected, TrutinarError::Unauthorized);
+        let (buffer_key, buffer_bump) = Pubkey::find_program_address(
+            &[DELEGATION_BUFFER_SEED, room_info.key().as_ref()],
+            &crate::ID,
+        );
+        require_keys_eq!(buffer.key(), buffer_key, TrutinarError::Unauthorized);
+        require_keys_eq!(*room_info.owner, crate::ID, TrutinarError::Unauthorized);
+        require_keys_eq!(*buffer.owner, crate::ID, TrutinarError::Unauthorized);
+
+        // The room must still be the zeroed shell a failed delegation leaves.
+        {
+            let room_data = room_info.try_borrow_data()?;
+            require!(room_data.iter().all(|b| *b == 0), TrutinarError::RoomNotOpen);
+        }
+        {
+            let data = buffer.try_borrow_data()?;
+            require!(data.len() == Room::SPACE, TrutinarError::Unauthorized);
+            require!(&data[..8] == Room::DISCRIMINATOR, TrutinarError::Unauthorized);
+            require_keys_eq!(key_at(&data, OFF_MINT), mint, TrutinarError::Unauthorized);
+            let room_id_bytes: [u8; 8] = data[OFF_ROOM_ID..OFF_ROOM_ID + 8].try_into().map_err(|_| TrutinarError::Unauthorized)?;
+            require!(u64::from_le_bytes(room_id_bytes) == room_id, TrutinarError::Unauthorized);
+            let payer = ctx.accounts.payer.key();
+            require!(holds_room(&data, &payer), TrutinarError::Unauthorized);
+        }
+
+        {
+            let buffer_data = buffer.try_borrow_data()?;
+            let mut room_data = room_info.try_borrow_mut_data()?;
+            room_data.copy_from_slice(&buffer_data);
+        }
+        // Hand the buffer's rent back and close it.
+        let rent_left = buffer.lamports();
+        if rent_left > 0 {
+            let payer_info = ctx.accounts.payer.to_account_info();
+            let ix = anchor_lang::solana_program::system_instruction::transfer(&buffer.key(), payer_info.key, rent_left);
+            anchor_lang::solana_program::program::invoke_signed(
+                &ix,
+                &[buffer.clone(), payer_info.clone(), ctx.accounts.system_program.to_account_info()],
+                &[&[DELEGATION_BUFFER_SEED, &room_info.key().to_bytes(), &[buffer_bump]]],
+            )?;
+        }
+        emit!(RoomRestored { room: room_info.key() });
+        Ok(())
+    }
+
     /// Step two: move the owner. The runtime only allows an owner change on an
     /// account whose data is already zeroed, which step one did.
     pub fn assign_delegate_room(ctx: Context<AssignDelegateRoom>, mint: Pubkey, room_id: u64) -> Result<()> {
@@ -472,6 +539,9 @@ pub mod trutinar {
 
     /// Step three: the delegation CPI itself. No data and no owner change here.
     pub fn delegate_room(ctx: Context<DelegateRoom>, mint: Pubkey, room_id: u64, commit_frequency_ms: u32, validator: Pubkey) -> Result<()> {
+        // The caller does not get to choose the cluster: a delegation to a validator
+        // we did not intend would put the room somewhere this product does not serve.
+        require_keys_eq!(validator, ER_VALIDATOR, TrutinarError::Unauthorized);
         let room_info = ctx.accounts.room.to_account_info();
         let room_key = room_info.key();
         let (expected, room_bump) = Pubkey::find_program_address(&[ROOM_SEED, mint.as_ref(), &room_id.to_le_bytes()], &crate::ID);
@@ -546,7 +616,7 @@ pub mod trutinar {
             )?;
         }
 
-        emit!(RoomDelegated { room: room_key, commit_frequency_ms });
+        emit!(RoomDelegated { room: room_key, commit_frequency_ms, validator });
         Ok(())
     }
 
@@ -625,6 +695,31 @@ pub mod trutinar {
         let seeds: Vec<&[u8]> = account_seeds.iter().map(|v| v.as_slice()).collect();
         let (expected_room, room_bump) = Pubkey::find_program_address(&seeds, &crate::ID);
         require_keys_eq!(room_info.key(), expected_room, TrutinarError::Unauthorized);
+
+        // What is about to be copied must be this room, in a shape this program
+        // can own: the same seeds, the right length, the right discriminator, and
+        // fields inside the ranges the program itself writes. The buffer is signed
+        // by the delegation program, but that only proves where it came from, not
+        // that its bytes are a Room.
+        require!(seeds.len() == 3, TrutinarError::Unauthorized);
+        require!(seeds[0] == ROOM_SEED, TrutinarError::Unauthorized);
+        let mint_from_seeds = Pubkey::new_from_array(seeds[1].try_into().map_err(|_| TrutinarError::Unauthorized)?);
+        let room_id_from_seeds = u64::from_le_bytes(seeds[2].try_into().map_err(|_| TrutinarError::Unauthorized)?);
+        require!(buffer.data_len() == Room::SPACE, TrutinarError::Unauthorized);
+        {
+            let data = buffer.try_borrow_data()?;
+            require!(&data[..8] == Room::DISCRIMINATOR, TrutinarError::Unauthorized);
+            require_keys_eq!(key_at(&data, OFF_MINT), mint_from_seeds, TrutinarError::Unauthorized);
+            let room_id_bytes: [u8; 8] = data[OFF_ROOM_ID..OFF_ROOM_ID + 8].try_into().map_err(|_| TrutinarError::Unauthorized)?;
+            require!(u64::from_le_bytes(room_id_bytes) == room_id_from_seeds, TrutinarError::Unauthorized);
+            require!(data[OFF_MODE] <= MODE_SOLO, TrutinarError::BadMode);
+            require!((1..=MAX_SEATS as u8).contains(&data[OFF_SEAT_CAP]), TrutinarError::BadMode);
+            require!(data[OFF_STATE] <= STATE_RECORDED, TrutinarError::Unauthorized);
+            for i in 0..MAX_SEATS {
+                let vote = data[OFF_SEATS + i * Seat::LEN + 32];
+                require!(vote <= VOTE_REAL, TrutinarError::InvalidVerdict);
+            }
+        }
 
         let space = buffer.data_len();
         let rent = Rent::get()?.minimum_balance(space);
@@ -770,6 +865,39 @@ fn schedule<'info>(
     };
     invoke(&ix, &[payer, magic_context, account])?;
     Ok(())
+}
+
+
+/// The room's fields at the offsets the site and the proof page already read, so a
+/// check here and a read there cannot disagree. Body layout, after the 8 byte
+/// discriminator: host 0..32, mint 32..64, room_id 64..72, mode 72, seat_cap 73,
+/// state 74, seats from 99, each 32 player + 1 vote + 8 time + 1 simulated.
+const OFF_HOST: usize = 8;
+const OFF_MINT: usize = 8 + 32;
+const OFF_ROOM_ID: usize = 8 + 64;
+const OFF_MODE: usize = 8 + 72;
+const OFF_SEAT_CAP: usize = 8 + 73;
+const OFF_STATE: usize = 8 + 74;
+const OFF_SEATS: usize = 8 + 99;
+
+fn key_at(data: &[u8], at: usize) -> Pubkey {
+    let mut out = [0u8; 32];
+    out.copy_from_slice(&data[at..at + 32]);
+    Pubkey::new_from_array(out)
+}
+
+/// Is this wallet the room's host, or holding a seat in it?
+fn holds_room(data: &[u8], who: &Pubkey) -> bool {
+    if &key_at(data, OFF_HOST) == who {
+        return true;
+    }
+    for i in 0..MAX_SEATS {
+        let at = OFF_SEATS + i * Seat::LEN;
+        if &key_at(data, at) == who {
+            return true;
+        }
+    }
+    false
 }
 
 fn tally(room: &Room) -> (u8, u8) {
@@ -984,6 +1112,19 @@ pub struct RequestUndelegateRoom<'info> {
 }
 
 #[derive(Accounts)]
+pub struct RestoreRoom<'info> {
+    #[account(mut)]
+    pub payer: Signer<'info>,
+    /// CHECK: the room PDA, checked against mint and room_id in the body
+    #[account(mut)]
+    pub room: UncheckedAccount<'info>,
+    /// CHECK: the delegate buffer PDA, checked against its seeds in the body
+    #[account(mut)]
+    pub buffer: UncheckedAccount<'info>,
+    pub system_program: Program<'info, System>,
+}
+
+#[derive(Accounts)]
 pub struct ProcessUndelegation<'info> {
     /// CHECK: the room PDA being returned; untyped because its owner changes here
     #[account(mut)]
@@ -1024,7 +1165,10 @@ pub struct RoomUndelegationRequested { pub room: Pubkey }
 pub struct RoomReturned { pub room: Pubkey }
 
 #[event]
-pub struct RoomDelegated { pub room: Pubkey, pub commit_frequency_ms: u32 }
+pub struct RoomRestored { pub room: Pubkey }
+
+#[event]
+pub struct RoomDelegated { pub room: Pubkey, pub commit_frequency_ms: u32, pub validator: Pubkey }
 
 #[event]
 pub struct PlayerInitialised { pub player: Pubkey, pub authority: Pubkey, pub created_at: i64 }
