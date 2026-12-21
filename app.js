@@ -242,6 +242,21 @@ let writeStarted = false;
 /* Set only by a record write the page could not settle. While it is set, the chain is asked what
    happened to that attempt before any second signature is requested. */
 let unresolvedRecord = null;
+/* The write panel's status line used to be the round's raw trace ("round + 226 ms · wallet: asked
+   to sign"). That is a build log, not a state a player can act on. These are the states a person
+   needs: asking which account, waiting for approval (which is where a locked extension shows
+   nothing), sent, on chain, and failed with the wallet's own reason. */
+function walletStepText(t) {
+  const s = String(t || "");
+  if (/wallet: asking for its public key/.test(s)) return "Asking your wallet which account to use.";
+  if (/wallet: asked to sign/.test(s)) return "Waiting for your wallet to approve this transaction. If the extension is locked, unlock it: nothing is sent until you approve.";
+  if (/wallet: signature returned/.test(s)) return "Approved. Sending it to devnet.";
+  if (/cluster: transaction sent/.test(s)) return "Sent to devnet. Waiting for the chain to confirm it.";
+  if (/confirmation: confirmed|the chain has it/.test(s)) return "On chain.";
+  if (/confirmation: waiting/.test(s)) return "Sent. Waiting for the chain to confirm it.";
+  if (/confirmation: the wait threw/.test(s)) return "The confirmation did not answer, so this page is asking the chain directly.";
+  return s;
+}
 function setWriteStatus(text, cls) {
   const el = $("h-wstatus");
   if (!el) return;
@@ -852,6 +867,13 @@ function paintWaiting({ seats, cap, roomId }) {
    drift apart. */
 function paintWritten(res, isSolo) {
   const btn = $("h-wconnect");
+  // Only now is there a ruling: the record exists, so the stamp may say so.
+  const stamp = $("h-stamp");
+  if (stamp && state.pick) {
+    const rug = state.pick === "rug";
+    stamp.className = "stamp " + (rug ? "rug" : "real");
+    stamp.innerHTML = `${rug ? "Rug" : "Real"}<small>player's ruling \u00b7 on chain</small>`;
+  }
   setWriteStatus(isSolo ? "record written \u00b7 practice" : "record written");
   const rsChain = $("rs-chain");
   if (rsChain)
@@ -1154,7 +1176,7 @@ async function wireWallet(t, verdict) {
         mode: state.room.mode,
         fragilityAtOpen: t.fragility === null ? 0 : t.fragility * 10,
         evidenceHash: t.evidence_hash || "",
-        onStatus: (text) => setWriteStatus(text),
+        onStatus: (text) => setWriteStatus(walletStepText(text)),
       });
       paintWritten(res, isSolo || fellBack);
       return;
@@ -1182,8 +1204,15 @@ async function wireWallet(t, verdict) {
 function homeVerdict(verdict) {
   const t = state.tokens[state.index];
   const isRug = verdict === "rug";
-  $("h-stamp").className = "stamp " + (isRug ? "rug" : "real");
-  $("h-stamp").innerHTML = `${isRug ? "Rug" : "Real"}<small>player's ruling</small>`;
+  // The pick is the player's, and it is not a result until the chain has it. The stamp stays
+  // neutral and says what it is; paintWritten turns it into the ruling only when a record exists.
+  state.pick = isRug ? "rug" : "real";
+  const stamp0 = $("h-stamp");
+  if (stamp0) {
+    stamp0.style.display = "";
+    stamp0.className = "stamp pending";
+    stamp0.innerHTML = `${isRug ? "Rug" : "Real"}<small>your pick \u00b7 not on chain yet</small>`;
+  }
   $("h-match").textContent = `rule set reads ${t.fragility === null ? "not available" : t.fragility.toFixed(1)} \u00b7 you said ${isRug ? "RUG" : "REAL"} \u00b7 payload ${ageLine(t.fetched_at).text}`;
   const depth = t.exit_depth_usd != null ? "$" + Math.round(t.exit_depth_usd).toLocaleString("en-US") : "data not available";
   const conc = t.top10_holder_share != null ? (t.top10_holder_share * 100).toFixed(1) + "%" : "data not available";
@@ -2299,7 +2328,17 @@ async function boot() {
     // Step 1 and 2: connect, or say why not. The round never opens from here.
     if (ctaState !== "connected" && !wallet.confirmedAddress()) {
       setCta("connecting");
+      // A locked extension answers nothing at all: the wallet's own window asks to unlock, and
+      // this page used to sit silent while it did. Say what is being waited for, and say when the
+      // wait has gone on too long.
+      const pre0 = $("h-pre");
+      if (pre0) pre0.innerHTML = "<strong>Waiting for your wallet.</strong> If the extension is locked, unlock it and it will answer. Connecting signs nothing and sends nothing.";
+      const slow = setTimeout(() => {
+        if (ctaState !== "connecting" || !pre0) return;
+        pre0.innerHTML = "<strong>Your wallet has not answered.</strong> A locked or unresponsive extension shows nothing at all. Unlock it, or open its own window and check it is on devnet, then press Connect again. Nothing has been signed and nothing has been sent.";
+      }, 15000);
       const res = await connectOnly();
+      clearTimeout(slow);
       if (!res.ok) { setCta("failed", res.why); return; }
       setCta("connected");
       const pre = $("h-pre");
