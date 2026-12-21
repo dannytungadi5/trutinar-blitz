@@ -389,6 +389,11 @@ pub mod trutinar {
     pub fn draw_case(ctx: Context<DrawCase>, nonce: u64) -> Result<()> {
         let now = Clock::get()?.unix_timestamp;
         let room = &mut ctx.accounts.room;
+        // Who may write the draw: the host or a seated player, the same rule close_room and
+        // record_result apply. Without it any wallet could fix the commitment for a room it has no
+        // part in, which is the one thing a commitment is supposed to prevent.
+        let drawer = ctx.accounts.payer.key();
+        require!(room.host == drawer || room.seat_of(&drawer).is_some(), TrutinarError::Unauthorized);
         require!(room.state == STATE_OPEN, TrutinarError::RoomNotOpen);
         require!(room.draw_nonce == 0, TrutinarError::DrawAlreadyTaken);
 

@@ -47,9 +47,10 @@ for (const r of rows) {
 // the score already uses. One call for every token, so they share one timestamp.
 const ids = rows.map((r) => r.coingecko_id).filter(Boolean);
 if (ids.length !== rows.length) die("a token has no coingecko_id, so its price field could not be fetched");
-const cgBase = process.env.COINGECKO_API_KEY ? "https://pro-api.coingecko.com/api/v3" : "https://api.coingecko.com/api/v3";
+const cgKey = process.env.COINGECKO_API_KEY || "";
+const cgBase = cgKey ? "https://pro-api.coingecko.com/api/v3" : "https://api.coingecko.com/api/v3";
 const cgHdrs = { accept: "application/json", "user-agent": "trutinar/0.1" };
-if (process.env.COINGECKO_API_KEY) cgHdrs["x-cg-pro-api-key"] = process.env.COINGECKO_API_KEY;
+if (cgKey) cgHdrs["x-cg-pro-api-key"] = cgKey;
 const url = `${cgBase}/simple/price?ids=${ids.join(",")}&vs_currencies=usd&include_market_cap=true&include_24hr_vol=true`;
 const priceAt = new Date().toISOString();
 let price;

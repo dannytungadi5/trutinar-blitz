@@ -112,11 +112,25 @@ export function flowScore({ buys, sells, ch24, seen = true }) {
   return { flow: 0.5 * Math.max(0, netSell1h) + 0.5 * Math.max(0, Math.min(1, -ch24 / 50)), reason: null };
 }
 
+// The seven mints this product scores, with their CoinGecko ids. These are identifiers, not
+// measurements: CoinGecko's contract lookup occasionally answers with nothing for a token it does
+// know (rate limits on the demo key did it for three of the seven on 21 December), and an id that
+// was already published in data/tokens.json is a fact this build can state without asking again.
+const KNOWN_IDS = {
+  JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN: "jupiter-exchange-solana",
+  DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263: "bonk",
+  "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R": "raydium",
+  jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL: "jito-governance-token",
+  HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3: "pyth-network",
+  EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm: "dogwifcoin",
+  orcaEKTdK7LKz57vaAYr9QeNsVEPfiu6QeMU1kektZE: "orca",
+};
+
 export async function computeFragility(mint) {
   const flags = [], missing = [];
   // 1. CoinGecko: id, market data
   const c = await getJson(`https://api.coingecko.com/api/v3/coins/solana/contract/${mint}`, "token_meta");
-  const id = c.data && c.data.id;
+  const id = (c.data && c.data.id) || KNOWN_IDS[mint] || null;
   let md = null, marketRes = null;
   if (id) { await sleep(3000); marketRes = await getJson(`https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=${id}&price_change_percentage=24h`, "market"); md = Array.isArray(marketRes.data) ? marketRes.data[0] : null; }
   const rateLimited = !!((marketRes && marketRes.rateLimited && !md) || (c && c.rateLimited));

@@ -2583,5 +2583,82 @@
     "fee_table_version": "fee-table-v2/2026-12-10",
     "file": "data/payloads/de5d6f0d0abb7799c919ba5edbaf485b5a95d45b65e3b05b9b3cb604b3de2be4.json",
     "archived_at": "2026-12-12T02:23:03.471Z"
+  },
+  {
+    "evidence_hash": "9d4026ae5ab7548ad799bf1254c896c64d9650f8975aba62ea30d78c6cbdf16e",
+    "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+    "symbol": "JUP",
+    "fetched_at": "2026-12-21T04:46:55.926Z",
+    "fragility": 68.98,
+    "rule_set_version": "spec-v1.7+frac-depth-buckets+flow1h/2026-12-10",
+    "fee_table_version": "fee-table-v2/2026-12-10",
+    "file": "data/payloads/9d4026ae5ab7548ad799bf1254c896c64d9650f8975aba62ea30d78c6cbdf16e.json",
+    "archived_at": "2026-12-21T04:47:57.733Z"
+  },
+  {
+    "evidence_hash": "f68fae28c005c4d5da41f58701ca6b2796c609c26c987af4aca9ef2443b1cb37",
+    "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+    "symbol": "Bonk",
+    "fetched_at": "2026-12-21T04:47:05.679Z",
+    "fragility": 66.19,
+    "rule_set_version": "spec-v1.7+frac-depth-buckets+flow1h/2026-12-10",
+    "fee_table_version": "fee-table-v2/2026-12-10",
+    "file": "data/payloads/f68fae28c005c4d5da41f58701ca6b2796c609c26c987af4aca9ef2443b1cb37.json",
+    "archived_at": "2026-12-21T04:47:57.733Z"
+  },
+  {
+    "evidence_hash": "1e4ded4537db0ad84b50a0e67914a07e173be0ea8dd468657ac9d3f7cd74eff5",
+    "mint": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+    "symbol": "Ray",
+    "fetched_at": "2026-12-21T04:47:13.435Z",
+    "fragility": 61.48,
+    "rule_set_version": "spec-v1.7+frac-depth-buckets+flow1h/2026-12-10",
+    "fee_table_version": "fee-table-v2/2026-12-10",
+    "file": "data/payloads/1e4ded4537db0ad84b50a0e67914a07e173be0ea8dd468657ac9d3f7cd74eff5.json",
+    "archived_at": "2026-12-21T04:47:57.733Z"
+  },
+  {
+    "evidence_hash": "51142ee7e98fa5316b69412dcf7c0c0d8d649a21ae00e4ee31d2a611a3f4b6cc",
+    "mint": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+    "symbol": "JTO",
+    "fetched_at": "2026-12-21T04:47:24.390Z",
+    "fragility": 61.07,
+    "rule_set_version": "spec-v1.7+frac-depth-buckets+flow1h/2026-12-10",
+    "fee_table_version": "fee-table-v2/2026-12-10",
+    "file": "data/payloads/51142ee7e98fa5316b69412dcf7c0c0d8d649a21ae00e4ee31d2a611a3f4b6cc.json",
+    "archived_at": "2026-12-21T04:47:57.733Z"
+  },
+  {
+    "evidence_hash": "c00d670b00f01d452c97877e8a2683e1bf01d98f5952813f8b143a089d910c26",
+    "mint": "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3",
+    "symbol": "PYTH",
+    "fetched_at": "2026-12-21T04:47:32.899Z",
+    "fragility": 65.77,
+    "rule_set_version": "spec-v1.7+frac-depth-buckets+flow1h/2026-12-10",
+    "fee_table_version": "fee-table-v2/2026-12-10",
+    "file": "data/payloads/c00d670b00f01d452c97877e8a2683e1bf01d98f5952813f8b143a089d910c26.json",
+    "archived_at": "2026-12-21T04:47:57.733Z"
+  },
+  {
+    "evidence_hash": "c530c0a3cdd64caa87de4718f0a5f96155ff7667a8e916ce7bc22ba86ba808af",
+    "mint": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
+    "symbol": "WIF",
+    "fetched_at": "2026-12-21T04:47:41.756Z",
+    "fragility": 55.3,
+    "rule_set_version": "spec-v1.7+frac-depth-buckets+flow1h/2026-12-10",
+    "fee_table_version": "fee-table-v2/2026-12-10",
+    "file": "data/payloads/c530c0a3cdd64caa87de4718f0a5f96155ff7667a8e916ce7bc22ba86ba808af.json",
+    "archived_at": "2026-12-21T04:47:57.733Z"
+  },
+  {
+    "evidence_hash": "e6a2f3944aa02e81af081aeeca691c8fcea9dbebdff3ba94e371aabf270136e7",
+    "mint": "orcaEKTdK7LKz57vaAYr9QeNsVEPfiu6QeMU1kektZE",
+    "symbol": "Orca",
+    "fetched_at": "2026-12-21T04:47:53.189Z",
+    "fragility": 70.34,
+    "rule_set_version": "spec-v1.7+frac-depth-buckets+flow1h/2026-12-10",
+    "fee_table_version": "fee-table-v2/2026-12-10",
+    "file": "data/payloads/e6a2f3944aa02e81af081aeeca691c8fcea9dbebdff3ba94e371aabf270136e7.json",
+    "archived_at": "2026-12-21T04:47:57.733Z"
   }
 ]
