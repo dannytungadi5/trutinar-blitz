@@ -935,7 +935,11 @@ function paintWritten(res, isSolo) {
       ? " The round ran on MagicBlock's Ephemeral Rollup, and the room was handed back to Solana before this record was written on it."
       : " Both rulings and the close ran on MagicBlock's Ephemeral Rollup, and the room was handed back to Solana before this record was written on it."
     : " This round ran on the Solana base layer, not on the rollup: the room could not be handed over, and nothing on this screen claims it was.";
-  setWriteMsg(`${isSolo ? "Practice record written and saved to your track record." : "Record written."}${layer} <strong>Your track record lives at <a href="/player/${me}">/player/${me.slice(0, 4)}\u2026${me.slice(-4)}</a></strong>: every seat you have taken, with the vote and the time, in one place you can come back to. It is a public key, not a verified name, and it records what you called, never why.${isSolo ? " This one is labelled practice on chain, so it is not a public record; a public record needs a second seat, and you can <a href=\"/\">play a public round</a> to write one." : ""} <span class="src">(<a href="https://explorer.solana.com/tx/${res.recordSignature}?cluster=devnet" target="_blank" rel="noopener">record_result transaction</a> \u00b7 <a href="https://explorer.solana.com/tx/${res.submitSignature}?cluster=devnet" target="_blank" rel="noopener">submit_verdict transaction</a>)</span>`);
+  // The record itself carries no layer: a round that ran on the rollup and a round that ran on the
+  // base layer write the same account shape. Saying so is the difference between a claim and a
+  // check, so the screen points at what actually proves the layer.
+  const layerProof = " The record itself does not say which layer the round ran on: a rollup round and a base-layer round write the same record. What proves the layer is the room's own transaction history, on the room page.";
+  setWriteMsg(`${isSolo ? "Practice record written and saved to your track record." : "Record written."}${layer}${layerProof} <strong>Your track record lives at <a href="/player/${me}">/player/${me.slice(0, 4)}\u2026${me.slice(-4)}</a></strong>: every seat you have taken, with the vote and the time, in one place you can come back to. It is a public key, not a verified name, and it records what you called, never why.${isSolo ? " This one is labelled practice on chain, so it is not a public record; a public record needs a second seat, and you can <a href=\"/\">play a public round</a> to write one." : ""} <span class="src">(${res.recordSignature ? `<a href="https://explorer.solana.com/tx/${res.recordSignature}?cluster=devnet" target="_blank" rel="noopener">record_result transaction</a>` : "record already on chain"}${res.submitSignature ? ` \u00b7 <a href="https://explorer.solana.com/tx/${res.submitSignature}?cluster=devnet" target="_blank" rel="noopener">submit_verdict transaction</a>` : ""})</span>`);
   if (btn) { btn.textContent = "written"; btn.classList.add("hidden"); }
 }
 
@@ -1202,6 +1206,35 @@ async function wireWallet(t, verdict) {
             setWriteMsg(`<strong>The record for room ${esc(String(shared.roomId))} is on chain.</strong> This page stopped with "${esc(why)}" before it could report that itself, so it read the room and the record back from devnet: the record exists at <span class="mono">${esc(String(seenHere.verdict).slice(0, 8))}\u2026${esc(String(seenHere.verdict).slice(-6))}</span>. Nothing else was signed, and no practice record was written.`);
             return;
           }
+          // The room is closed and its rulings are on it, but the record is not written: the close
+          // and the hand-back landed and record_result did not. That round can be finished without
+          // starting a new one, so the page offers the one control that finishes it.
+          if (seenHere && seenHere.state === "landed-no-record") {
+            writeStarted = false;
+            btn.disabled = false;
+            btn.textContent = "Write the record now";
+            const finish = async () => {
+              btn.disabled = true;
+              btn.textContent = "writing the record\u2026";
+              try {
+                const r = await wallet.writeRecordOnly({
+                  mint: t.mint,
+                  roomId: shared.roomId,
+                  onStatus: (x) => setWriteStatus(walletStepText(x)),
+                });
+                paintWritten({ recordSignature: r.recSig, submitSignature: null, verdictAddress: r.verdictAddress, onRollup: state.roundLayer === "rollup", drawn: true, practice: false, publicRound: true }, false);
+              } catch (err) {
+                btn.disabled = false;
+                btn.textContent = "Write the record now";
+                setWriteStatus("closed, not recorded");
+                setWriteMsg(`<strong>The record is still not written.</strong> ${esc(String((err && err.message) || err))} The room is closed and its rulings are on it, so this control can be pressed again without starting a new round.`);
+              }
+            };
+            btn.onclick = finish;
+            setWriteStatus("closed, not recorded");
+            setWriteMsg(`<strong>Your ruling is in, the room is closed, and the record is not written yet.</strong> That is the last step only. Press <em>Write the record now</em>: it writes the record from the room's own state, and it does not start a new round, open a room, or need a second seat. It is safe to press again. (The page stopped with "${esc(why)}".)`);
+            return;
+          }
           // A public round never turns itself into a practice room. A practice record is a
           // different record in a different room, and choosing it is the player's call: at 17:00 on
           // 12 Dec this fallback opened a second room while the public one had already landed, and
@@ -1258,11 +1291,11 @@ function paintPickNextStep(t, isRug) {
   const wb = $("h-wconnect");
   if (wb) {
     wb.classList.add("nextstep");
-    if (connected) { wb.textContent = `Next: write your ${word} ruling with this wallet`; wb.disabled = false; }
+    if (connected) { wb.textContent = `Write your ${word} ruling with this wallet`; wb.disabled = false; }
   }
   const age = ageLine(t.fetched_at);
   const next = connected
-    ? `Next: press <em>Next: write your ${word} ruling with this wallet</em>. Your wallet will ask you to approve one transaction, and that approval is the write: nothing is on chain until it lands, and this page says so when it does.`
+    ? `Next: press <em>Write your ${word} ruling with this wallet</em>, the button below. Your wallet will ask you to approve one transaction, and that approval is the write: nothing is on chain until it lands, and this page says so when it does.`
     : `Next: connect a devnet wallet in this browser, then press the write button. Your wallet will ask you to approve one transaction, and that approval is the write: nothing is on chain until it lands.`;
   const stale = age.stale
     ? ` <span class="stalenote"><strong>This case's numbers were taken ${age.label.replace(/^stale\s*\u00b7\s*/i, "")}, not today.</strong> The score you just ruled on is the score of that snapshot, not of the token as it stands now. Your ruling is still your ruling about that snapshot, and the record stores the hash of the inputs it scored, so anyone can check exactly what you ruled on. It does not tell you what the token is worth today.</span>`

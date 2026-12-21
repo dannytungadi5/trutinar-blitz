@@ -2,7 +2,7 @@
 
 Trutinar turns a judgement into a record you can read back. One token's public data is put on a
 card, a player rules **rug** or **real**, and that call is written to an account on Solana devnet
-that anyone can open later: who ruled, what they said, when they said it, and which snapshot of
+that anyone can open later: the ruling, the room it was made in, when the room closed, and which snapshot of
 the data the room was opened with.
 
 Devnet only. These accounts hold no money and prove nothing about mainnet.

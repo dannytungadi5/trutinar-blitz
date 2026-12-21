@@ -299,14 +299,21 @@ function clusterRefused(sel, e) {
   const name = sel ? sel.name : "the wallet";
   const raw = String((e && (e.message || e.error)) || e || "").trim() || "no message";
   const logs = e && Array.isArray(e.logs) ? e.logs.filter(Boolean).slice(-2).join(" | ") : "";
-  return new Error(
+  const err = new Error(
     `${name} signed the transaction, and the cluster refused it before it was broadcast ("${raw}", method sendTransaction).${
       logs ? ` Program log: ${logs}.` : ""
-    } Nothing was written and no signature was recorded.`
+    } That transaction wrote nothing, and no signature of it was recorded.`
   );
+  // Marked final: this message is already the true one, and a wrapper that re-words it as
+  // "nothing was signed" would be wrong, because the wallet did sign.
+  err.trutinarFinal = true;
+  return err;
 }
 
 function walletError(sel, method, e) {
+  // An error that already names the true step is passed through untouched. Re-wrapping one is how
+  // "the cluster refused it after your wallet signed" turned into "nothing was signed".
+  if (e && e.trutinarFinal) return e;
   const name = sel ? sel.name : "the wallet";
   const raw = String((e && (e.message || e.error)) || e || "").trim();
   const text = raw || "no message";
@@ -887,7 +894,7 @@ export async function runRuling({ mint, roomId, verdict, fragilityAtOpen, eviden
     ? await closeOnRollupThenRecord({ room, me, verdictPda, frag, hash, mint, roomId, say })
     : await closeThenRecord(room, me, verdictPda, frag, hash, say);
 
-  return { submitSignature: sig, recordSignature: recSig, verdictAddress: verdictPda.toBase58(), evidenceHashWritten: evidenceHash.replace(/^0x/, ""), practice };
+  return { submitSignature: sig, recordSignature: recSig, closeSignature: closeSig, verdictAddress: verdictPda.toBase58(), evidenceHashWritten: evidenceHash.replace(/^0x/, ""), practice, onRollup: delegated };
 }
 
 /* ── the cluster's clock, not this browser's ───────────────────────────────
@@ -922,7 +929,7 @@ async function waitForClusterClose(windowEndSeconds, onStatus, rpc = RPC) {
     const now = await chainNowSeconds(conn);
     if (now >= target) return now;
     if (Date.now() > giveUp) {
-      throw new Error("the cluster clock did not reach the close point within three minutes, so nothing was signed");
+      throw new Error("the cluster clock did not reach the close point within three minutes, so the close was not sent and no record was written. Your ruling is not lost: it is on the room, and the write-the-record control can finish the round without starting a new one.");
     }
     if (onStatus) onStatus(`waiting for the cluster to pass the window: ${Math.max(0, target - now)}s`);
     await new Promise((r) => setTimeout(r, 2000));
@@ -1009,6 +1016,51 @@ export async function delegateRoom({ mint, roomId, onStatus }) {
   const assign = delegation;
   const delegate = delegation;
   return { prepare, assign, delegate, room: room.toBase58() };
+}
+
+/**
+ * Write the record for a room that is already closed and back on the base layer.
+ *
+ * This is the way out of a dead end that cost a round on 21 Dec: the close landed, the hand-back
+ * landed, and record_result did not, which left the room in CLOSING with its rulings on it and no
+ * record. The only control on the page then was "join the round again", which refuses because the
+ * room is already closed. Nothing here starts a round: it reads the room's own state and writes the
+ * record the program allows from that state, and it is safe to press again, because a record that
+ * already exists is reported rather than written twice.
+ */
+export async function writeRecordOnly({ mint, roomId, onStatus }) {
+  const { Connection, PublicKey, SystemProgram } = await web3();
+  const say = (t) => { if (onStatus) onStatus(t); };
+  const sel = selected();
+  if (!sel) throw new Error("no wallet in this browser, so nothing can be signed");
+  if (!sel.canSignDevnet) throw new Error(problem(sel));
+  const me = new PublicKey(await assertSignableNow(sel));
+  const { room, verdict: verdictPda } = await pdas(mint, roomId);
+  const conn = new Connection(RPC, CONN_OPTS);
+
+  const already = await conn.getAccountInfo(verdictPda).catch(() => null);
+  if (already) return { alreadyWritten: true, recSig: null, verdictAddress: verdictPda.toBase58(), room: room.toBase58() };
+
+  const info = await conn.getAccountInfo(room);
+  if (!info) throw new Error("the room is not on the base layer, so there is no state to write a record from");
+  if (info.owner.toBase58() !== PROGRAM) throw new Error("the room is still owned by " + info.owner.toBase58() + ", so the hand-back has not landed yet. Press this again in a moment.");
+  const d = info.data;
+  const state = d[82];
+  if (state < 2) throw new Error("this room is not closed yet (state " + state + "), so a record cannot be written from it. Nothing was signed.");
+
+  const frag = d.subarray(443, 445);
+  const hash = d.subarray(445, 477);
+  say("sign: write the record from the room's own state");
+  const recSig = await sendIxs([{
+    keys: [
+      { pubkey: room, isSigner: false, isWritable: true },
+      { pubkey: verdictPda, isSigner: false, isWritable: true },
+      { pubkey: me, isSigner: true, isWritable: true },
+      { pubkey: SystemProgram.programId, isSigner: false, isWritable: false },
+    ],
+    data: cat(await disc("record_result"), frag, hash),
+  }]);
+  return { alreadyWritten: false, recSig, verdictAddress: verdictPda.toBase58(), room: room.toBase58() };
 }
 
 /** Close the room on the rollup, hand it back, and write the record on the base layer. */
