@@ -1,10 +1,10 @@
-// Reads the accounts behind the 22:09 UTC round of 21 December (the 06:09 round on 22 December) and prints them with the byte range each field comes
+// Reads the accounts behind the 22:09 UTC round of 21 December (the 06:24 round on 22 December) and prints them with the byte range each field comes
 // from. Nothing here writes: three reads, decoded by hand, and an honest line if a read fails.
 import { failLine } from "../foundation.js";
 const RPC = "https://api.devnet.solana.com";
-const ROOM = "HYcjLfDuYTHRAfKBekaSSV93sf8RZvHragF6B6ViDK3r";
-const VERDICT = "HJx2q4NSjxEKjfK1uAhCxNfwfqh4NKm7qMHLxQk4w9CJ";
-const DRAW = "329qNME97nCnAmVF1xZYuj8NqyprzKnGQBjVNaHsJ7Bk";
+const ROOM = "AS3MfRUNWXdb8HeiQdShN8qaqcFGQYUnkHKvG1DY9BD5";
+const VERDICT = "EN3huywrTwysDhunGjVPvEKYy2zFQb3uatUGxxidSyxU";
+const DRAW = "4NzPGZ7xUPoeaqJJMkpGiKcXdGAp4SxpgTpUobPTRhQx";
 
 const MODES = { 0: "live (public room)", 1: "practice", 2: "solo" };
 const STATES = { 0: "open", 1: "live", 2: "closing", 3: "recorded" };

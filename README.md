@@ -72,10 +72,10 @@ current program, after the audit fixes: one transaction delegates the room befor
 the window there, the two rulings and the close are rollup transactions, the commit and hand-back are
 rollup transactions, the delegation program calls this program's callback on the base layer, and the
 record is written on base from the returned room. The most recent run is the one described under
-`/proof/`: room `HYcjLfDuYTHRAfKBekaSSV93sf8RZvHragF6B6ViDK3r` (room id 983055), delegated while
+`/proof/`: room `AS3MfRUNWXdb8HeiQdShN8qaqcFGQYUnkHKvG1DY9BD5` (room id 865982), delegated while
 open, undelegated after the close, and the room came back closed with both votes. That round is the
 clean one: six base-layer transactions and eight rollup transactions, none refused or failed, its
-close accepted the first time it was sent, and its record `HJx2q4NSjxEKjfK1uAhCxNfwfqh4NKm7qMHLxQk4w9CJ`
+close accepted the first time it was sent, and its record `EN3huywrTwysDhunGjVPvEKYy2zFQb3uatUGxxidSyxU`
 written by `record_result` at base slot 535648724 with no error. Both seats in it are keypairs a
 script held, and the page says so.
 

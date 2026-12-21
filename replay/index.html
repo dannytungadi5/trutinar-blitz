@@ -33,66 +33,66 @@
 
 <div class="rp">
   <h1>Replay: a round that ran on the rollup, step by step</h1>
-  <p class="rp-lead">This is a round that already happened on devnet, replayed from the chain: room <span class="mono">HYcjLfDuYTHRAfKBekaSSV93sf8RZvHragF6B6ViDK3r</span>, the 06:09 round on 22 December 2026, opened at 22:09:45 UTC on 21 December and recorded 77 seconds later. It is here so that one person arriving alone can see the whole mechanism, including the part that runs on MagicBlock's Ephemeral Rollup, without waiting for a second player.</p>
-  <p class="rp-lead"><strong>What this is, exactly.</strong> This page replays the round in the entry: the 06:09 round on 22 December, room <span class="mono">983055</span>, record <span class="mono">HJx2q4NSjxEKjfK1uAhCxNfwfqh4NKm7qMHLxQk4w9CJ</span>. This round was driven by a script rather than by the pages: both seats are keypairs the script held on the builder's machine, and every signature in it was made there, not by a person's browser wallet. It is the round in the entry because it is clean: the room's history carries six base-layer transactions and eight rollup transactions, and not one of them was refused or failed. What follows is the sequence of transactions, in order, on devnet and on the rollup, and the record they produced.</p>
+  <p class="rp-lead">This is a round that already happened on devnet, replayed from the chain: room <span class="mono">AS3MfRUNWXdb8HeiQdShN8qaqcFGQYUnkHKvG1DY9BD5</span>, the 06:24 round on 22 December 2026, opened at 22:24:28 UTC on 21 December and recorded 77 seconds later. It is here so that one person arriving alone can see the whole mechanism, including the part that runs on MagicBlock's Ephemeral Rollup, without waiting for a second player.</p>
+  <p class="rp-lead"><strong>What this is, exactly.</strong> This page replays the round in the entry: the 06:24 round on 22 December, room <span class="mono">865982</span>, record <span class="mono">EN3huywrTwysDhunGjVPvEKYy2zFQb3uatUGxxidSyxU</span>. This round was driven by a script rather than by the pages: both seats are keypairs the script held on the builder's machine, and every signature in it was made there, not by a person's browser wallet. It is the round in the entry because it is clean: the room's history carries six base-layer transactions and eight rollup transactions, and not one of them was refused or failed. What follows is the sequence of transactions, in order, on devnet and on the rollup, and the record they produced.</p>
 
   <h2>The round, as it happened</h2>
   <table class="rpt">
     <thead><tr><th>When (UTC)</th><th>What happened</th><th>The transaction<br><span class="rpnote">linked: on Solana devnet · plain text: on the Ephemeral Rollup, which no public explorer indexes and which the rollup endpoint returns</span></th></tr></thead>
     <tbody>
       <tr>
-        <td class="when">22:09:45</td>
-        <td class="what">The room is created on the base layer: <span class="mono">create_room</span>, a live room with a seat cap of two, carrying this round's evidence hash.</td>
-        <td class="tx"><a class="mono" href="https://explorer.solana.com/tx/4hXYfnr47mPCsszqzh9DXdh9155zhp7gGmjEhUskR6k5ggDij4o9YTVoyvNpMvMJedmP9dmwe1BnnGLqBEkzEw46?cluster=devnet" target="_blank" rel="noopener">4hXYfnr4...</a></td>
+        <td class="when">22:24:28</td>
+        <td class="what">The room is created on the base layer: <span class="mono">create_room</span>, a live room with a seat cap of two, carrying this round's evidence hash: the hash of the Bonk payload this site archives, so the score can be recomputed from it.</td>
+        <td class="tx"><a class="mono" href="https://explorer.solana.com/tx/34EczANbSwKY5mPZfZAoWEbKgwNNHjVViLkWUrf1oyMn42hY7we8Lvk8FgniuHjZAEJvBurHuCPBZHKQCgKcp7Aa?cluster=devnet" target="_blank" rel="noopener">34EczANb...</a></td>
       </tr>
       <tr>
-        <td class="when">22:09:46</td>
+        <td class="when">22:24:29</td>
         <td class="what">The first seat is taken on the base layer: <span class="mono">join_room</span>.</td>
-        <td class="tx"><a class="mono" href="https://explorer.solana.com/tx/2EsNtcdJ6iRynD53gQZg3EaLS8qY2GaiSaifx6GcQDp8uXWEPMMJrhSoUgfgKjNGkTYaHYD9GPPwZN7MKXwkN2Co?cluster=devnet" target="_blank" rel="noopener">2EsNtcdJ...</a></td>
+        <td class="tx"><a class="mono" href="https://explorer.solana.com/tx/5GvAUwGZMnPnhHCywkKFdbVS3UUbw3KFvpgVQb5ejiPS1WY8MXA5e4zwDMHaSEFaYxjzJyKKUrer89GXYzfoPHcA?cluster=devnet" target="_blank" rel="noopener">5GvAUwGZ...</a></td>
       </tr>
       <tr>
-        <td class="when">22:09:47</td>
+        <td class="when">22:24:30</td>
         <td class="what">The case is drawn and committed before the clock: <span class="mono">draw_case</span> writes a nonce the client generated and the hash it commits to.</td>
-        <td class="tx"><a class="mono" href="https://explorer.solana.com/tx/619LJE8Zty7mynkV5Pi8TA9DBdYbVJGahLNmA9phzE2CHxpXifrQGK8CPxHoovJ2NnBtYjCXEQbH3P4RiWm3DQjC?cluster=devnet" target="_blank" rel="noopener">619LJE8Z...</a></td>
+        <td class="tx"><a class="mono" href="https://explorer.solana.com/tx/2vbjvQPffpHoUpxmq9T9sxHA1tCHK4GApNGShtq6PjvC2ienRABmTWrFUA6dQX1D5b9yZkMbeb8J5mkbGU8vBBcv?cluster=devnet" target="_blank" rel="noopener">2vbjvQPf...</a></td>
       </tr>
       <tr>
-        <td class="when">22:09:48</td>
+        <td class="when">22:24:31</td>
         <td class="what">The room is handed to the rollup, all three steps in one transaction: <span class="mono">prepare_delegate_room</span>, <span class="mono">assign_delegate_room</span>, <span class="mono">delegate_room</span>.</td>
-        <td class="tx"><a class="mono" href="https://explorer.solana.com/tx/45EKsX2yvFnj3YHt6PYhgRBeKSYWzP2iwd2M4bsYChkKwrBEFvsdnr36rpDDAeXCsAMP1V7mXDxhqEeHDxSchm5d?cluster=devnet" target="_blank" rel="noopener">45EKsX2y...</a></td>
+        <td class="tx"><a class="mono" href="https://explorer.solana.com/tx/5ktJTAym5stDNvbzmFH5eHboNRMdSHFhYCi47tWstYohyAvFkzJH6URd5WrauMV7KvKeLNJ8F6MUsFLhdZ7hopuz?cluster=devnet" target="_blank" rel="noopener">5ktJTAym...</a></td>
       </tr>
       <tr>
-        <td class="when">22:09:50</td>
-        <td class="what">The second seat joins <em>on the rollup</em>: <span class="mono">join_room</span>. This is the transaction that opens the sixty second window, 22:09:50 to 22:10:50.</td>
-        <td class="tx"><span class="mono" title="on the Ephemeral Rollup">3Aw5WNEX...</span></td>
+        <td class="when">22:24:33</td>
+        <td class="what">The second seat joins <em>on the rollup</em>: <span class="mono">join_room</span>. This is the transaction that opens the sixty second window, 22:24:33 to 22:25:33.</td>
+        <td class="tx"><span class="mono" title="on the Ephemeral Rollup">nkNgJzEm...</span></td>
       </tr>
       <tr>
-        <td class="when">22:09:51</td>
+        <td class="when">22:24:34</td>
         <td class="what">A ruling is submitted on the rollup: <span class="mono">submit_verdict</span>, RUG.</td>
-        <td class="tx"><span class="mono" title="on the Ephemeral Rollup">52ama2re...</span></td>
+        <td class="tx"><span class="mono" title="on the Ephemeral Rollup">4pbYJ7Q5...</span></td>
       </tr>
       <tr>
-        <td class="when">22:09:52</td>
+        <td class="when">22:24:36</td>
         <td class="what">The other ruling is submitted on the rollup: <span class="mono">submit_verdict</span>, REAL.</td>
-        <td class="tx"><span class="mono" title="on the Ephemeral Rollup">5nGMGN5x...</span></td>
+        <td class="tx"><span class="mono" title="on the Ephemeral Rollup">2hCQbsLQ...</span></td>
       </tr>
       <tr>
-        <td class="when">22:10:57</td>
+        <td class="when">22:25:41</td>
         <td class="what">The window has closed and the room is closed on the rollup: <span class="mono">close_room</span>, accepted, with no second close attempted.</td>
-        <td class="tx"><span class="mono" title="on the Ephemeral Rollup">2ruyBwn9...</span></td>
+        <td class="tx"><span class="mono" title="on the Ephemeral Rollup">2JUWx7un...</span></td>
       </tr>
       <tr>
-        <td class="when">22:10:58</td>
+        <td class="when">22:25:42</td>
         <td class="what">The room is handed back: <span class="mono">undelegate_room</span> on the rollup.</td>
-        <td class="tx"><span class="mono" title="on the Ephemeral Rollup">2BW5rkAp...</span></td>
+        <td class="tx"><span class="mono" title="on the Ephemeral Rollup">rS69hS1K...</span></td>
       </tr>
       <tr>
-        <td class="when">22:11:02</td>
+        <td class="when">22:25:45</td>
         <td class="what">The record is written on the base layer, from the state the rollup left: <span class="mono">record_result</span>. This is the transaction the record page reads.</td>
-        <td class="tx"><a class="mono" href="https://explorer.solana.com/tx/H5urat3GXNzCVGLU4DW9N4aa3pvXMqdkL7xHrZtRBUUakJNczqGogVpi69XXytn6W4WgJLRecs45MuFLG5Q2TPL?cluster=devnet" target="_blank" rel="noopener">H5urat3G...</a></td>
+        <td class="tx"><a class="mono" href="https://explorer.solana.com/tx/3HzYj6KhajDcDZRdxeezysYzGyWu12PYjKwSZfbgCR6jGSzhPTEsxaSMWAvEj2nUryPpaaSm4CdCgoz2etnBdWwN?cluster=devnet" target="_blank" rel="noopener">3HzYj6Kh...</a></td>
       </tr>
     </tbody>
   </table>
-  <p class="rpnote">The rollup transactions above are printed rather than linked because no public explorer indexes them, not because they cannot be fetched. The rollup endpoint returns every one of them: ask <span class="mono">https://devnet.magicblock.app</span> for <span class="mono">getTransaction</span> on <span class="mono">3Aw5WNEX…</span> (slot 1391453921), <span class="mono">52ama2re…</span> (1391454037), <span class="mono">5nGMGN5x…</span> (1391454114), <span class="mono">2ruyBwn9…</span> (1391460637) or <span class="mono">2BW5rkAp…</span> (1391460734), and it comes back with its slot; ask the base layer the same question and the answer is null for all five. The rollup's own history holds three more transactions this table does not list, made by the delegation program itself: <span class="mono">4ypRXcDR…</span> (1391453786), <span class="mono">28HpMnhM…</span> (1391460812) and <span class="mono">SCkhEjL1…</span> (1391461201), all accepted. The delegation callback that returned the room to the base layer is a base-layer transaction, <span class="mono">nvKmeHzJ…</span> at slot 535648708. No transaction in this room's history on either layer carries an error.</p>
+  <p class="rpnote">The rollup transactions above are printed rather than linked because no public explorer indexes them, not because they cannot be fetched. The rollup endpoint returns every one of them: ask <span class="mono">https://devnet.magicblock.app</span> for <span class="mono">getTransaction</span> on <span class="mono">nkNgJzEm…</span> (slot 1391542215), <span class="mono">4pbYJ7Q5…</span> (1391542371), <span class="mono">2hCQbsLQ…</span> (1391542523), <span class="mono">2JUWx7un…</span> (1391548978) or <span class="mono">rS69hS1K…</span> (1391549076), and it comes back with its slot; ask the base layer the same question and the answer is null for all five. The rollup's own history holds three more transactions this table does not list, made by the delegation program itself: <span class="mono">3Dyr5uVc…</span> (1391542130), <span class="mono">4XAs895y…</span> (1391549159) and <span class="mono">3KZKQj6n…</span> (1391549524), all accepted. The delegation callback that returned the room to the base layer is a base-layer transaction, <span class="mono">Tu1T7ZM2…</span> at slot 535652401. No transaction in this room's history on either layer carries an error.</p>
 
   <h2>What the accounts hold now</h2>
   <p class="rp-lead">Read from devnet when this page loads, not typed in. Each row names the byte range it comes from.</p>
@@ -113,7 +113,7 @@
   <p class="rpnote">It does not show a browser extension signing, and it does not show the page's wallet code either. This round was driven by a script: both seats are keypairs the script held, and every signature was made on the builder's machine. The page's own wallet path is exercised by the 02:00 round on the same program, where both seats connected through the page's wallet code with a harness-supplied provider; this round exists to show a round with no failed transaction in it.</p>
   <p class="rpnote">It does not show two people finding each other. The room is real and the record is real; both seats were operated by the builder, so the two seats are not two strangers.</p>
   <p class="rpnote">The evidence card behind the record is a file this site serves, not something the chain can check. The chain holds a 32 byte hash of the inputs the score was computed from, and the card is checked against that hash when it is served.</p>
-  <p class="rpnote">Devnet only. These accounts hold no money. <a href="/room/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/983055">Open the room page</a> for the same accounts with every field and its offset, <a href="/proof/">the proof page</a> for every claim this product makes, or <a href="/er/">/er/</a> for the earlier run kept as it was.</p>
+  <p class="rpnote">Devnet only. These accounts hold no money. <a href="/room/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/865982">Open the room page</a> for the same accounts with every field and its offset, <a href="/proof/">the proof page</a> for every claim this product makes, or <a href="/er/">/er/</a> for the earlier run kept as it was.</p>
 </div>
 <script type="module" src="/replay/replay.js"></script>
 </body>

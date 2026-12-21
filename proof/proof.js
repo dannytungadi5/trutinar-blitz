@@ -2,7 +2,7 @@
 // record, written by the program the rest of the site runs on, so the read proves a public record
 // rather than a practice one and does not fall back on an earlier build. Everything else on the
 // page is a link to a transaction or an account, which is already checkable by whoever opens it.
-const VERDICT = "HJx2q4NSjxEKjfK1uAhCxNfwfqh4NKm7qMHLxQk4w9CJ";
+const VERDICT = "EN3huywrTwysDhunGjVPvEKYy2zFQb3uatUGxxidSyxU";
 const RPC = "https://api.devnet.solana.com";
 const out = document.getElementById("pf-live");
 const set = (t) => { if (out) out.textContent = t; };
