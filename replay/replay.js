@@ -1,10 +1,10 @@
-// Reads the accounts behind the 03:52 UTC round of 21 December and prints them with the byte range each field comes
+// Reads the accounts behind the 22:09 UTC round of 21 December (the 06:09 round on 22 December) and prints them with the byte range each field comes
 // from. Nothing here writes: three reads, decoded by hand, and an honest line if a read fails.
 import { failLine } from "../foundation.js";
 const RPC = "https://api.devnet.solana.com";
-const ROOM = "wAtZ6kasnbaVFXcHPdsiwiwP6n2xjkurB1RUDRecYy3";
-const VERDICT = "B3nQNin8qMyxPiQpHL65H7ozuYxwzLGRRcoHAiRwDa76";
-const DRAW = "5tabiZQuZCNK8YpxZpFRjsmVeVScHCRHN7KDGkr7mHmq";
+const ROOM = "HYcjLfDuYTHRAfKBekaSSV93sf8RZvHragF6B6ViDK3r";
+const VERDICT = "HJx2q4NSjxEKjfK1uAhCxNfwfqh4NKm7qMHLxQk4w9CJ";
+const DRAW = "329qNME97nCnAmVF1xZYuj8NqyprzKnGQBjVNaHsJ7Bk";
 
 const MODES = { 0: "live (public room)", 1: "practice", 2: "solo" };
 const STATES = { 0: "open", 1: "live", 2: "closing", 3: "recorded" };
@@ -71,7 +71,7 @@ function rows(tbody, list) {
       ["seat cap", b[73], "room account, byte 81"],
       ["seats", `${seats.length} of ${b[73]}, none simulated`, "room account, byte 107, 8 seats of 42 bytes"],
       ["window", `${when(dv.getBigInt64(83, true))} → ${when(dv.getBigInt64(91, true))}`, "room account, bytes 91–106"],
-      ["fragility at open", (dv.getUint16(435, true) / 10).toFixed(1), "room account, byte 443: the score the client wrote at open, to one decimal. The payload behind this room's hash scores 60.19, and the program does not check the number."],
+      ["fragility at open", (dv.getUint16(435, true) / 10).toFixed(1), "room account, byte 443: the score the client wrote at open, to one decimal. The payload behind this room's hash is not published, and the program does not check the number."],
       ["evidence hash", `<span class="mono">${hex(b.subarray(437, 469))}</span>`, "room account, byte 445"],
       ["draw nonce", dv.getBigUint64(469, true).toString(), "room account, byte 477"],
       ["draw hash", `<span class="mono">${hex(b.subarray(477, 509))}</span>`, "room account, byte 485"],
@@ -86,7 +86,7 @@ function rows(tbody, list) {
     const drawRaw = await readAccount(DRAW);
     if (drawRaw) {
       const ddv = new DataView(drawRaw.buffer, drawRaw.byteOffset, drawRaw.byteLength);
-      roomBody.innerHTML += `<tr><td>draw account</td><td><span class="mono">${DRAW}</span>, ${drawRaw.length} bytes, written by the <span class="mono">draw_case</span> transaction <span class="mono">5eZzz5WH…</span> at 18:00:32 UTC, five seconds before the window opened: it holds this room's key at offset 8, the nonce <span class="mono">${ddv.getBigUint64(40, true).toString()}</span> at offset 40 and the hash <span class="mono">${hex(drawRaw.subarray(48, 80))}</span> at offset 48. The room stores the same nonce and hash in its own bytes above, so the case was fixed on chain before either seat could rule on it.</td><td class="mono">draw account, byte 8 room · 40 nonce · 48 hash</td></tr>`;
+      roomBody.innerHTML += `<tr><td>draw account</td><td><span class="mono">${DRAW}</span>, ${drawRaw.length} bytes, written by the <span class="mono">draw_case</span> transaction <span class="mono">619LJE8Z…</span> at 22:09:47 UTC, three seconds before the window opened: it holds this room's key at offset 8, the nonce <span class="mono">${ddv.getBigUint64(40, true).toString()}</span> at offset 40 and the hash <span class="mono">${hex(drawRaw.subarray(48, 80))}</span> at offset 48. The room stores the same nonce and hash in its own bytes above, so the case was fixed on chain before either seat could rule on it.</td><td class="mono">draw account, byte 8 room · 40 nonce · 48 hash</td></tr>`;
     } else {
       roomBody.innerHTML += `<tr><td>draw account</td><td>${failLine("The draw account " + DRAW, "the read did not come back")}</td><td class="mono">${DRAW}</td></tr>`;
     }
