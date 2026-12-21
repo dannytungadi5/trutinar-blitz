@@ -262,7 +262,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 // blockhash and every idempotent write in the round flow now goes through this: three attempts with a
 // widening wait, and only a failure that survives all three is reported as a failure.
 const RETRYABLE = /429|Too Many Requests|failed to get info|fetch failed|ECONNRESET|ETIMEDOUT|socket hang up|502|503|504|blockhash not found|timed out|node is behind|not confirmed/i;
-async function withRetry(fn, what = "read", attempts = 3, waitMs = 700) {
+async function withRetry(fn, what = "read", attempts = 5, waitMs = 500) {
   let last = null;
   for (let i = 1; i <= attempts; i++) {
     try { return await fn(); } catch (e) {
@@ -1044,6 +1044,20 @@ export async function delegateRoom({ mint, roomId, onStatus }) {
   // between the buffer copy and the delegation CPI, and the rollup can clone that
   // zeroed state; every write to the room then fails its discriminator check with
   // the rollup's error 3002. One transaction leaves no such window.
+  // One read that fails five times ends the whole round, so the step itself is retried too: a
+  // delegation that never landed can simply be attempted again, and an attempt whose confirmation
+  // was lost is caught by asking the base layer who owns the room before signing anything.
+  let lastDelegationError = null;
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    if (attempt > 1) {
+      say("retry: hand the room to the rollup (attempt " + attempt + " of 3)");
+      await wait(1500 * (attempt - 1));
+      const ownerNow = await roomOwnerOnBase(mint, roomId).catch(() => null);
+      if (ownerNow === DELEGATION_PROGRAM) {
+        return { prepare: "already", assign: "already", delegate: "already", room: room.toBase58(), attempts: attempt };
+      }
+    }
+    try {
   say("sign: hand the room to the rollup");
   const delegation = await sendIxs([
     {
@@ -1087,7 +1101,18 @@ export async function delegateRoom({ mint, roomId, onStatus }) {
   const prepare = delegation;
   const assign = delegation;
   const delegate = delegation;
-  return { prepare, assign, delegate, room: room.toBase58() };
+  return { prepare, assign, delegate, room: room.toBase58(), attempts: attempt };
+    } catch (e) {
+      lastDelegationError = e;
+      const text = String((e && e.message) || e) + " " + String((e && e.logs) || "");
+      // A refusal the program itself made can still be worth one more attempt: 0x7d0 ConstraintMut
+      // on the delegation record has landed on an identical second attempt tonight. Anything else
+      // that is not load or a stale blockhash is a real answer and is reported at once.
+      const worthRetrying = /429|Too Many Requests|failed to get info|fetch failed|ECONNRESET|ETIMEDOUT|socket hang up|502|503|504|blockhash not found|timed out|0x7d0|ConstraintMut/i.test(text);
+      if (!worthRetrying || attempt === 3) throw e;
+    }
+  }
+  throw lastDelegationError;
 }
 
 /**

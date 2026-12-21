@@ -37,7 +37,7 @@ const programError = () => Object.assign(new Error("custom program error: 0x7d6"
   const value = await withRetry(async () => { calls++; if (calls < 3) throw rpcLoadError(); return "account-bytes"; }, "account");
   assert.equal(value, "account-bytes", "a read that recovers must return the value");
   assert.equal(calls, 3, `expected 3 attempts, got ${calls}`);
-  assert.deepEqual(sleeps, [700, 1400], `expected widening waits, got ${JSON.stringify(sleeps)}`);
+  assert.deepEqual(sleeps, [500, 1000], `expected widening waits from the file's own defaults, got ${JSON.stringify(sleeps)}`);
   console.log("1 ok  read recovered on attempt 3, waits", JSON.stringify(sleeps));
 }
 
@@ -50,8 +50,8 @@ const programError = () => Object.assign(new Error("custom program error: 0x7d6"
     /429/,
     "three failures must surface the error"
   );
-  assert.equal(calls, 3, `expected 3 attempts, got ${calls}`);
-  console.log("2 ok  persistent 429 surfaced after", calls, "attempts");
+  assert.equal(calls, 5, `expected the file's default 5 attempts, got ${calls}`);
+  console.log("2 ok  persistent 429 surfaced after", calls, "attempts, waits", JSON.stringify(sleeps));
 }
 
 // 3. A program error is never retried: retrying a refusal only spends the round's seconds.
@@ -85,6 +85,17 @@ const programError = () => Object.assign(new Error("custom program error: 0x7d6"
   const unwrapped = (src.match(/await (?:c|conn)\.(?:getAccountInfo|getBalance|getLatestBlockhash|sendRawTransaction)\(/g) || []).length;
   assert.equal(unwrapped, 0, `there are still ${unwrapped} unwrapped read/send call sites`);
   console.log("4 ok  no unwrapped read or send call site left in wallet.js");
+}
+
+// 5. The delegation step itself is retried, not only the reads inside it: tonight a single read
+// that failed five times ended a whole round before the room was ever handed to the rollup.
+{
+  const body = src.slice(src.indexOf("export async function delegateRoom"), src.indexOf("export async function", src.indexOf("export async function delegateRoom") + 10));
+  assert.ok(/for \(let attempt = 1; attempt <= 3; attempt\+\+\)/.test(body), "delegateRoom has no retry loop");
+  assert.ok(/retry: hand the room to the rollup \(attempt/.test(body), "the retry loop never says it is retrying");
+  assert.ok(/roomOwnerOnBase\(mint, roomId\)/.test(body), "the retry loop does not ask the base layer who owns the room");
+  assert.ok(/0x7d0\|ConstraintMut/.test(body), "the retry loop does not accept the delegation program's own refusal as retryable");
+  console.log("5 ok  delegateRoom retries the whole hand-off, re-reads the owner, accepts 0x7d0");
 }
 
 console.log("retry: all checks passed");
