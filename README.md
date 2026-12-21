@@ -57,6 +57,14 @@ step, with the base-layer transactions as explorer links and the rollup transact
 The first build could not do this, and the reason was structural rather than a bug in the flow. The
 next section says what was missing and what was added.
 
+**Status of this build, honestly.** The rollup path was verified end to end on devnet against the
+program as it stood at commit 64c3f81 (room `AjXbY3sb…`, verdict `7rc1kLuR…`, both shown on `/er/`).
+After the audit fixes in commit 2192637 the program was redeployed and the same script now fails at
+the first rollup write with the rollup's error `0xbba`, at transaction verification, while the
+delegation itself still lands and the rollup still serves the room. That is unresolved at the time of
+writing, so this repository does not claim the rollup path works on the current program until a green
+run replaces this paragraph.
+
 **What the rollup could not do in the first build, and what changed.** `record_result`, the
 instruction that writes the verdict account, cannot run on the rollup: it creates a new account,
 and the rollup rejects a new account inside it with `Account is immutable`. It could not run on
