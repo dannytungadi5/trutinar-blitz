@@ -7,7 +7,9 @@ the data the room was opened with.
 
 Devnet only. These accounts hold no money and prove nothing about mainnet.
 
-Everything in this repository was built in December 2026, between 10 and 12 December.
+The product in this repository was built in December 2026, between 10 and 12 December. The Blitz
+work, the Ephemeral Rollup path and the program it deploys were built on 21 December, and that is
+the build this README describes where the two differ.
 
 ## How Solana is used
 

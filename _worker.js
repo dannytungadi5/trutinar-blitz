@@ -40,6 +40,22 @@ async function handleRollup(request) {
       });
     }
   }
+  // A browser states where the request came from; a script need not, so the fetch metadata is
+  // checked as well, and the declared length before anything is read into memory.
+  const site = request.headers.get("sec-fetch-site");
+  if (site && site !== "same-origin" && site !== "none") {
+    return new Response(JSON.stringify({ error: "this route answers this site only" }), {
+      status: 403,
+      headers: { "content-type": "application/json", "cache-control": "no-store" },
+    });
+  }
+  const declared = Number(request.headers.get("content-length") || "0");
+  if (declared > ROLLUP_BODY_LIMIT) {
+    return new Response(JSON.stringify({ error: "request body too large" }), {
+      status: 413,
+      headers: { "content-type": "application/json", "cache-control": "no-store" },
+    });
+  }
   const body = await request.text();
   if (body.length > ROLLUP_BODY_LIMIT) {
     return new Response(JSON.stringify({ error: "request body too large" }), {

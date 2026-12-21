@@ -1404,12 +1404,12 @@ export async function runPublicRound({ mint, roomId, verdict, fragilityAtOpen, e
   while (!started) {
     if (signal && signal.aborted) { const e = new Error("left the round before it started"); e.code = "LEFT"; throw e; }
     if (Date.now() > deadline) throw new Error("no second seat arrived, so the round never started");
-    // 400 ms, not 2.5 s: the room's sixty-second window opens inside the second join_room, and the
-    // ruling popup cannot appear until this loop notices the second seat. Every second spent here is
-    // a second the player does not get. Each pass is one getAccountInfo to the public devnet
-    // endpoint; there is no cache in front of it, here or in the worker, so this is a deliberate
-    // trade of a few reads a second for a seat the player actually gets to use.
-    await wait(400);
+    // 1.2 s. The room's sixty-second window opens inside the second join_room, and the ruling popup
+    // cannot appear until this loop notices the second seat, so this cannot be slow; but each pass
+    // is two reads against public endpoints from the player's own IP, for up to an hour, and 400 ms
+    // meant about five requests a second. 1.2 s costs at most a second of the window and cuts the
+    // reads by two thirds.
+    await wait(1200);
     snap = await roomSnapshot(mint, roomId);
     if (!snap) throw new Error("the room disappeared");
     if (snap.state >= 1) { started = true; break; }

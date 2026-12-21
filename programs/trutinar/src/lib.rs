@@ -527,7 +527,12 @@ pub mod trutinar {
             let mut room_data = room_info.try_borrow_mut_data()?;
             room_data.copy_from_slice(&buffer_data);
         }
-        // Hand the buffer's rent back and close it.
+        // Close the buffer the way delegate_room does: shrink it to nothing, hand it back to the
+        // system program, then move its rent. A buffer that is merely drained stays allocated with
+        // its 518 bytes, and the next prepare_delegate_room on this room fails with "account
+        // already in use", which would make a room delegatable once and never again.
+        buffer.resize(0)?;
+        buffer.assign(&anchor_lang::system_program::ID);
         let rent_left = buffer.lamports();
         if rent_left > 0 {
             let payer_info = ctx.accounts.payer.to_account_info();
@@ -748,6 +753,24 @@ pub mod trutinar {
                 let vote = data[OFF_SEATS + i * Seat::LEN + 32];
                 require!(vote <= VOTE_REAL, TrutinarError::InvalidVerdict);
             }
+            // The fields the first version of this check took on trust. A fragility the program
+            // itself would refuse at open (over 1000) makes the room permanently unrecordable,
+            // because record_result rejects that number as an argument, so it is refused here
+            // rather than copied in. The timestamps have one shape the program writes: an open
+            // room has no window, and a started one has opened_at <= start <= end.
+            let fragility = u16::from_le_bytes(
+                data[OFF_FRAGILITY..OFF_FRAGILITY + 2].try_into().map_err(|_| TrutinarError::Unauthorized)?,
+            );
+            require!(fragility <= 1_000, TrutinarError::InvalidVerdict);
+            let opened_at = i64::from_le_bytes(data[OFF_OPENED_AT..OFF_OPENED_AT + 8].try_into().map_err(|_| TrutinarError::Unauthorized)?);
+            let window_start = i64::from_le_bytes(data[OFF_WINDOW_START..OFF_WINDOW_START + 8].try_into().map_err(|_| TrutinarError::Unauthorized)?);
+            let window_end = i64::from_le_bytes(data[OFF_WINDOW_END..OFF_WINDOW_END + 8].try_into().map_err(|_| TrutinarError::Unauthorized)?);
+            if data[OFF_STATE] == STATE_OPEN {
+                require!(window_start == 0 && window_end == 0, TrutinarError::Unauthorized);
+            } else {
+                require!(opened_at <= window_start && window_start <= window_end, TrutinarError::Unauthorized);
+            }
+            require!(data[OFF_BUMP] == room_bump, TrutinarError::Unauthorized);
         }
 
         let space = buffer.data_len();
@@ -908,6 +931,11 @@ const OFF_MODE: usize = 8 + 72;
 const OFF_SEAT_CAP: usize = 8 + 73;
 const OFF_STATE: usize = 8 + 74;
 const OFF_SEATS: usize = 8 + 99;
+const OFF_OPENED_AT: usize = 8 + 75;
+const OFF_WINDOW_START: usize = 8 + 83;
+const OFF_WINDOW_END: usize = 8 + 91;
+const OFF_FRAGILITY: usize = 8 + 435;
+const OFF_BUMP: usize = 8 + 509;
 
 fn key_at(data: &[u8], at: usize) -> Pubkey {
     let mut out = [0u8; 32];
