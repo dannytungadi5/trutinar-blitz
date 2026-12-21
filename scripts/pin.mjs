@@ -1,0 +1,55 @@
+// The pin, in a form a reviewer can check from outside.
+//
+// A fingerprint printed only on our machine is not a pin. This writes the manifest into the build
+// itself (data/pin-manifest.txt) and its hash into data/pin.json, so anyone can fetch both, run
+// sha256sum on the manifest, and compare. The manifest cannot list the two files that carry it,
+// or it would contain its own hash; both are named in "excludes" so the omission is visible.
+import { createHash } from "node:crypto";
+import fs from "node:fs";
+import path from "node:path";
+
+const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+// _headers and _worker.js are read by the host as configuration and are never served at their
+// own paths, so a manifest line for them could not be checked by fetching it. They are named in
+// "excludes" so the omission stays visible.
+const SKIP = new Set(["data/pin-manifest.txt", "data/pin.json", "pin/index.html", "_headers", "_worker.js"]);
+const SKIP_DIRS = new Set(["node_modules", ".git"]);
+// Dot-directories are tool state, never part of the tree that ships.
+const isDotDir = (name) => name.startsWith(".");
+
+const files = [];
+(function walk(dir) {
+  for (const name of fs.readdirSync(dir).sort()) {
+    const full = path.join(dir, name);
+    const rel = path.relative(root, full).split(path.sep).join("/");
+    const st = fs.statSync(full);
+    if (st.isDirectory()) {
+      if (SKIP_DIRS.has(name) || isDotDir(name)) continue;
+      walk(full);
+    } else if (!SKIP.has(rel) && !rel.endsWith(".log")) {
+      files.push(rel);
+    }
+  }
+})(root);
+
+const lines = files.map((rel) => `${createHash("sha256").update(fs.readFileSync(path.join(root, rel))).digest("hex")}  ./${rel}`);
+const manifest = lines.join("\n") + "\n";
+fs.writeFileSync(path.join(root, "data/pin-manifest.txt"), manifest);
+const fingerprint = createHash("sha256").update(manifest).digest("hex");
+fs.writeFileSync(
+  path.join(root, "data/pin.json"),
+  JSON.stringify(
+    {
+      fingerprint,
+      algorithm: "sha256 of the file data/pin-manifest.txt, which lists one sha256 per file",
+      files: files.length,
+      generated_at: new Date().toISOString(),
+      manifest: "/data/pin-manifest.txt",
+      excludes: [...SKIP],
+      note: "The five excluded paths are the manifest, this document, the page that prints them, and the two files the host reads as configuration instead of serving (_headers and _worker.js). Every other file in the deployed tree is listed, and every listed path resolves on the host.",
+    },
+    null,
+    2
+  ) + "\n"
+);
+console.log(`pin: ${files.length} files, fingerprint ${fingerprint}`);

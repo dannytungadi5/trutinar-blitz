@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>This room ran on an Ephemeral Rollup · Trutinar</title>
+<link rel="stylesheet" href="/styles.css" />
+<style>
+  .er-wrap{max-width:900px;margin:0 auto;padding:32px 20px 80px}
+  .er-wrap h1{font-size:28px;line-height:1.25;margin:0 0 8px}
+  .er-wrap h2{font-size:16px;letter-spacing:.08em;text-transform:uppercase;margin:32px 0 12px}
+  .er-lead{opacity:.85;margin:0 0 8px}
+  .er-row{display:grid;grid-template-columns:180px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:14px}
+  .er-row b{font-weight:600}
+  .er-note{font-size:13px;opacity:.75;margin-top:8px}
+  .er-ok{color:#7ee2a8}.er-no{color:#ffb4a2}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px}
+  a{color:inherit}
+  @media(max-width:560px){.er-row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="er-wrap"><header class="bar"><a class="brand" href="/"><svg class="seal" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="58" fill="#F2EDE3"/><circle cx="60" cy="60" r="50" fill="none" stroke="#101418" stroke-width="4"/><path d="M60 34 L76 60 L60 86 L44 60 Z" fill="#101418"/><path d="M20 80 L100 40" stroke="#101418" stroke-width="9"/></svg><span class="wordmark">Trutinar<small>truth · tribunal</small></span></a><span class="wstat" id="wstat" title="status of the wallet this page will use">no wallet connected</span><nav><span class="navgrp"><a href="/room/" id="nav-room" aria-current="false">Room</a><a href="/record/" id="nav-record" aria-current="false">Check a record</a><a href="/ledger/" id="nav-ledger" aria-current="false">Ledger</a><a href="/reader/" id="nav-reader" aria-current="false">Score guide</a></span><span class="navgrp navgrp-2"><a href="/how/" id="nav-how" aria-current="false">How to play</a><a href="/replay/" id="nav-replay" aria-current="false">Replay</a><a href="/proof/" id="nav-proof" aria-current="false">Evidence</a><a href="/collection/" id="nav-collection" aria-current="false">Cards</a><a href="/pin/" id="nav-pin" aria-current="false">Build pin</a></span></nav></header>
+
+  <h1>This room ran on an Ephemeral Rollup</h1>
+  <p class="er-lead">One throwaway devnet room, delegated to MagicBlock's Ephemeral Rollup, a real round write performed on the rollup, and a commit of that room scheduled for the base layer. Steps 1 to 4 are base-layer transactions you can open; steps 5 to 9 happened on the rollup and are shown as plain text because no public explorer indexes them. The base-layer reading is fetched from Solana by this page when it loads, not stored here.</p>
+
+  <h2>The room</h2>
+  <div class="er-row"><b>room account</b><span class="mono"><a id="room-link" target="_blank" rel="noopener">bGKxi9QKHPjf2x8m3iu92TP84UkZHSMqMY8KdMtubcb</a></span></div>
+  <div class="er-row"><b>case</b><span>JUP · room 1796929245946 · practice-capable live room, two seats</span></div>
+  <div class="er-row"><b>owner on Solana</b><span id="base-owner" class="mono">reading…</span></div>
+  <div class="er-row"><b>owner on the rollup</b><span id="er-owner" class="mono">reading…</span></div>
+  <div class="er-row"><b>the write, read from Solana</b><span id="base-state">reading…</span></div>
+
+  <h2>The steps</h2>
+  <div class="er-row"><b>1 · create the room</b><span class="mono"><a href="https://explorer.solana.com/tx/34Vu7ZiuEdAv6jdXQf4cZi9AZWBWkFvsenParbj9ryLdCtvGF4DNrNuTY9V9coN6NAaSMjhBSTX1MzHD4oRyjntH?cluster=devnet" target="_blank" rel="noopener">34Vu7Ziu…jntH</a> · base layer</span></div>
+  <div class="er-row"><b>2 · prepare delegation</b><span class="mono"><a href="https://explorer.solana.com/tx/3vBaDCSgxTvTDwpG7EUW5oH1uFi3BppumEYxmGftPuh5zR61LU3eY2YcGoZNgMUPwqAibzKBF8VoZyLMzjnCggMW?cluster=devnet" target="_blank" rel="noopener">3vBaDCSg…ggMW</a> · base layer</span></div>
+  <div class="er-row"><b>3 · assign to the delegation program</b><span class="mono"><a href="https://explorer.solana.com/tx/qqfzJpE1KAJWfTFEcqDZXA6f6k9kKAT4DqBfgWp3NN1tQ7rYeWdBn5nsXSZ1JSbcEjrfxRkKdp66txVWZ7fffr1?cluster=devnet" target="_blank" rel="noopener">qqfzJpE1…ffr1</a> · base layer</span></div>
+  <div class="er-row"><b>4 · delegate to the rollup</b><span class="mono"><a href="https://explorer.solana.com/tx/4SGZ3Zrtb1oawW85vffiWDPu4nFENt9LrksFmcb1KWkzDTrpHkPdX9TnpNz3H4caBN39ZNT7aYXeEB6MWrNfk7rX?cluster=devnet" target="_blank" rel="noopener">4SGZ3Zrt…k7rX</a> · base layer</span></div>
+    <div class="er-row"><b>5 · take a seat</b><span class="mono">2K6LcGNS1t8Sg4PXNmbXAWJP36QWLSnNHHUtHgAFM4KMLtiSEbDKxTKKBhU2CrHPo5NoZ8qHmTUDwnchNvn5wmZF</span> · JoinRoom, on the rollup</div>
+    <div class="er-row"><b>6 · start the clock</b><span class="mono">4VaTsjWWPb6tJ88Q7NcBma65U6hfZ9GqkEwQoBegxHe7bNzdYu49WeaqZkR8wcKUaMWFjjMp5hJWsxB4HLkgdpb5</span> · StartRoom, on the rollup</div>
+    <div class="er-row"><b>7 · the round write</b><span class="mono">31dDMEyPPkrppkYecu7WR2czg7Xf84xQs9PVFKhTpoTbjUPGhFG3P5ke27zw9nN3ZMc87tgLGX1fUGmN7vhAWZd3</span> · SubmitVerdict, on the rollup: this is the vote</div>
+    <div class="er-row"><b>8 · schedule the commit back to Solana</b><span class="mono">43Cg6oTCz7bghrfNmJZP3MPK4uvpnAniZJPitbv4yBaqBkmdXGy9gJMTQc1PFmUJnrM1ZxGC8jVUf4f5girMiEEy</span> · CommitRoom, on the rollup. It invokes the Magic program and schedules a commit; scheduling is not a completed base-layer commit, and this page does not claim one</div>
+    <div class="er-row"><b>9 · undelegate</b><span class="mono">5SxweBFx7xrViQtdXeYW9geLp4mnEa7AU5WBVcW2XPzX5Jwj34oVjkm258YTERboJWrZcb6fE33LvzpxLoVSMdyL</span> · UndelegateRoom, on the rollup. The room was still owned by the delegation program when it was checked, so it had not come back to this program</div>
+
+  <p class="er-note">Steps 5 to 9 are plain text, not links, and the reason is the same for each: <span class="mono">getTransaction</span> returns those signatures on <span class="mono">https://devnet.magicblock.app</span> and returns null on <span class="mono">https://api.devnet.solana.com</span>, and no public explorer indexes rollup transactions, so a base explorer page for them would have nothing to show. Steps 1 to 4 are on base devnet and open in an explorer normally.</p>
+  <h2>What is true, and what is not</h2>
+  <p class="er-lead">True, and shown by the transactions above: the room was delegated to the rollup (steps 1 to 4, all on base and openable in an explorer), a real round write was performed there (step 7), and the commit was scheduled (step 8). Identical bytes on the two endpoints show that both serve the same account data; they do not show that a base-layer commit completed.</p>
+  <p class="er-lead">Not true, and not claimed: the room has not come back to this program. An undelegation was executed on the rollup (step 9), and the room was still owned by the delegation program when it was checked. Every room shown on this site that is not delegated is unaffected.</p>
+  <p class="er-note">Re-checked on 11 December 2026, after the run. The room is still owned on base devnet by the delegation program (<span class="mono">DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh</span>), and what the base layer holds for it is <b>state 1: a live room, one seat, one vote</b>. There is no verdict account for this room on Solana at all. So the commit that was scheduled did not carry the closed round back: the outcome exists on the rollup and cannot be read on the base layer. That is the leg that matters, and it is not proven.</p>
+  <p class="er-note">Undelegate is not part of this product and is not implemented in it. It returns rent and closes the account; it was never the return path. The return path this site would need is the commit, and the commit is the step that did not land.</p>
+  <p class="er-note">Live rounds on this site therefore run on base devnet, not on the rollup, and this page is the whole of what the rollup path has shown so far.</p>
+  <p class="er-note">Nothing on this page is a record of a real player's ruling. It is a throwaway devnet room used to prove the rollup path, and the seat in it is a test wallet.</p>
+</div>
+<script src="/er/er.js" defer></script>
+</body>
+</html>

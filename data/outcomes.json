@@ -1,0 +1,1052 @@
+{
+ "generated_at": "2026-12-12T05:11:44.208Z",
+ "horizon_hours": 24,
+ "tolerance_minutes": 60,
+ "verdict_field": "split_bps in the verdict account (5000 = split); vote counts are a fallback when the field is absent",
+ "census": {
+  "program": "98zjy28piQGP7cZqgZqoS3s6WaM1xyLwGryGUAbVqzys",
+  "rpc": "https://api.devnet.solana.com",
+  "read_at": "2026-12-12T05:11:44.202Z",
+  "room_accounts": 99,
+  "rooms_listed": 97,
+  "closed_rooms": 46,
+  "closed_with_verdict": 46,
+  "closed_without_verdict": [],
+  "closed_unpublished_placeholder": 4,
+  "listed_on_case_mints": 33
+ },
+ "records": [
+  {
+   "key": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v:1796880218",
+   "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+   "room_id": "1796880218",
+   "verdict_address": "CgHpUzPCg55CXPYDGYjCVbK6S9ymTAWonSW6VCre53T6",
+   "mode": "public",
+   "votes": {
+    "rug": 1,
+    "real": 1
+   },
+   "split": true,
+   "verdict": "SPLIT",
+   "closed_at": "2026-12-10T05:25:05.000Z",
+   "open_at": "2026-12-10T05:23:42.000Z",
+   "due_at": "2026-12-11T05:25:05.000Z",
+   "baseline": null,
+   "baseline_gap_minutes": null,
+   "measurement": null,
+   "not_measured_reason": "the payload this room was opened with (1d2d0c91c836…) is not in this build's archive, so there is no baseline price to compare against",
+   "correct": null
+  },
+  {
+   "key": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v:1796880219",
+   "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+   "room_id": "1796880219",
+   "verdict_address": "8LJUakn4o3SWC57gJ4v98FqVAy22XkVP1BqMTguiiYjs",
+   "mode": "public",
+   "votes": {
+    "rug": 2,
+    "real": 1
+   },
+   "split": false,
+   "verdict": "RUG",
+   "closed_at": "2026-12-10T05:25:08.000Z",
+   "open_at": "2026-12-10T05:23:47.000Z",
+   "due_at": "2026-12-11T05:25:08.000Z",
+   "baseline": null,
+   "baseline_gap_minutes": null,
+   "measurement": null,
+   "not_measured_reason": "the payload this room was opened with (3e31714a3c67…) is not in this build's archive, so there is no baseline price to compare against",
+   "correct": null
+  },
+  {
+   "key": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v:1796880220",
+   "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+   "room_id": "1796880220",
+   "verdict_address": "ABHUJmLNdugyUvaSHzjLfUE8MJyzScrqpdj58WjrkMrk",
+   "mode": "practice",
+   "votes": {
+    "rug": 1,
+    "real": 0
+   },
+   "split": false,
+   "verdict": "RUG",
+   "closed_at": "2026-12-10T05:25:10.000Z",
+   "open_at": "2026-12-10T05:23:52.000Z",
+   "due_at": "2026-12-11T05:25:10.000Z",
+   "baseline": null,
+   "baseline_gap_minutes": null,
+   "measurement": null,
+   "not_measured_reason": "the payload this room was opened with (5cafe90f9b0c…) is not in this build's archive, so there is no baseline price to compare against",
+   "correct": null
+  },
+  {
+   "key": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v:1796880391",
+   "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+   "room_id": "1796880391",
+   "verdict_address": "6GCYuQfM9ZVQ68eAcsDpoDgZbmDpNNzhxuUbY45MxzdB",
+   "mode": "public",
+   "votes": {
+    "rug": 1,
+    "real": 1
+   },
+   "split": true,
+   "verdict": "SPLIT",
+   "closed_at": "2026-12-10T05:27:59.000Z",
+   "open_at": "2026-12-10T05:26:34.000Z",
+   "due_at": "2026-12-11T05:27:59.000Z",
+   "baseline": null,
+   "baseline_gap_minutes": null,
+   "measurement": null,
+   "not_measured_reason": "the payload this room was opened with (1d2d0c91c836…) is not in this build's archive, so there is no baseline price to compare against",
+   "correct": null
+  },
+  {
+   "key": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v:1796880392",
+   "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+   "room_id": "1796880392",
+   "verdict_address": "5DWVjhnuNxZtNydZQ4jifc9jUeTqbmqPz6Z6hfyesLYu",
+   "mode": "public",
+   "votes": {
+    "rug": 2,
+    "real": 1
+   },
+   "split": false,
+   "verdict": "RUG",
+   "closed_at": "2026-12-10T05:28:32.000Z",
+   "open_at": "2026-12-10T05:26:43.000Z",
+   "due_at": "2026-12-11T05:28:32.000Z",
+   "baseline": null,
+   "baseline_gap_minutes": null,
+   "measurement": null,
+   "not_measured_reason": "the payload this room was opened with (3e31714a3c67…) is not in this build's archive, so there is no baseline price to compare against",
+   "correct": null
+  },
+  {
+   "key": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v:1796880393",
+   "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+   "room_id": "1796880393",
+   "verdict_address": "7zy679bSvsRy5nkixWaEKCJNQ3X2utzymfH5ATe1UTn",
+   "mode": "practice",
+   "votes": {
+    "rug": 1,
+    "real": 0
+   },
+   "split": false,
+   "verdict": "RUG",
+   "closed_at": "2026-12-10T05:28:36.000Z",
+   "open_at": "2026-12-10T05:26:49.000Z",
+   "due_at": "2026-12-11T05:28:36.000Z",
+   "baseline": null,
+   "baseline_gap_minutes": null,
+   "measurement": null,
+   "not_measured_reason": "the payload this room was opened with (5cafe90f9b0c…) is not in this build's archive, so there is no baseline price to compare against",
+   "correct": null
+  },
+  {
+   "key": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v:1796881941",
+   "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+   "room_id": "1796881941",
+   "verdict_address": "2HySUUQXTDr6UXL4UiabEdCZLj8A3ML2ULM5MYtrgHvz",
+   "mode": "public",
+   "votes": {
+    "rug": 1,
+    "real": 1
+   },
+   "split": true,
+   "verdict": "SPLIT",
+   "closed_at": "2026-12-10T05:54:01.000Z",
+   "open_at": "2026-12-10T05:52:30.000Z",
+   "due_at": "2026-12-11T05:54:01.000Z",
+   "baseline": null,
+   "baseline_gap_minutes": null,
+   "measurement": null,
+   "not_measured_reason": "the payload this room was opened with (1d2d0c91c836…) is not in this build's archive, so there is no baseline price to compare against",
+   "correct": null
+  },
+  {
+   "key": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v:1796881942",
+   "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+   "room_id": "1796881942",
+   "verdict_address": "89YFsCb4t1Q6NyXBGryN5bjMBnRKMomqJfpsUy5ZFkR9",
+   "mode": "public",
+   "votes": {
+    "rug": 2,
+    "real": 1
+   },
+   "split": false,
+   "verdict": "RUG",
+   "closed_at": "2026-12-10T05:54:07.000Z",
+   "open_at": "2026-12-10T05:52:40.000Z",
+   "due_at": "2026-12-11T05:54:07.000Z",
+   "baseline": null,
+   "baseline_gap_minutes": null,
+   "measurement": null,
+   "not_measured_reason": "the payload this room was opened with (3e31714a3c67…) is not in this build's archive, so there is no baseline price to compare against",
+   "correct": null
+  },
+  {
+   "key": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v:1796881943",
+   "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+   "room_id": "1796881943",
+   "verdict_address": "7tGghQFGaBBXJEJcm5RTZSaZsNU6ZZwK2x4dc2fPN4rL",
+   "mode": "practice",
+   "votes": {
+    "rug": 1,
+    "real": 0
+   },
+   "split": false,
+   "verdict": "RUG",
+   "closed_at": "2026-12-10T05:54:10.000Z",
+   "open_at": "2026-12-10T05:52:51.000Z",
+   "due_at": "2026-12-11T05:54:10.000Z",
+   "baseline": null,
+   "baseline_gap_minutes": null,
+   "measurement": null,
+   "not_measured_reason": "the payload this room was opened with (5cafe90f9b0c…) is not in this build's archive, so there is no baseline price to compare against",
+   "correct": null
+  },
+  {
+   "key": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263:1796895615057",
+   "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+   "room_id": "1796895615057",
+   "verdict_address": "2JvuX95obuw6H885FEoLBos1UJSsQWSCUppX59yNvnLC",
+   "mode": "public",
+   "votes": {
+    "rug": 1,
+    "real": 1
+   },
+   "split": true,
+   "verdict": "SPLIT",
+   "closed_at": "2026-12-10T09:41:28.000Z",
+   "open_at": "2026-12-10T09:40:19.000Z",
+   "due_at": "2026-12-11T09:41:28.000Z",
+   "baseline": null,
+   "baseline_gap_minutes": null,
+   "measurement": null,
+   "not_measured_reason": "the payload this room was opened with (4b4a26f70bc7…) is not in this build's archive, so there is no baseline price to compare against",
+   "correct": null
+  },
+  {
+   "key": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263:1796898793464",
+   "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+   "room_id": "1796898793464",
+   "verdict_address": "AtSbPxYpM3qvUYdYDnC2AvYSdHBedBESXVmSFr6T9F2M",
+   "mode": "practice",
+   "votes": {
+    "rug": 1,
+    "real": 0
+   },
+   "split": false,
+   "verdict": "RUG",
+   "closed_at": "2026-12-10T10:34:24.000Z",
+   "open_at": "2026-12-10T10:33:15.000Z",
+   "due_at": "2026-12-11T10:34:24.000Z",
+   "baseline": null,
+   "baseline_gap_minutes": null,
+   "measurement": null,
+   "not_measured_reason": "the payload this room was opened with (9633b59ccb96…) is not in this build's archive, so there is no baseline price to compare against",
+   "correct": null
+  },
+  {
+   "key": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263:1796899977612",
+   "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+   "room_id": "1796899977612",
+   "verdict_address": "HgbnDPfMp5qRDzxXEaPThjYx35mytgXC6qczUJU3WLfi",
+   "mode": "practice",
+   "votes": {
+    "rug": 1,
+    "real": 0
+   },
+   "split": false,
+   "verdict": "RUG",
+   "closed_at": "2026-12-10T10:54:10.000Z",
+   "open_at": "2026-12-10T10:53:01.000Z",
+   "due_at": "2026-12-11T10:54:10.000Z",
+   "baseline": null,
+   "baseline_gap_minutes": null,
+   "measurement": null,
+   "not_measured_reason": "the payload this room was opened with (9633b59ccb96…) is not in this build's archive, so there is no baseline price to compare against",
+   "correct": null
+  },
+  {
+   "key": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263:1796900126009",
+   "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+   "room_id": "1796900126009",
+   "verdict_address": "MMJutYNnoAAPe7BtNpFyZfpFGyXR9cAHqCRGgMc7e5q",
+   "mode": "public",
+   "votes": {
+    "rug": 1,
+    "real": 1
+   },
+   "split": true,
+   "verdict": "SPLIT",
+   "closed_at": "2026-12-10T10:56:56.000Z",
+   "open_at": "2026-12-10T10:55:28.000Z",
+   "due_at": "2026-12-11T10:56:56.000Z",
+   "baseline": null,
+   "baseline_gap_minutes": null,
+   "measurement": null,
+   "not_measured_reason": "the payload this room was opened with (9633b59ccb96…) is not in this build's archive, so there is no baseline price to compare against",
+   "correct": null
+  },
+  {
+   "key": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263:1796900203920",
+   "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+   "room_id": "1796900203920",
+   "verdict_address": "GG8d2P6zW3wx2DzPMuQ1QBNaLCgA1x2hpi2gZPNbJgiX",
+   "mode": "practice",
+   "votes": {
+    "rug": 1,
+    "real": 0
+   },
+   "split": false,
+   "verdict": "RUG",
+   "closed_at": "2026-12-10T10:57:55.000Z",
+   "open_at": "2026-12-10T10:56:46.000Z",
+   "due_at": "2026-12-11T10:57:55.000Z",
+   "baseline": null,
+   "baseline_gap_minutes": null,
+   "measurement": null,
+   "not_measured_reason": "the payload this room was opened with (9633b59ccb96…) is not in this build's archive, so there is no baseline price to compare against",
+   "correct": null
+  },
+  {
+   "key": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263:1796900318278",
+   "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+   "room_id": "1796900318278",
+   "verdict_address": "2nYf7poxHdwbCxnSo8epHWPW8d4K7SuRn5ejGbkV4Gvo",
+   "mode": "public",
+   "votes": {
+    "rug": 2,
+    "real": 0
+   },
+   "split": false,
+   "verdict": "RUG",
+   "closed_at": "2026-12-10T10:59:50.000Z",
+   "open_at": "2026-12-10T10:58:40.000Z",
+   "due_at": "2026-12-11T10:59:50.000Z",
+   "baseline": null,
+   "baseline_gap_minutes": null,
+   "measurement": null,
+   "not_measured_reason": "the payload this room was opened with (9633b59ccb96…) is not in this build's archive, so there is no baseline price to compare against",
+   "correct": null
+  },
+  {
+   "key": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263:1796900415976",
+   "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+   "room_id": "1796900415976",
+   "verdict_address": "6HtuHdhfEjMxGYcchkgiijRTmWrCjhxpxWCqTBhLB8wa",
+   "mode": "practice",
+   "votes": {
+    "rug": 1,
+    "real": 0
+   },
+   "split": false,
+   "verdict": "RUG",
+   "closed_at": "2026-12-10T11:01:26.000Z",
+   "open_at": "2026-12-10T11:00:18.000Z",
+   "due_at": "2026-12-11T11:01:26.000Z",
+   "baseline": null,
+   "baseline_gap_minutes": null,
+   "measurement": null,
+   "not_measured_reason": "the payload this room was opened with (9633b59ccb96…) is not in this build's archive, so there is no baseline price to compare against",
+   "correct": null
+  },
+  {
+   "key": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263:1796900490857",
+   "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+   "room_id": "1796900490857",
+   "verdict_address": "GbR2KbWuKrvjgnbdawjnpxbw4DE8rfhtNxeGDUPbGx9f",
+   "mode": "public",
+   "votes": {
+    "rug": 2,
+    "real": 0
+   },
+   "split": false,
+   "verdict": "RUG",
+   "closed_at": "2026-12-10T11:02:42.000Z",
+   "open_at": "2026-12-10T11:01:32.000Z",
+   "due_at": "2026-12-11T11:02:42.000Z",
+   "baseline": null,
+   "baseline_gap_minutes": null,
+   "measurement": null,
+   "not_measured_reason": "the payload this room was opened with (9633b59ccb96…) is not in this build's archive, so there is no baseline price to compare against",
+   "correct": null
+  },
+  {
+   "key": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263:1796901718572",
+   "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+   "room_id": "1796901718572",
+   "verdict_address": "JBCniRG6fUCaGhBHJFpk9ReoyeLcmh9JqKLDqjkLoHee",
+   "mode": "public",
+   "votes": {
+    "rug": 1,
+    "real": 1
+   },
+   "split": true,
+   "verdict": "SPLIT",
+   "closed_at": "2026-12-10T11:23:43.000Z",
+   "open_at": "2026-12-10T11:22:00.000Z",
+   "due_at": "2026-12-11T11:23:43.000Z",
+   "baseline": null,
+   "baseline_gap_minutes": null,
+   "measurement": null,
+   "not_measured_reason": "the payload this room was opened with (713d9295bd75…) is not in this build's archive, so there is no baseline price to compare against",
+   "correct": null
+  },
+  {
+   "key": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263:1796901724794",
+   "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+   "room_id": "1796901724794",
+   "verdict_address": "9vi4rVKPQqdDXUdsvDcNBAN4ZK9ztDhDkgdxu5EXZyM5",
+   "mode": "public",
+   "votes": {
+    "rug": 2,
+    "real": 0
+   },
+   "split": false,
+   "verdict": "RUG",
+   "closed_at": "2026-12-10T11:23:46.000Z",
+   "open_at": "2026-12-10T11:22:05.000Z",
+   "due_at": "2026-12-11T11:23:46.000Z",
+   "baseline": null,
+   "baseline_gap_minutes": null,
+   "measurement": null,
+   "not_measured_reason": "the payload this room was opened with (713d9295bd75…) is not in this build's archive, so there is no baseline price to compare against",
+   "correct": null
+  },
+  {
+   "key": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN:1796901730173",
+   "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+   "room_id": "1796901730173",
+   "verdict_address": "7SRzH2Qs4sxECHyXrG8oLtF8XczG3qthLviTLYpKAV6U",
+   "mode": "public",
+   "votes": {
+    "rug": 0,
+    "real": 2
+   },
+   "split": false,
+   "verdict": "REAL",
+   "closed_at": "2026-12-10T11:23:48.000Z",
+   "open_at": "2026-12-10T11:22:10.000Z",
+   "due_at": "2026-12-11T11:23:48.000Z",
+   "baseline": null,
+   "baseline_gap_minutes": null,
+   "measurement": null,
+   "not_measured_reason": "the payload this room was opened with (ab06c40aad5a…) is not in this build's archive, so there is no baseline price to compare against",
+   "correct": null
+  },
+  {
+   "key": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN:1796901751728",
+   "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+   "room_id": "1796901751728",
+   "verdict_address": "4LqZY6nuDmuzjCzdzpv5JoNFYGsbH1gda3sC8X4Q7UVS",
+   "mode": "public",
+   "votes": {
+    "rug": 2,
+    "real": 0
+   },
+   "split": false,
+   "verdict": "RUG",
+   "closed_at": "2026-12-10T11:23:51.000Z",
+   "open_at": "2026-12-10T11:22:35.000Z",
+   "due_at": "2026-12-11T11:23:51.000Z",
+   "baseline": null,
+   "baseline_gap_minutes": null,
+   "measurement": null,
+   "not_measured_reason": "the payload this room was opened with (ab06c40aad5a…) is not in this build's archive, so there is no baseline price to compare against",
+   "correct": null
+  },
+  {
+   "key": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN:1796907618347",
+   "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+   "room_id": "1796907618347",
+   "verdict_address": "bFEGuabVLNGdmX6N8cggLgJxWpDQzu2JjTt9NY4h9Gj",
+   "mode": "practice",
+   "votes": {
+    "rug": 1,
+    "real": 0
+   },
+   "split": false,
+   "verdict": "RUG",
+   "closed_at": "2026-12-10T13:02:25.000Z",
+   "open_at": "2026-12-10T13:00:53.000Z",
+   "due_at": "2026-12-11T13:02:25.000Z",
+   "baseline": null,
+   "baseline_gap_minutes": null,
+   "measurement": null,
+   "not_measured_reason": "the payload this room was opened with (ab06c40aad5a…) is not in this build's archive, so there is no baseline price to compare against",
+   "correct": null
+  },
+  {
+   "key": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN:1796910152319",
+   "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+   "room_id": "1796910152319",
+   "verdict_address": "EfGpB29iMXWputr7vD46YGC7dDjkmsyP9ZW4pxsRdYmj",
+   "mode": "practice",
+   "votes": {
+    "rug": 1,
+    "real": 0
+   },
+   "split": false,
+   "verdict": "RUG",
+   "closed_at": "2026-12-10T13:44:10.000Z",
+   "open_at": "2026-12-10T13:43:01.000Z",
+   "due_at": "2026-12-11T13:44:10.000Z",
+   "baseline": null,
+   "baseline_gap_minutes": null,
+   "measurement": null,
+   "not_measured_reason": "the payload this room was opened with (ab06c40aad5a…) is not in this build's archive, so there is no baseline price to compare against",
+   "correct": null
+  },
+  {
+   "key": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN:1796910386510",
+   "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+   "room_id": "1796910386510",
+   "verdict_address": "CyZgbqJL6AEY2sxpU1FbC19evsZujCFJk5q3qQug5bea",
+   "mode": "practice",
+   "votes": {
+    "rug": 1,
+    "real": 0
+   },
+   "split": false,
+   "verdict": "RUG",
+   "closed_at": "2026-12-10T13:47:55.000Z",
+   "open_at": "2026-12-10T13:46:46.000Z",
+   "due_at": "2026-12-11T13:47:55.000Z",
+   "baseline": null,
+   "baseline_gap_minutes": null,
+   "measurement": null,
+   "not_measured_reason": "the payload this room was opened with (ab06c40aad5a…) is not in this build's archive, so there is no baseline price to compare against",
+   "correct": null
+  },
+  {
+   "key": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN:1796911295071",
+   "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+   "room_id": "1796911295071",
+   "verdict_address": "69TT8orSEXMbfQwDRTi5hdmR3UCF2dARRjRjjWrZ1tz9",
+   "mode": "practice",
+   "votes": {
+    "rug": 1,
+    "real": 0
+   },
+   "split": false,
+   "verdict": "RUG",
+   "closed_at": "2026-12-10T14:05:05.000Z",
+   "open_at": "2026-12-10T14:03:56.000Z",
+   "due_at": "2026-12-11T14:05:05.000Z",
+   "baseline": null,
+   "baseline_gap_minutes": null,
+   "measurement": null,
+   "not_measured_reason": "the payload this room was opened with (ab06c40aad5a…) is not in this build's archive, so there is no baseline price to compare against",
+   "correct": null
+  },
+  {
+   "key": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN:1796915430920",
+   "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+   "room_id": "1796915430920",
+   "verdict_address": "EAXemPcRYhtJb8y3ANvPfDQqbXRKaHNCjvdbGVsMsepi",
+   "mode": "practice",
+   "votes": {
+    "rug": 1,
+    "real": 0
+   },
+   "split": false,
+   "verdict": "RUG",
+   "closed_at": "2026-12-10T15:11:43.000Z",
+   "open_at": "2026-12-10T15:10:32.000Z",
+   "due_at": "2026-12-11T15:11:43.000Z",
+   "baseline": null,
+   "baseline_gap_minutes": null,
+   "measurement": null,
+   "not_measured_reason": "the payload this room was opened with (346205194981…) is not in this build's archive, so there is no baseline price to compare against",
+   "correct": null
+  },
+  {
+   "key": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN:1796916271223",
+   "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+   "room_id": "1796916271223",
+   "verdict_address": "6hgn5Q2uD1j53u8949AHwUgnXnWsFomHDmfP93SJA23H",
+   "mode": "practice",
+   "votes": {
+    "rug": 1,
+    "real": 0
+   },
+   "split": false,
+   "verdict": "RUG",
+   "closed_at": "2026-12-10T15:28:48.000Z",
+   "open_at": "2026-12-10T15:25:48.000Z",
+   "due_at": "2026-12-11T15:28:48.000Z",
+   "baseline": {
+    "price_usd": 0.202511,
+    "price_as_of": "2026-12-10T14:39:35.756Z",
+    "fetched_at": "2026-12-10T14:38:06.154Z",
+    "coingecko_id": "jupiter-exchange-solana",
+    "evidence_hash": "59c955a2743803835974c43d669cfc078dde48e5cd5fbfeaf4b3b0486acb751c"
+   },
+   "baseline_gap_minutes": 46,
+   "measurement": {
+    "price_usd": 0.188543,
+    "measured_at": "2026-12-11T15:32:48.593Z",
+    "source_url": "https://pro-api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=jupiter-exchange-solana&price_change_percentage=24h",
+    "offset_minutes": 4,
+    "within_tolerance": true
+   },
+   "not_measured_reason": null,
+   "correct": true
+  },
+  {
+   "key": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN:1796917460092",
+   "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+   "room_id": "1796917460092",
+   "verdict_address": "CbWFZMapfVXEDxRfAz6B8eiZ2QS9hBD9mCfVkG8CMXDz",
+   "mode": "practice",
+   "votes": {
+    "rug": 1,
+    "real": 0
+   },
+   "split": false,
+   "verdict": "RUG",
+   "closed_at": "2026-12-10T15:48:38.000Z",
+   "open_at": "2026-12-10T15:45:40.000Z",
+   "due_at": "2026-12-11T15:48:38.000Z",
+   "baseline": {
+    "price_usd": 0.202511,
+    "price_as_of": "2026-12-10T14:39:35.756Z",
+    "fetched_at": "2026-12-10T14:38:06.154Z",
+    "coingecko_id": "jupiter-exchange-solana",
+    "evidence_hash": "59c955a2743803835974c43d669cfc078dde48e5cd5fbfeaf4b3b0486acb751c"
+   },
+   "baseline_gap_minutes": 66,
+   "measurement": {
+    "price_usd": 0.189552,
+    "measured_at": "2026-12-11T16:30:02.616Z",
+    "source_url": "https://pro-api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=jupiter-exchange-solana&price_change_percentage=24h",
+    "offset_minutes": 41,
+    "within_tolerance": true
+   },
+   "not_measured_reason": null,
+   "correct": true
+  },
+  {
+   "key": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN:1796918417554",
+   "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+   "room_id": "1796918417554",
+   "verdict_address": "25rcg5wXPXeMKogiKpn67XzqNMXogSaFPnQz9vLX7Wfb",
+   "mode": "practice",
+   "votes": {
+    "rug": 1,
+    "real": 0
+   },
+   "split": false,
+   "verdict": "RUG",
+   "closed_at": "2026-12-10T16:04:33.000Z",
+   "open_at": "2026-12-10T16:01:36.000Z",
+   "due_at": "2026-12-11T16:04:33.000Z",
+   "baseline": {
+    "price_usd": 0.202511,
+    "price_as_of": "2026-12-10T14:39:35.756Z",
+    "fetched_at": "2026-12-10T14:38:06.154Z",
+    "coingecko_id": "jupiter-exchange-solana",
+    "evidence_hash": "59c955a2743803835974c43d669cfc078dde48e5cd5fbfeaf4b3b0486acb751c"
+   },
+   "baseline_gap_minutes": 82,
+   "measurement": {
+    "price_usd": 0.189552,
+    "measured_at": "2026-12-11T16:30:02.584Z",
+    "source_url": "https://pro-api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=jupiter-exchange-solana&price_change_percentage=24h",
+    "offset_minutes": 25,
+    "within_tolerance": true
+   },
+   "not_measured_reason": null,
+   "correct": true
+  },
+  {
+   "key": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN:1796920990203",
+   "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+   "room_id": "1796920990203",
+   "verdict_address": "9Rotq8K9G7SdSSYoDUyVDf283norS4EJhWkG8TVAaNWy",
+   "mode": "practice",
+   "votes": {
+    "rug": 1,
+    "real": 0
+   },
+   "split": false,
+   "verdict": "RUG",
+   "closed_at": "2026-12-10T16:47:26.000Z",
+   "open_at": "2026-12-10T16:44:30.000Z",
+   "due_at": "2026-12-11T16:47:26.000Z",
+   "baseline": {
+    "price_usd": 0.202511,
+    "price_as_of": "2026-12-10T14:39:35.756Z",
+    "fetched_at": "2026-12-10T14:38:06.154Z",
+    "coingecko_id": "jupiter-exchange-solana",
+    "evidence_hash": "59c955a2743803835974c43d669cfc078dde48e5cd5fbfeaf4b3b0486acb751c"
+   },
+   "baseline_gap_minutes": 125,
+   "measurement": {
+    "price_usd": 0.188917,
+    "measured_at": "2026-12-11T17:03:17.208Z",
+    "source_url": "https://pro-api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=jupiter-exchange-solana&price_change_percentage=24h",
+    "offset_minutes": 16,
+    "within_tolerance": true
+   },
+   "not_measured_reason": null,
+   "correct": true
+  },
+  {
+   "key": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN:1796927777001",
+   "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+   "room_id": "1796927777001",
+   "verdict_address": "BfrqZXZZxjb5MDEnPBN6Mjt8MQwMF1f1xeZxr8tuuJoT",
+   "mode": "practice",
+   "votes": {
+    "rug": 1,
+    "real": 0
+   },
+   "split": false,
+   "verdict": "RUG",
+   "closed_at": "2026-12-10T17:54:10.000Z",
+   "open_at": "2026-12-10T17:52:58.000Z",
+   "due_at": "2026-12-11T17:54:10.000Z",
+   "baseline": null,
+   "baseline_gap_minutes": null,
+   "measurement": null,
+   "not_measured_reason": "the payload this room was opened with (20b05ed7a33a…) is not in this build's archive, so there is no baseline price to compare against",
+   "correct": null
+  },
+  {
+   "key": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN:1796928618117",
+   "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+   "room_id": "1796928618117",
+   "verdict_address": "7hb1FaLKXEVnV7Qca1zkafE4YkEhEah1rSZng4JCSRhJ",
+   "mode": "practice",
+   "votes": {
+    "rug": 0,
+    "real": 1
+   },
+   "split": false,
+   "verdict": "REAL",
+   "closed_at": "2026-12-10T18:51:29.000Z",
+   "open_at": "2026-12-10T18:50:20.000Z",
+   "due_at": "2026-12-11T18:51:29.000Z",
+   "baseline": {
+    "price_usd": 0.198456,
+    "price_as_of": "2026-12-10T17:50:16.037Z",
+    "fetched_at": "2026-12-10T17:49:59.614Z",
+    "coingecko_id": "jupiter-exchange-solana",
+    "evidence_hash": "ca008d99f00b993ba5300f51471712eac9112cf758f1619ea40191b662c72878"
+   },
+   "baseline_gap_minutes": 60,
+   "measurement": {
+    "price_usd": 0.190113,
+    "measured_at": "2026-12-11T19:38:01.225Z",
+    "source_url": "https://pro-api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=jupiter-exchange-solana&price_change_percentage=24h",
+    "offset_minutes": 47,
+    "within_tolerance": true
+   },
+   "not_measured_reason": null,
+   "correct": false
+  },
+  {
+   "key": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN:1796929101411",
+   "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+   "room_id": "1796929101411",
+   "verdict_address": "8TXo15UMGuvVWgg3KLP7QYiiiZdVLi8kputcNSwhLRUC",
+   "mode": "practice",
+   "votes": {
+    "rug": 0,
+    "real": 1
+   },
+   "split": false,
+   "verdict": "REAL",
+   "closed_at": "2026-12-10T18:59:29.000Z",
+   "open_at": "2026-12-10T18:58:21.000Z",
+   "due_at": "2026-12-11T18:59:29.000Z",
+   "baseline": {
+    "price_usd": 0.198456,
+    "price_as_of": "2026-12-10T17:50:16.037Z",
+    "fetched_at": "2026-12-10T17:49:59.614Z",
+    "coingecko_id": "jupiter-exchange-solana",
+    "evidence_hash": "ca008d99f00b993ba5300f51471712eac9112cf758f1619ea40191b662c72878"
+   },
+   "baseline_gap_minutes": 68,
+   "measurement": {
+    "price_usd": 0.190113,
+    "measured_at": "2026-12-11T19:38:01.246Z",
+    "source_url": "https://pro-api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=jupiter-exchange-solana&price_change_percentage=24h",
+    "offset_minutes": 39,
+    "within_tolerance": true
+   },
+   "not_measured_reason": null,
+   "correct": false
+  },
+  {
+   "key": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN:1796935205873",
+   "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+   "room_id": "1796935205873",
+   "verdict_address": "7BNZiADVaRv4Wcwtq6dxbCKWy5PvEZRU4NeqgX8Kzj6A",
+   "mode": "public",
+   "votes": {
+    "rug": 1,
+    "real": 1
+   },
+   "split": true,
+   "verdict": "SPLIT",
+   "closed_at": "2026-12-10T20:41:26.000Z",
+   "open_at": "2026-12-10T20:40:20.000Z",
+   "due_at": "2026-12-11T20:41:26.000Z",
+   "baseline": {
+    "price_usd": 0.198456,
+    "price_as_of": "2026-12-10T17:50:16.037Z",
+    "fetched_at": "2026-12-10T17:49:59.614Z",
+    "coingecko_id": "jupiter-exchange-solana",
+    "evidence_hash": "ca008d99f00b993ba5300f51471712eac9112cf758f1619ea40191b662c72878"
+   },
+   "baseline_gap_minutes": 170,
+   "measurement": {
+    "price_usd": 0.192246,
+    "measured_at": "2026-12-11T21:44:23.197Z",
+    "source_url": "https://pro-api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=jupiter-exchange-solana&price_change_percentage=24h",
+    "offset_minutes": 63,
+    "within_tolerance": false
+   },
+   "not_measured_reason": null,
+   "correct": null
+  },
+  {
+   "key": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN:499148",
+   "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+   "room_id": "499148",
+   "verdict_address": "AM2KDjXAJTxrXHkCpkTSPkNPTtp8VGYvPnC87rf2dXp2",
+   "mode": "public",
+   "votes": {
+    "rug": 1,
+    "real": 1
+   },
+   "split": true,
+   "verdict": "SPLIT",
+   "closed_at": "2026-12-10T20:44:57.000Z",
+   "open_at": "2026-12-10T20:43:51.000Z",
+   "due_at": "2026-12-11T20:44:57.000Z",
+   "baseline": {
+    "price_usd": 0.198456,
+    "price_as_of": "2026-12-10T17:50:16.037Z",
+    "fetched_at": "2026-12-10T17:49:59.614Z",
+    "coingecko_id": "jupiter-exchange-solana",
+    "evidence_hash": "ca008d99f00b993ba5300f51471712eac9112cf758f1619ea40191b662c72878"
+   },
+   "baseline_gap_minutes": 174,
+   "measurement": {
+    "price_usd": 0.192246,
+    "measured_at": "2026-12-11T21:44:23.221Z",
+    "source_url": "https://pro-api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=jupiter-exchange-solana&price_change_percentage=24h",
+    "offset_minutes": 59,
+    "within_tolerance": true
+   },
+   "not_measured_reason": null,
+   "correct": null
+  },
+  {
+   "key": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R:499149",
+   "mint": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+   "room_id": "499149",
+   "verdict_address": "55yQnKZ4nKjuSf3m7arEyweByLEFM8AD8SVgStdE5ba8",
+   "mode": "public",
+   "votes": {
+    "rug": 1,
+    "real": 1
+   },
+   "split": true,
+   "verdict": "SPLIT",
+   "closed_at": "2026-12-10T21:02:03.000Z",
+   "open_at": "2026-12-10T21:00:57.000Z",
+   "due_at": "2026-12-11T21:02:03.000Z",
+   "baseline": {
+    "price_usd": 1.17,
+    "price_as_of": "2026-12-10T20:29:08.109Z",
+    "fetched_at": "2026-12-10T20:28:20.659Z",
+    "coingecko_id": "raydium",
+    "evidence_hash": "24216a9566886d65d3f72ebfdf080260df95bb00cf7de5401c030f646e0c4697"
+   },
+   "baseline_gap_minutes": 32,
+   "measurement": {
+    "price_usd": 1.13,
+    "measured_at": "2026-12-11T21:44:23.048Z",
+    "source_url": "https://pro-api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=raydium&price_change_percentage=24h",
+    "offset_minutes": 42,
+    "within_tolerance": true
+   },
+   "not_measured_reason": null,
+   "correct": null
+  },
+  {
+   "key": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263:499150",
+   "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+   "room_id": "499150",
+   "verdict_address": "KbvcNfoYE88Vp1orUqFm65udDRAD2zmEa9ovjBswRDc",
+   "mode": "public",
+   "votes": {
+    "rug": 1,
+    "real": 1
+   },
+   "split": true,
+   "verdict": "SPLIT",
+   "closed_at": "2026-12-10T22:03:08.000Z",
+   "open_at": "2026-12-10T22:02:02.000Z",
+   "due_at": "2026-12-11T22:03:08.000Z",
+   "baseline": {
+    "price_usd": 0.00000186,
+    "price_as_of": "2026-12-10T21:15:56.364Z",
+    "fetched_at": "2026-12-10T21:15:00.600Z",
+    "coingecko_id": "bonk",
+    "evidence_hash": "563309a23edf7d7939d2b7a729c68b1a42be8f31f95b81eb14a790501bb2c1aa"
+   },
+   "baseline_gap_minutes": 46,
+   "measurement": {
+    "price_usd": 0.00000189,
+    "measured_at": "2026-12-11T22:57:50.829Z",
+    "source_url": "https://pro-api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=bonk&price_change_percentage=24h",
+    "offset_minutes": 55,
+    "within_tolerance": true
+   },
+   "not_measured_reason": null,
+   "correct": null
+  },
+  {
+   "key": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm:499151",
+   "mint": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
+   "room_id": "499151",
+   "verdict_address": "4sai8AJbEC83xW6iQUnL746gR22HhsS69EAcmQZvwXx6",
+   "mode": "public",
+   "votes": {
+    "rug": 1,
+    "real": 1
+   },
+   "split": true,
+   "verdict": "SPLIT",
+   "closed_at": "2026-12-10T23:02:25.000Z",
+   "open_at": "2026-12-10T23:01:19.000Z",
+   "due_at": "2026-12-11T23:02:25.000Z",
+   "baseline": {
+    "price_usd": 0.116819,
+    "price_as_of": "2026-12-10T22:29:38.065Z",
+    "fetched_at": "2026-12-10T22:29:22.413Z",
+    "coingecko_id": "dogwifcoin",
+    "evidence_hash": "1688271a12ab03fa8848653adcd40bf3bb70028b2487495b225705e6398fe616"
+   },
+   "baseline_gap_minutes": 32,
+   "measurement": {
+    "price_usd": 0.114384,
+    "measured_at": "2026-12-11T23:07:51.259Z",
+    "source_url": "https://pro-api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=dogwifcoin&price_change_percentage=24h",
+    "offset_minutes": 5,
+    "within_tolerance": true
+   },
+   "not_measured_reason": null,
+   "correct": null
+  },
+  {
+   "key": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R:1796961792286",
+   "mint": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+   "room_id": "1796961792286",
+   "verdict_address": "6M14KmeYVQBtkpaHA4Twdzh7MHuhUmMD2gJQpoLcFnNi",
+   "mode": "practice",
+   "votes": {
+    "rug": 1,
+    "real": 0
+   },
+   "split": false,
+   "verdict": "RUG",
+   "closed_at": "2026-12-11T04:05:34.000Z",
+   "open_at": "2026-12-11T04:03:12.000Z",
+   "due_at": "2026-12-12T04:05:34.000Z",
+   "baseline": {
+    "price_usd": 1.16,
+    "price_as_of": "2026-12-11T03:22:08.239Z",
+    "fetched_at": "2026-12-11T03:21:25.454Z",
+    "coingecko_id": "raydium",
+    "evidence_hash": "93596f9278c110669f268976dc3ebaff257165e372e6030c995922ce9f039b02"
+   },
+   "baseline_gap_minutes": 41,
+   "measurement": {
+    "price_usd": 1.15,
+    "measured_at": "2026-12-12T05:01:23.588Z",
+    "source_url": "https://pro-api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=raydium&price_change_percentage=24h",
+    "offset_minutes": 56,
+    "within_tolerance": true
+   },
+   "not_measured_reason": null,
+   "correct": true
+  },
+  {
+   "key": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN:1797042107150",
+   "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+   "room_id": "1797042107150",
+   "verdict_address": "DbPPd1bb5bKX71H4jcQMVSemP7f8sJb6Y9z6FBAJgrtu",
+   "mode": "practice",
+   "votes": {
+    "rug": 1,
+    "real": 0
+   },
+   "split": false,
+   "verdict": "RUG",
+   "closed_at": "2026-12-12T02:22:55.000Z",
+   "open_at": "2026-12-12T02:21:47.000Z",
+   "due_at": "2026-12-13T02:22:55.000Z",
+   "baseline": null,
+   "baseline_gap_minutes": null,
+   "measurement": null,
+   "not_measured_reason": "the payload this room was opened with (39282f4340d5…) is not in this build's archive, so there is no baseline price to compare against",
+   "correct": null
+  },
+  {
+   "key": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm:499179",
+   "mint": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
+   "room_id": "499179",
+   "verdict_address": "5gzTT6aJsgEzTHDt5PmfA7muJYPKjG7VdZk9FoVANUbk",
+   "mode": "public",
+   "votes": {
+    "rug": 1,
+    "real": 1
+   },
+   "split": true,
+   "verdict": "SPLIT",
+   "closed_at": "2026-12-12T03:11:55.000Z",
+   "open_at": "2026-12-12T03:10:35.000Z",
+   "due_at": "2026-12-13T03:11:55.000Z",
+   "baseline": {
+    "price_usd": 0.114016,
+    "price_as_of": "2026-12-12T02:23:02.352Z",
+    "fetched_at": "2026-12-12T02:22:46.966Z",
+    "coingecko_id": "dogwifcoin",
+    "evidence_hash": "35166d71db9a4eb470a6225f49281591516b0b4060e579a740b5847a02303b5a"
+   },
+   "baseline_gap_minutes": 48,
+   "measurement": null,
+   "not_measured_reason": null,
+   "correct": null
+  },
+  {
+   "key": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263:1797044411",
+   "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+   "room_id": "1797044411",
+   "verdict_address": "HWTDfPa5Pk5BbwScmv4n9QSMuG7AntjYUVaKkfXze8ZS",
+   "mode": "public",
+   "votes": {
+    "rug": 1,
+    "real": 1
+   },
+   "split": true,
+   "verdict": "SPLIT",
+   "closed_at": "2026-12-12T03:31:07.000Z",
+   "open_at": "2026-12-12T03:29:54.000Z",
+   "due_at": "2026-12-13T03:31:07.000Z",
+   "baseline": null,
+   "baseline_gap_minutes": null,
+   "measurement": null,
+   "not_measured_reason": "the payload this room was opened with (3973858b20d3…) is not in this build's archive, so there is no baseline price to compare against",
+   "correct": null
+  }
+ ]
+}

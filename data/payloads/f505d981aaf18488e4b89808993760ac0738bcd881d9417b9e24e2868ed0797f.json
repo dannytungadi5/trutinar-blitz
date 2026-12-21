@@ -1,0 +1,134 @@
+{
+  "mint": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+  "coingecko_id": "jito-governance-token",
+  "fragility": 61.11,
+  "reason": null,
+  "partial": false,
+  "missing": [],
+  "missing_reasons": [],
+  "rate_limited": false,
+  "cache": {
+    "token_meta": {
+      "served_from_cache": true,
+      "stale": false,
+      "fetched_at": "2026-12-10T19:08:52.119Z"
+    },
+    "price": {
+      "served_from_cache": false,
+      "stale": false,
+      "fetched_at": "2026-12-11T04:11:07.276Z"
+    },
+    "pools": {
+      "served_from_cache": false,
+      "stale": false,
+      "fetched_at": "2026-12-11T04:11:07.491Z"
+    },
+    "holders": {
+      "served_from_cache": false,
+      "stale": false,
+      "fetched_at": "2026-12-11T04:11:12.975Z"
+    }
+  },
+  "sub": {
+    "depth": 0.9,
+    "conc": 0.6,
+    "auth": 0,
+    "flow": 0.1111111111111111
+  },
+  "weights": {
+    "depth": 0.5,
+    "conc": 0.25,
+    "auth": 0.15,
+    "flow": 0.1
+  },
+  "pools": [
+    {
+      "address": "G2FiE1yn9N9ZJx5e1E2LxxMnHvb1H3hCuHLPfKJ98smA",
+      "dex": "orca",
+      "reserve_usd": 231660.44,
+      "age_hours": 26401.1,
+      "fee_bps": 30,
+      "fee_source": "onchain whirlpool offset 45",
+      "excluded_reason": null,
+      "txns_m5": {
+        "buys": 12,
+        "sells": 0
+      },
+      "txns_h1": {
+        "buys": 28,
+        "sells": 0
+      }
+    },
+    {
+      "address": "2UhFnySoJi6c89aydGAGS7ZRemo2dbkFRhvSJqDX4gHJ",
+      "dex": "orca",
+      "reserve_usd": 52886.28,
+      "age_hours": 26405.9,
+      "fee_bps": 30,
+      "fee_source": "onchain whirlpool offset 45",
+      "excluded_reason": null,
+      "txns_m5": {
+        "buys": 0,
+        "sells": 27
+      },
+      "txns_h1": {
+        "buys": 0,
+        "sells": 44
+      }
+    },
+    {
+      "address": "4UVvSVdeth9mxpPe4nwwZseXPd2bqqDm4xVaJSve3DXw",
+      "dex": "orca",
+      "reserve_usd": 21538.685,
+      "age_hours": 26410.7,
+      "fee_bps": 100,
+      "fee_source": "onchain whirlpool offset 45",
+      "excluded_reason": null,
+      "txns_m5": {
+        "buys": 0,
+        "sells": 0
+      },
+      "txns_h1": {
+        "buys": 0,
+        "sells": 0
+      }
+    }
+  ],
+  "exit_depth_usd": 59966.69,
+  "exit_depth_5pct_usd": 7979.38,
+  "depth_label": "USD needed to move the price down 30 percent (upper bound, top 3 pools summed)",
+  "depth_5pct_label": "USD needed to move the price down 5 percent (same pools, comparison only; the score uses 30 percent)",
+  "depth_direction": "sub.depth 1.00 = thinnest exit relative to market cap (most fragile); 0.00 = deepest",
+  "depth_share": 0.000705,
+  "top10_holder_share": 0.5331,
+  "price_change_24h_pct": 0.31849,
+  "flow_window_for_score": "1h",
+  "flow_1h": {
+    "buys": 28,
+    "sells": 44,
+    "reason": null
+  },
+  "flow_5m_context": {
+    "buys": 12,
+    "sells": 27,
+    "note": "display only, not used in the score"
+  },
+  "flags": [
+    "single_holder_over_15pct"
+  ],
+  "sources": {
+    "price": "coingecko",
+    "holders": "rugcheck",
+    "authority": "rpc"
+  },
+  "fee_table_version": "fee-table-v2/2026-12-10",
+  "rule_set_version": "spec-v1.7+frac-depth-buckets+flow1h/2026-12-10",
+  "fetched_at": "2026-12-11T04:11:13.065Z",
+  "evidence_hash": "f505d981aaf18488e4b89808993760ac0738bcd881d9417b9e24e2868ed0797f",
+  "symbol": "JTO",
+  "price_usd": 0.15435,
+  "market_cap_usd": 85237653.19788739,
+  "volume_24h_usd": 25612127.709049616,
+  "price_as_of": "2026-12-11T04:11:48.402Z",
+  "price_source": "coingecko"
+}

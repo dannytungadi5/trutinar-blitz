@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{SYM}} — Trutinar check</title>
+<meta name="description" content="The record and the evidence this program holds for {{MINT}}, read from public data on devnet.">
+<link rel="icon" href="/seal.svg" type="image/svg+xml"><link rel="stylesheet" href="/styles.css"></head><body class="checkpage"><div class="wrap">
+<header class="bar"><a class="brand" href="/"><svg class="seal" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="58" fill="#F2EDE3"/><circle cx="60" cy="60" r="50" fill="none" stroke="#101418" stroke-width="4"/><path d="M60 34 L76 60 L60 86 L44 60 Z" fill="#101418"/><path d="M20 80 L100 40" stroke="#101418" stroke-width="9"/></svg><span class="wordmark">Trutinar<small>truth · tribunal</small></span></a><span class="wstat" id="wstat" title="status of the wallet this page will use">no wallet connected</span><nav><span class="navgrp"><a href="/room/" id="nav-room" aria-current="false">Room</a><a href="/record/" id="nav-record" aria-current="false">Check a record</a><a href="/ledger/" id="nav-ledger" aria-current="false">Ledger</a><a href="/reader/" id="nav-reader" aria-current="false">Score guide</a></span><span class="navgrp navgrp-2"><a href="/how/" id="nav-how" aria-current="false">How to play</a><a href="/replay/" id="nav-replay" aria-current="false">Replay</a><a href="/proof/" id="nav-proof" aria-current="false">Evidence</a><a href="/collection/" id="nav-collection" aria-current="false">Cards</a><a href="/pin/" id="nav-pin" aria-current="false">Build pin</a></span></nav></header>
+<div class="masthead"><div class="kicker">Shareable page · no wallet needed</div><h1 class="big">Token <em>check</em></h1>
+<p class="sub">The record this program holds for one mint, then the evidence behind it. Network: <strong>devnet</strong>.</p></div>
+<div class="grid"><section><section class="card"><div class="tab"><span>Record</span></div><div class="exhibit">
+<div class="inkstrip"><span class="mono">{{MINT}}</span><span>devnet</span></div>
+<div style="margin-top:16px"><div id="live-record" data-mint="{{MINT}}">{{RECORD_HTML}}</div></div><div id="outcome-line">{{OUTCOME_HTML}}</div></section><section class="card checkcard">{{CARD_HTML}}
+</section><div id="payload-history">{{HISTORY_HTML}}</div></section>
+<aside>
+<div class="panel"><h3>How to read it</h3>
+<div class="note" style="margin-top:6px">Fragility runs 0 to 100, higher is easier to break, and it reads the exit side: how much value a holder can take out before the price falls 30 percent. A low number does not mean the token is good.</div>
+<div class="note">The score is computed from live data and can move between visits. The fetch time and the evidence hash on this card are the ones behind the number shown.</div>
+<details class="fineprint"><summary>How to read the evidence</summary><div class="fpbody"><div class="fpline"><span>The evidence panel explains the number the room opened with, and it is only there when this build holds the payload behind that number. The fetch time on the card is when that payload was read.</span></div></div></details></div>
+<div class="panel" style="margin-top:16px"><h3>What this page does not say</h3><div class="note" style="margin-top:6px">It does not call the token a scam or safe.<details class="fineprint"><summary>What else it does not do</summary><div class="fpbody"><div class="fpline"><span>It does not rank the token against other tokens, predict a price, or claim to be fresher than the fetch time printed on the card.</span></div></div></details></div></div>
+</aside></div></div>
+<script type="module" src="/check-live.js"></script>
+</body></html>

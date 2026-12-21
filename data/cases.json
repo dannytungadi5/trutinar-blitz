@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "note": "The public round's case list, in a fixed order. The case for an hour is mints[bucket % len] where bucket = floor(epoch_ms / 3600000). Nothing here depends on the generated token file's order or length, so a rebuild cannot change an hour's case. scripts/check-cases.mjs fails the build if a mint here is missing from data/tokens.json.",
+  "mints": [
+    "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+    "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+    "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
+    "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3",
+    "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+    "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+    "orcaEKTdK7LKz57vaAYr9QeNsVEPfiu6QeMU1kektZE"
+  ]
+}

@@ -1,0 +1,45 @@
+{
+ "generated_at": "2026-12-12T05:11:44.479Z",
+ "kind": "worked example of the outcome rules, not a published outcome",
+ "why_not_an_outcome": "room 499179 closes its 24 hour window at 2026-12-13T03:11:55.000Z, which is 1320 minute(s) away. Nothing in this file is a measurement and it is never copied into outcomes.json.",
+ "room": {
+  "key": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm:499179",
+  "mint": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
+  "room_id": "499179",
+  "verdict": "SPLIT",
+  "votes": {
+   "rug": 1,
+   "real": 1
+  },
+  "split": true,
+  "closed_at": "2026-12-12T03:11:55.000Z",
+  "due_at": "2026-12-13T03:11:55.000Z"
+ },
+ "baseline": {
+  "price_usd": 0.114016,
+  "price_as_of": "2026-12-12T02:23:02.352Z",
+  "coingecko_id": "dogwifcoin",
+  "evidence_hash": "35166d71db9a4eb470a6225f49281591516b0b4060e579a740b5847a02303b5a",
+  "where_it_comes_from": "data/payloads/35166d71db9a4eb470a6225f49281591516b0b4060e579a740b5847a02303b5a.json, the payload this room committed to as its evidence hash"
+ },
+ "later_price": {
+  "price_usd": 0.114812,
+  "fetched_at": "2026-12-12T05:11:44.477Z",
+  "source_url": "https://pro-api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=dogwifcoin&price_change_percentage=24h",
+  "same_endpoint_as_the_score": true
+ },
+ "rules": {
+  "rug_is_right_when": "the later price is lower than the baseline price",
+  "real_is_right_when": "the later price is the same as or higher than the baseline price",
+  "this_price_is_lower": false,
+  "rule_marks_correct": "REAL",
+  "rule_marks_wrong": "RUG",
+  "arithmetic": "0.114812 >= 0.114016"
+ },
+ "how_to_check": {
+  "request": "curl -s 'https://pro-api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=dogwifcoin&price_change_percentage=24h' -H 'x-cg-pro-api-key: <your CoinGecko key>'",
+  "public_host_alternative": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=dogwifcoin&price_change_percentage=24h",
+  "field": "current_price in the first element of the JSON array",
+  "recompute": "if current_price is below baseline.price_usd, the rule marks RUG right and REAL wrong; otherwise REAL right and RUG wrong"
+ }
+}

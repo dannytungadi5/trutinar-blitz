@@ -1,0 +1,134 @@
+{
+  "mint": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
+  "coingecko_id": "dogwifcoin",
+  "fragility": 56.62,
+  "reason": null,
+  "partial": false,
+  "missing": [],
+  "missing_reasons": [],
+  "rate_limited": false,
+  "cache": {
+    "token_meta": {
+      "served_from_cache": false,
+      "stale": false,
+      "fetched_at": "2026-12-10T22:29:15.065Z"
+    },
+    "price": {
+      "served_from_cache": false,
+      "stale": false,
+      "fetched_at": "2026-12-10T22:29:18.336Z"
+    },
+    "pools": {
+      "served_from_cache": false,
+      "stale": false,
+      "fetched_at": "2026-12-10T22:29:18.574Z"
+    },
+    "holders": {
+      "served_from_cache": false,
+      "stale": false,
+      "fetched_at": "2026-12-10T22:29:22.315Z"
+    }
+  },
+  "sub": {
+    "depth": 0.8,
+    "conc": 0.6,
+    "auth": 0,
+    "flow": 0.16183574879227053
+  },
+  "weights": {
+    "depth": 0.5,
+    "conc": 0.25,
+    "auth": 0.15,
+    "flow": 0.1
+  },
+  "pools": [
+    {
+      "address": "EP2ib6dYdEeqD8MfE2ezHCxX3kP3K2eLKkirfPm5eyMx",
+      "dex": "raydium",
+      "reserve_usd": 1658578.825,
+      "age_hours": 26786.6,
+      "fee_bps": 25,
+      "fee_source": "declared table",
+      "excluded_reason": null,
+      "txns_m5": {
+        "buys": 0,
+        "sells": 1
+      },
+      "txns_h1": {
+        "buys": 5,
+        "sells": 12
+      }
+    },
+    {
+      "address": "D6NdKrKNQPmRZCCnG1GqXtF7MMoHB7qR6GU5TkG59Qz1",
+      "dex": "orca",
+      "reserve_usd": 42039.315,
+      "age_hours": 22465.7,
+      "fee_bps": 4,
+      "fee_source": "onchain whirlpool offset 45",
+      "excluded_reason": null,
+      "txns_m5": {
+        "buys": 3,
+        "sells": 1
+      },
+      "txns_h1": {
+        "buys": 65,
+        "sells": 125
+      }
+    },
+    {
+      "address": "6YxMPqMWHVq6NNdfH2cgJFWjK6fwa5KUbixgszauenbP",
+      "dex": "raydium",
+      "reserve_usd": 9606.045,
+      "age_hours": 2072.1,
+      "fee_bps": 25,
+      "fee_source": "declared table",
+      "excluded_reason": null,
+      "txns_m5": {
+        "buys": 0,
+        "sells": 0
+      },
+      "txns_h1": {
+        "buys": 0,
+        "sells": 0
+      }
+    }
+  ],
+  "exit_depth_usd": 334706.59,
+  "exit_depth_5pct_usd": 44537.25,
+  "depth_label": "USD needed to move the price down 30 percent (upper bound, top 3 pools summed)",
+  "depth_5pct_label": "USD needed to move the price down 5 percent (same pools, comparison only; the score uses 30 percent)",
+  "depth_direction": "sub.depth 1.00 = thinnest exit relative to market cap (most fragile); 0.00 = deepest",
+  "depth_share": 0.002868,
+  "top10_holder_share": 0.4175,
+  "price_change_24h_pct": 1.85067,
+  "flow_window_for_score": "1h",
+  "flow_1h": {
+    "buys": 70,
+    "sells": 137,
+    "reason": null
+  },
+  "flow_5m_context": {
+    "buys": 3,
+    "sells": 2,
+    "note": "display only, not used in the score"
+  },
+  "flags": [
+    "single_holder_over_15pct"
+  ],
+  "sources": {
+    "price": "coingecko",
+    "holders": "rugcheck",
+    "authority": "rpc"
+  },
+  "fee_table_version": "fee-table-v2/2026-12-10",
+  "rule_set_version": "spec-v1.7+frac-depth-buckets+flow1h/2026-12-10",
+  "fetched_at": "2026-12-10T22:29:22.413Z",
+  "evidence_hash": "1688271a12ab03fa8848653adcd40bf3bb70028b2487495b225705e6398fe616",
+  "symbol": "WIF",
+  "price_usd": 0.116819,
+  "market_cap_usd": 116692568.28310283,
+  "volume_24h_usd": 34550447.12702833,
+  "price_as_of": "2026-12-10T22:29:38.065Z",
+  "price_source": "coingecko"
+}

@@ -1,0 +1,256 @@
+{
+  "note": "The byte layout this site decodes, and the only copy of it in the repository. decoders.generated.js is generated from this file by scripts/gen-decoders.mjs; a change here changes the decoder, and a decoder that no longer matches an account's size fails the build.",
+  "program": "98zjy28piQGP7cZqgZqoS3s6WaM1xyLwGryGUAbVqzys",
+  "room": {
+    "size": 518,
+    "fields": [
+      {
+        "name": "host",
+        "offset": 8,
+        "size": 32,
+        "type": "pubkey"
+      },
+      {
+        "name": "mint",
+        "offset": 40,
+        "size": 32,
+        "type": "pubkey"
+      },
+      {
+        "name": "room_id",
+        "offset": 72,
+        "size": 8,
+        "type": "u64"
+      },
+      {
+        "name": "mode",
+        "offset": 80,
+        "size": 1,
+        "type": "u8"
+      },
+      {
+        "name": "seat_cap",
+        "offset": 81,
+        "size": 1,
+        "type": "u8"
+      },
+      {
+        "name": "state",
+        "offset": 82,
+        "size": 1,
+        "type": "u8"
+      },
+      {
+        "name": "opened_at",
+        "offset": 83,
+        "size": 8,
+        "type": "i64"
+      },
+      {
+        "name": "window_start",
+        "offset": 91,
+        "size": 8,
+        "type": "i64"
+      },
+      {
+        "name": "window_end",
+        "offset": 99,
+        "size": 8,
+        "type": "i64"
+      },
+      {
+        "name": "seats",
+        "offset": 107,
+        "size": 336,
+        "type": "seats"
+      },
+      {
+        "name": "fragility_at_open",
+        "offset": 443,
+        "size": 2,
+        "type": "u16"
+      },
+      {
+        "name": "evidence_hash",
+        "offset": 445,
+        "size": 32,
+        "type": "hash32"
+      },
+      {
+        "name": "draw_nonce",
+        "offset": 477,
+        "size": 8,
+        "type": "u64"
+      },
+      {
+        "name": "draw_proof_hash",
+        "offset": 485,
+        "size": 32,
+        "type": "hash32"
+      },
+      {
+        "name": "bump",
+        "offset": 517,
+        "size": 1,
+        "type": "u8"
+      }
+    ],
+    "seats": {
+      "field": "seats",
+      "offset": 107,
+      "count": 8,
+      "size": 42,
+      "layout": [
+        {
+          "name": "player",
+          "offset": 0,
+          "size": 32,
+          "type": "pubkey"
+        },
+        {
+          "name": "verdict",
+          "offset": 32,
+          "size": 1,
+          "type": "u8"
+        },
+        {
+          "name": "submitted_at",
+          "offset": 33,
+          "size": 8,
+          "type": "i64"
+        },
+        {
+          "name": "simulated",
+          "offset": 41,
+          "size": 1,
+          "type": "u8"
+        }
+      ],
+      "note": "A seat is 42 bytes: player pubkey, vote byte, submitted i64, simulated byte. An all-zero player means the seat was never taken, so it is skipped rather than printed as a player."
+    }
+  },
+  "verdict": {
+    "size": 228,
+    "fields": [
+      {
+        "name": "mint",
+        "offset": 8,
+        "size": 32,
+        "type": "pubkey"
+      },
+      {
+        "name": "room_id",
+        "offset": 40,
+        "size": 8,
+        "type": "u64"
+      },
+      {
+        "name": "mode",
+        "offset": 48,
+        "size": 1,
+        "type": "u8"
+      },
+      {
+        "name": "opened_at",
+        "offset": 49,
+        "size": 8,
+        "type": "i64"
+      },
+      {
+        "name": "closed_at",
+        "offset": 57,
+        "size": 8,
+        "type": "i64"
+      },
+      {
+        "name": "player_count",
+        "offset": 65,
+        "size": 1,
+        "type": "u8"
+      },
+      {
+        "name": "rug_votes",
+        "offset": 66,
+        "size": 1,
+        "type": "u8"
+      },
+      {
+        "name": "real_votes",
+        "offset": 67,
+        "size": 1,
+        "type": "u8"
+      },
+      {
+        "name": "dissent",
+        "offset": 68,
+        "size": 1,
+        "type": "u8"
+      },
+      {
+        "name": "split_bps",
+        "offset": 69,
+        "size": 2,
+        "type": "u16"
+      },
+      {
+        "name": "seats",
+        "offset": 71,
+        "size": 8,
+        "type": "votes"
+      },
+      {
+        "name": "simulated_seats",
+        "offset": 79,
+        "size": 1,
+        "type": "u8"
+      },
+      {
+        "name": "fragility_at_open",
+        "offset": 80,
+        "size": 2,
+        "type": "u16"
+      },
+      {
+        "name": "rule_set_version",
+        "offset": 82,
+        "size": 1,
+        "type": "u8"
+      },
+      {
+        "name": "evidence_hash",
+        "offset": 83,
+        "size": 32,
+        "type": "hash32"
+      },
+      {
+        "name": "draw_proof_hash",
+        "offset": 115,
+        "size": 32,
+        "type": "hash32"
+      },
+      {
+        "name": "disclaimer",
+        "offset": 147,
+        "size": 80,
+        "type": "text80"
+      },
+      {
+        "name": "bump",
+        "offset": 227,
+        "size": 1,
+        "type": "u8"
+      }
+    ],
+    "votes": {
+      "field": "seats",
+      "offset": 71,
+      "count": 8,
+      "size": 1,
+      "type": "u8"
+    }
+  },
+  "pre_redeploy_sizes": [
+    212,
+    220
+  ]
+}

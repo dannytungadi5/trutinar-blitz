@@ -1,0 +1,15 @@
+{
+  "fingerprint": "b7ba8a7276c0fe7db3a18c336f5729fd58aaa415749734bb6b3120cbaf9aa4ef",
+  "algorithm": "sha256 of the file data/pin-manifest.txt, which lists one sha256 per file",
+  "files": 556,
+  "generated_at": "2026-12-12T10:35:22.202Z",
+  "manifest": "/data/pin-manifest.txt",
+  "excludes": [
+    "data/pin-manifest.txt",
+    "data/pin.json",
+    "pin/index.html",
+    "_headers",
+    "_worker.js"
+  ],
+  "note": "The five excluded paths are the manifest, this document, the page that prints them, and the two files the host reads as configuration instead of serving (_headers and _worker.js). Every other file in the deployed tree is listed, and every listed path resolves on the host."
+}

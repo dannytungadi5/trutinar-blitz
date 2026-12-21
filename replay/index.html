@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Replay · the 07:00 round, step by step · Trutinar</title>
+<link rel="stylesheet" href="/styles.css" />
+<style>
+  .rp{max-width:1000px;margin:0 auto;padding:32px 20px 80px}
+  .rp h1{font-size:28px;line-height:1.25;margin:0 0 8px}
+  .rp h2{font-size:15px;letter-spacing:.08em;text-transform:uppercase;margin:32px 0 10px}
+  .rp-lead{opacity:.88;margin:0 0 18px;max-width:760px}
+  table.rpt{width:100%;border-collapse:collapse;font-size:14px}
+  table.rpt th{text-align:left;font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.6;padding:0 10px 8px 0;border-bottom:1px solid rgba(255,255,255,.25)}
+  table.rpt td{padding:12px 10px 12px 0;border-bottom:1px solid rgba(255,255,255,.12);vertical-align:top}
+  table.rpt td.when{width:16%;white-space:nowrap;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px}
+  table.rpt td.what{width:56%}
+  table.rpt td.tx{width:28%}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;word-break:break-all}
+  .ok{color:#7ee2a8}.no{color:#ffb4a2}
+  .rpnote{font-size:13px;opacity:.78;margin-top:18px;max-width:780px}
+  a{color:inherit}
+  /* the account tables: fixed widths so a byte range never breaks mid-number */
+  table.rpt.acct{table-layout:fixed}
+  table.rpt.acct td:first-child{width:17%}
+  table.rpt.acct td:nth-child(2){width:53%}
+  table.rpt.acct td:nth-child(3){width:30%;font-size:11.5px;overflow-wrap:normal;word-break:normal;hyphens:none}
+  @media(max-width:640px){table.rpt td{display:block;width:auto;padding:8px 0}table.rpt th{display:none}table.rpt.acct{table-layout:auto}table.rpt.acct td:first-child,table.rpt.acct td:nth-child(2),table.rpt.acct td:nth-child(3){width:auto}}
+</style>
+</head>
+<body>
+<div class="rp"><header class="bar"><a class="brand" href="/"><svg class="seal" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="58" fill="#F2EDE3"/><circle cx="60" cy="60" r="50" fill="none" stroke="#101418" stroke-width="4"/><path d="M60 34 L76 60 L60 86 L44 60 Z" fill="#101418"/><path d="M20 80 L100 40" stroke="#101418" stroke-width="9"/></svg><span class="wordmark">Trutinar<small>truth · tribunal</small></span></a><span class="wstat" id="wstat" title="status of the wallet this page will use">no wallet connected</span><nav><span class="navgrp"><a href="/room/" id="nav-room" aria-current="false">Room</a><a href="/record/" id="nav-record" aria-current="false">Check a record</a><a href="/ledger/" id="nav-ledger" aria-current="false">Ledger</a><a href="/reader/" id="nav-reader" aria-current="false">Score guide</a></span><span class="navgrp navgrp-2"><a href="/how/" id="nav-how" aria-current="false">How to play</a><a href="/replay/" id="nav-replay" aria-current="true">Replay</a><a href="/proof/" id="nav-proof" aria-current="false">Evidence</a><a href="/collection/" id="nav-collection" aria-current="false">Cards</a><a href="/pin/" id="nav-pin" aria-current="false">Build pin</a></span></nav></header>
+
+  <h1>Replay: the 07:00 round, step by step</h1>
+  <p class="rp-lead">This is a round that already happened on devnet, replayed from the chain. Two wallets we hold took the two seats at 07:00 on 11 December 2026 (23:00 UTC on the 10th), to show the mechanism working with two seats. Nothing here was written by you, and nothing on this page can write anything: it reads accounts and transactions back from the cluster, and every step opens to the transaction that did it.</p>
+
+  <h2>The case, before anyone sat down</h2>
+  <p class="rp-lead">The case is a function of the hour, not a choice: hour <span class="mono" id="rp-hour">499151</span>, and <span class="mono">499151 mod 7 = 2</span> against the frozen list of seven mints, which is WIF (dogwifcoin). The home page prints the same derivation for the next round, so it can be checked without trusting us. The draw below did not choose the case; it fixed a hash of the room and a nonce before the window opened.</p>
+
+  <h2>The round, as it happened</h2>
+  <table class="rpt">
+    <thead><tr><th>When (UTC)</th><th>What happened</th><th>The transaction</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="when">23:01:11</td>
+        <td class="what"><strong>The room opened and the first seat was taken</strong>, in one transaction: <span class="mono">create_room</span> then <span class="mono">join_room</span>. The room opened as a live room with a seat cap of two, so the record it produces can be public.</td>
+        <td class="tx"><a class="mono" href="https://explorer.solana.com/tx/2z3WYSKbJ31N89Ds1mXRFEx9WnmDWePaz11KhYzst52YyBsVkqhstTgjvyJhML8gr88LC4QWiYiYwKbFt3432Jx1?cluster=devnet" target="_blank" rel="noopener">2z3WYSKb…432Jx1</a><br>create_room + join_room</td>
+      </tr>
+      <tr>
+        <td class="when">23:01:12</td>
+        <td class="what"><strong>The draw.</strong> <span class="mono">draw_case</span> wrote a hash of the room and a nonce the wallet chose, before the window opened. This is a commitment, not a VRF: the program takes no oracle account and the nonce is client-chosen, so it proves the room's hash was fixed before any vote, and it does not prove the case was picked at random.</td>
+        <td class="tx"><a class="mono" href="https://explorer.solana.com/tx/2LtCEYum8ftSK7YPQAHXs9vr3WJuoDrFMCgQPRrKkp7fR6vTQiBcctQbHsHeutZm2oHrs8pYHVhg2wceMMDuiCB9?cluster=devnet" target="_blank" rel="noopener">2LtCEYum…uiCB9</a><br>draw_case</td>
+      </tr>
+      <tr>
+        <td class="when">23:01:19</td>
+        <td class="what"><strong>The second seat, and the clock started itself.</strong> A full room goes live on its own: the program sets the window to sixty seconds when the last seat is taken. No one had to press start.</td>
+        <td class="tx"><a class="mono" href="https://explorer.solana.com/tx/4DrXeGJiCfzjSkBBNME7DpBjyiWKbXjQgbsSpWnZ2gcbVZECvKZaXZ4bVyLu7kGotqLXFgaGDM3hSVqhDCnijd9Z?cluster=devnet" target="_blank" rel="noopener">4DrXeGJi…nijd9Z</a><br>join_room</td>
+      </tr>
+      <tr>
+        <td class="when">23:01:21</td>
+        <td class="what"><strong>Seat 1 ruled rug.</strong> One vote byte and the time it was cast. The account stores no reason, and no page explains a vote on the player's behalf.</td>
+        <td class="tx"><a class="mono" href="https://explorer.solana.com/tx/2BoGfpTucFVWrTfDPUPZFax8U7JcRySEbYcdYNN2T8v7o5wN8wccAexVEusHDszH4qzigck33nKQmLZUoVBvXZnF?cluster=devnet" target="_blank" rel="noopener">2BoGfpTu…BvXZnF</a><br>submit_verdict</td>
+      </tr>
+      <tr>
+        <td class="when">23:01:23</td>
+        <td class="what"><strong>Seat 2 ruled real</strong>, two seconds later. The two seats disagreed, which is what a split looks like on chain.</td>
+        <td class="tx"><a class="mono" href="https://explorer.solana.com/tx/XKdKknRHUN5XqiUVabGmn9UGdNyTcAjFe2dDdsUPMcRNNYdsCrraXQ8KYfFfjH4uFz6DycRKEkWkA1kKgKVch1n?cluster=devnet" target="_blank" rel="noopener">XKdKknRH…KVch1n</a><br>submit_verdict</td>
+      </tr>
+      <tr>
+        <td class="when">23:02:25</td>
+        <td class="what"><strong>The window closed and the record was written</strong>, in one transaction: <span class="mono">close_room</span> then <span class="mono">record_result</span>. Because two seats ruled and the room was opened as live, the record is written as a public record, not practice.</td>
+        <td class="tx"><a class="mono" href="https://explorer.solana.com/tx/2WrX7hzfRjHp9v6hxUXW7XbQwfv6Yvzrfr79D5nhYdJ5gyQYAZofWoaEUKVMa4dJhMSH79NFjrBazio8QbPgt1Do?cluster=devnet" target="_blank" rel="noopener">2WrX7hzf…Pgt1Do</a><br>close_room + record_result</td>
+      </tr>
+      <tr>
+        <td class="when">23:02:25</td>
+        <td class="what"><strong>The other wallet tried the same thing and was rejected.</strong> Both seats ran the close, and the chain kept the first one. This step is here because it happened: a replay that only shows the steps that worked would be a story, not a record.</td>
+        <td class="tx"><a class="mono no" href="https://explorer.solana.com/tx/271AgzaZtn5U2E4C9G3Gh6EnM5hB5MJM1oA77v69u8w5Qxwgkn3ByTcGahobuYJTMiaHDh7kUuaW8fz1qjcSZPzH?cluster=devnet" target="_blank" rel="noopener">271AgzaZ…SZPzH</a><br>close_room + record_result, <span class="no">failed</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>What the accounts hold now</h2>
+  <p class="rp-lead">Read from devnet when this page loads, not typed in. Each row names the byte range it comes from.</p>
+  <table class="rpt acct">
+    <thead><tr><th>Field</th><th>Value</th><th>Where it comes from</th></tr></thead>
+    <tbody id="rp-room">
+      <tr><td>room</td><td colspan="2" class="mono">reading devnet…</td></tr>
+    </tbody>
+  </table>
+  <table class="rpt acct" style="margin-top:18px">
+    <thead><tr><th>Record field</th><th>Value</th><th>Where it comes from</th></tr></thead>
+    <tbody id="rp-verdict">
+      <tr><td>verdict</td><td colspan="2" class="mono">reading devnet…</td></tr>
+    </tbody>
+  </table>
+
+  <h2>What this replay does not show</h2>
+  <p class="rpnote">It does not show two strangers finding each other. Both wallets are ours, and we ran the round to demonstrate the mechanism with two seats. It does not show a case chosen at random: the case came from the hour and a frozen list, and the draw only fixed a hash early. It does not show a record written by you: a visitor who wants one needs a devnet wallet, a second player in the same hour, and sixty seconds.</p>
+  <p class="rpnote">The evidence card behind the record is a file this site serves, not something the chain can check. The chain holds a 32 byte hash of the inputs the score was computed from, and the snapshot at that hash is archived at <a class="mono" href="/data/payloads/1688271a12ab03fa8848653adcd40bf3bb70028b2487495b225705e6398fe616.json">/data/payloads/1688271a…json</a>. The inputs themselves are published too, at <a class="mono" href="/data/inputs/1688271a12ab03fa8848653adcd40bf3bb70028b2487495b225705e6398fe616.json.gz">/data/inputs/1688271a….json.gz</a>: <span class="mono">gunzip -c</span> that file and <span class="mono">sha256sum</span> it and you get the hash the record stores. The score is recomputable from the payload: 100 times the weighted sum of its own sub-scores is 56.618357, which rounds to 56.62, the number the payload file carries. The room stores it to one decimal, so the account reads 56.6, and the program does not check the number against the hash.</p>
+  <p class="rpnote">Devnet only. These accounts hold no money. <a href="/room/EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm/499151">Open the room page</a> for the same accounts with every field and its offset, or <a href="/proof/">the proof page</a> for every claim this product makes.</p>
+</div>
+<script type="module" src="/replay/replay.js"></script>
+</body>
+</html>

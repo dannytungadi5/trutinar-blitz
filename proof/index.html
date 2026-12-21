@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Proof · every claim, and the chain behind it · Trutinar</title>
+<link rel="stylesheet" href="/styles.css" />
+<style>
+  .pf{max-width:1000px;margin:0 auto;padding:32px 20px 80px}
+  .pf h1{font-size:28px;line-height:1.25;margin:0 0 8px}
+  .pf h2{font-size:15px;letter-spacing:.08em;text-transform:uppercase;margin:30px 0 10px}
+  .pf-lead{opacity:.85;margin:0 0 18px;max-width:760px}
+  table.pft{width:100%;border-collapse:collapse;font-size:14px}
+  table.pft th{text-align:left;font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.6;padding:0 10px 8px 0;border-bottom:1px solid rgba(255,255,255,.25)}
+  table.pft td{padding:12px 10px 12px 0;border-bottom:1px solid rgba(255,255,255,.12);vertical-align:top}
+  table.pft td.claim{width:44%}
+  table.pft td.proof{width:56%}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;word-break:break-all}
+  .ok{color:#7ee2a8}.no{color:#ffb4a2}
+  .pfnote{font-size:13px;opacity:.75;margin-top:18px}
+  a{color:inherit}
+  @media(max-width:640px){table.pft td{display:block;width:auto;padding:8px 0}table.pft th{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="bar"><a class="brand" href="/"><svg class="seal" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="58" fill="#F2EDE3"/><circle cx="60" cy="60" r="50" fill="none" stroke="#101418" stroke-width="4"/><path d="M60 34 L76 60 L60 86 L44 60 Z" fill="#101418"/><path d="M20 80 L100 40" stroke="#101418" stroke-width="9"/></svg><span class="wordmark">Trutinar<small>truth · tribunal</small></span></a><span class="wstat" id="wstat" title="status of the wallet this page will use">no wallet connected</span><nav><span class="navgrp"><a href="/room/" id="nav-room" aria-current="false">Room</a><a href="/record/" id="nav-record" aria-current="false">Check a record</a><a href="/ledger/" id="nav-ledger" aria-current="false">Ledger</a><a href="/reader/" id="nav-reader" aria-current="false">Score guide</a></span><span class="navgrp navgrp-2"><a href="/how/" id="nav-how" aria-current="false">How to play</a><a href="/replay/" id="nav-replay" aria-current="false">Replay</a><a href="/proof/" id="nav-proof" aria-current="true">Evidence</a><a href="/collection/" id="nav-collection" aria-current="false">Cards</a><a href="/pin/" id="nav-pin" aria-current="false">Build pin</a></span></nav></header>
+</div>
+<div class="pf">
+  <h1>Proof</h1>
+  <p class="pf-lead">One row per claim this product makes, and the account or transaction behind it. Nothing here is a promise about the future: each row is something you can open right now on devnet, including the row where we do not do the thing.</p>
+
+  <table class="pft">
+    <thead><tr><th>Claim</th><th>What proves it</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="claim">A program on devnet writes these records, and only it can.</td>
+        <td class="proof"><span class="mono"><a href="https://explorer.solana.com/address/98zjy28piQGP7cZqgZqoS3s6WaM1xyLwGryGUAbVqzys?cluster=devnet" target="_blank" rel="noopener">98zjy28piQGP7cZqgZqoS3s6WaM1xyLwGryGUAbVqzys</a></span><br>the program account itself</td>
+      </tr>
+      <tr>
+        <td class="claim">A record is a real account on chain, not a row in a database.</td>
+        <td class="proof"><span class="mono"><a href="https://explorer.solana.com/address/4sai8AJbEC83xW6iQUnL746gR22HhsS69EAcmQZvwXx6?cluster=devnet" target="_blank" rel="noopener">4sai8AJbEC83xW6iQUnL746gR22HhsS69EAcmQZvwXx6</a></span><br>the verdict account for room 499151, on devnet<br><span id="pf-live">reading the account now…</span></td>
+      </tr>
+      <tr>
+        <td class="claim">The record was written by a transaction you can open in the explorer, and the wallet that wrote it held a seat.</td>
+        <td class="proof"><span class="mono"><a href="https://explorer.solana.com/tx/2WrX7hzfRjHp9v6hxUXW7XbQwfv6Yvzrfr79D5nhYdJ5gyQYAZofWoaEUKVMa4dJhMSH79NFjrBazio8QbPgt1Do?cluster=devnet" target="_blank" rel="noopener">2WrX7hzf…Pgt1Do</a></span><br>record_result, in the room's history at slot 531701484 with no error. The full signature is <span class="mono">2WrX7hzfRjHp9v6hxUXW7XbQwfv6Yvzrfr79D5nhYdJ5gyQYAZofWoaEUKVMa4dJhMSH79NFjrBazio8QbPgt1Do</span>.<br><span class="note">Checked the way an ordinary client would: <span class="mono">getTransaction</span> returns this transaction on api.devnet.solana.com, on the public OnFinality devnet node and on devnet.rpcpool.com, as a legacy transaction with no error, so the explorer link above opens it. The 06:00 record that this row used to point at is still not fetchable: its signature is listed in that room's history at slot 531686615 with no error, but <span class="mono">getTransaction</span> returns null for it on all three nodes, and the block at that slot as the public node serves it does not contain it. That is why the featured record is now this one. The account is the record, and the transaction is how it got there.</span></td>
+      </tr>
+      <tr>
+        <td class="claim">The record stores a 32-byte hash of the inputs the score was computed from, and both the snapshot and the inputs are published.</td>
+        <td class="proof"><span class="mono" id="pf-hash">1688271a12ab03fa8848653adcd40bf3bb70028b2487495b225705e6398fe616</span><br><a href="/data/payloads/1688271a12ab03fa8848653adcd40bf3bb70028b2487495b225705e6398fe616.json" target="_blank" rel="noopener">the archived snapshot for that hash</a><br><a href="/data/inputs/1688271a12ab03fa8848653adcd40bf3bb70028b2487495b225705e6398fe616.json.gz" target="_blank" rel="noopener">the inputs the hash was taken over</a><br><span class="note">Three numbers, in one line: the room stores <strong>566</strong>, in tenths of a point, so <strong>56.6</strong> is the score; the snapshot behind that hash carries <strong>56.62</strong>; and the snapshot's own sub-scores and weights recompute to <strong>56.618357</strong>. Two commands, both against those files: <span class="mono">gunzip -c 1688271a….json.gz | sha256sum</span> prints the hash above, and 100 times the weighted sum of the sub-scores gives 56.618357. The program stores the score and the hash a client sends. It refuses a zero hash and a score above 1000, and it requires every seat in a room to submit the same hash and the same score, but it never recomputes the score from the payload the hash names, so a record's score is only as trustworthy as the client that wrote it.</span></td>
+      </tr>
+      <tr>
+        <td class="claim">A room can be delegated to an Ephemeral Rollup and run there.</td>
+        <td class="proof"><span class="mono"><a href="https://explorer.solana.com/tx/4SGZ3Zrtb1oawW85vffiWDPu4nFENt9LrksFmcb1KWkzDTrpHkPdX9TnpNz3H4caBN39ZNT7aYXeEB6MWrNfk7rX?cluster=devnet" target="_blank" rel="noopener">4SGZ3Zrt…k7rX</a></span> · delegate, on base devnet<br><span class="mono">31dDMEyP…AWZd3</span> · the round write, and <span class="mono">43Cg6oTC…MiEEy</span> · the commit-scheduling transaction: <span class="mono">CommitRoom</span>, which invokes the Magic program and schedules a commit. Scheduling is not a completed base-layer commit, and this page does not claim one. Both signatures are plain text, not links. They are on the rollup, not on base devnet: <span class="mono">getTransaction</span> for that signature returns it on <span class="mono">https://devnet.magicblock.app</span> and returns null on <span class="mono">https://api.devnet.solana.com</span>. No public explorer indexes rollup transactions, so there is no explorer link for it here.</td>
+      </tr>
+      <tr>
+        <td class="claim">The room's state reads the same on the rollup and on base devnet.</td>
+        <td class="proof">518 bytes, same owner on both. <span class="mono">getAccountInfo</span> for <span class="mono">bGKxi9QKHPjf2x8m3iu92TP84UkZHSMqMY8KdMtubcb</span> returns the same bytes on <span class="mono">https://devnet.magicblock.app</span> and on <span class="mono">https://api.devnet.solana.com</span>.<br>The write <span class="mono">31dDMEyP…AWZd3</span> and the commit-scheduling transaction <span class="mono">43Cg6oTC…MiEEy</span> exist on the rollup only. Neither is on base devnet, and the account is still owned by the delegation program, so a base-only check confirms the delegation, not the round trip. Identical bytes on the two endpoints show that both serve the same account data; they do not show that a base-layer commit completed.<br><a href="/er/">the room, step by step</a></td>
+      </tr>
+      <tr>
+        <td class="claim">A public record needs two seats. One seat writes a practice record, and the chain says so.</td>
+        <td class="proof">The rule is in the program: record_result requires two or more seated rulings for a public record, and a solo room is written with mode 1, practice.<br>Two wallets, two seats, one public record: <a href="/room/EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm/499151">room 499151</a> (<span class="mono">Gh3JP3v7SvrTkcZJa5QM86dieRg4jTd67AHhPDFwBFwy</span>), the hour's case, opened as a live room with a seat cap of two, the room and a nonce committed to a hash before the window opened (a commitment, not randomness), both seats ruled inside the open window, one rug and one real, so the record it wrote is mode 0 and not practice.<br><a href="/how/">how the rules work</a></td>
+      </tr>
+      <tr>
+        <td class="claim">Anyone can read a record without an account, a login or our permission.</td>
+        <td class="proof"><a href="/record/">read a record from devnet</a><br>the page asks a public devnet node and decodes the account in your browser</td>
+      </tr>
+      <tr>
+        <td class="claim no">Undelegation: a delegated room has not come back to the program.</td>
+        <td class="proof">What the chain shows, checked on 11 December 2026 at 01:35 UTC: <span class="mono">5SxweBFx7xrViQtdXeYW9geLp4mnEa7AU5WBVcW2XPzX5Jwj34oVjkm258YTERboJWrZcb6fE33LvzpxLoVSMdyL</span> is an <span class="mono">UndelegateRoom</span> transaction on the rollup, at slot 1295288581. It is plain text and not a link: <span class="mono">getTransaction</span> returns it on <span class="mono">https://devnet.magicblock.app</span> and returns null on <span class="mono">https://api.devnet.solana.com</span>, and no public explorer indexes rollup transactions, so a base explorer page for it would have nothing to show. At the same check the room <span class="mono">bGKxi9QKHPjf2x8m3iu92TP84UkZHSMqMY8KdMtubcb</span> was still owned by the delegation program <span class="mono">DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh</span> and still 518 bytes, read from api.devnet.solana.com. So an undelegation was executed on the rollup and the room had not come back to the program when it was checked. This row is a gap in the flow, not a feature, and it claims no more than those two readings.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 id="outcomes">Outcome record: what the price did 24 hours after each closed room</h2>
+  <!--OUTCOME_START-->
+<div class="note"><strong>Tally.</strong> 7 room(s) measured inside the 60 minute window: 5 right, 2 wrong, out of the 42 closed room(s) in this list, 29 of which carry no archived baseline price and can never be measured. This list is the 42 room(s) with a verdict account that this build collected: 33 on the seven case mints, and 9 on other tokens that players opened rooms on. The program holds 46 closed room account(s) at 2026-12-12T05:11:44.202Z, read from https://api.devnet.solana.com. Closes run from 2026-12-10T05:25:05.000Z to 2026-12-12T03:31:07.000Z. Of the 42: 1 still waiting, 29 with no archived baseline price, 1 measured outside the window, 13 split room(s) in this list, shown and left out of the tally (5 of them measured). 4 of those 46 closed room accounts carry a placeholder evidence hash written during testing, so this build does not publish them as results, which is why this list holds 42. Measured by the build at 2026-12-12T05:11:44.208Z.</div>
+<div class="note"><strong>How this is measured.</strong> The horizon is exactly 24 hours after the close time the record carries. The price is read once, at or after that moment, from the same CoinGecko endpoint the score uses (<span class="mono">coins/markets</span>, the same coin id), and the fetch time and the URL are stored beside it so anyone can re-check it. The comparison is against the price in the evidence payload the room was opened with, printed with its own fetch time: that is a payload fetch time, not a price sampled at the open second, and the gap is printed with it. RUG is right if the 24 hour price is lower, REAL is right if it is the same or higher; a split room has no winner, is shown as SPLIT and is left out. A measurement inside 60 minutes of the point counts; a later one is shown with its real offset and left out of the tally. Nothing is inferred and no price is ever reconstructed from a source that only answers for now. This is a fact about the token, not a score of the player, and no player is ranked with it.</div>
+<!--OUTCOME_END-->
+
+  <!--RULE_EXAMPLE_START-->
+<h2 id="rule-example">Worked example: the two rules, on a real room</h2>
+<div class="note"><strong>This is an example, not an outcome.</strong> room 499179 closes its 24 hour window at 2026-12-13T03:11:55.000Z, which is 1320 minute(s) away. Nothing in this file is a measurement and it is never copied into outcomes.json.</div>
+<div class="note"><strong>The pair.</strong> Room 499179 on EKpQGS…zcjm, closed 2026-12-12T03:11:55.000Z, result SPLIT. Baseline $0.114016, fetched 2026-12-12T02:23:02.352Z from <span class="mono">data/payloads/35166d71db9a4eb470a6225f49281591516b0b4060e579a740b5847a02303b5a.json</span>, the archived payload this room committed to as its evidence hash (<span class="mono">35166d71db9a…</span>). Later price $0.114812, fetched 2026-12-12T05:11:44.477Z from <span class="mono">https://pro-api.coingecko.com/api/v3/coins/markets?vs_currency=usd&amp;ids=dogwifcoin&amp;price_change_percentage=24h</span>, the same <span class="mono">coins/markets</span> call the score uses for this coin id.</div>
+<div class="cg-attr"><a href="https://www.coingecko.com" target="_blank" rel="noopener" title="CoinGecko"><img src="/img/coingecko-logo.svg" alt="CoinGecko" height="16" width="96"></a><span>Price data provided by CoinGecko</span></div>
+<div class="note"><strong>What the rules say about that pair.</strong> RUG is right when the later price is lower than the baseline, REAL is right when it is the same or higher. Here 0.114812 &gt;= 0.114016, so the rule marks <strong>REAL</strong> right and <strong>RUG</strong> wrong for this pair. Both directions are the rule from the method paragraph above, applied to two numbers that are printed here.</div>
+<div class="note"><strong>How to check it yourself.</strong> Run <span class="mono">curl -s 'https://pro-api.coingecko.com/api/v3/coins/markets?vs_currency=usd&amp;ids=dogwifcoin&amp;price_change_percentage=24h' -H 'x-cg-pro-api-key: &lt;your CoinGecko key&gt;'</span> (or the same URL on <span class="mono">api.coingecko.com</span> without a key), read <span class="mono">current_price</span> from the first element, and compare it with the baseline above: if it is lower the rule marks RUG right, otherwise REAL. Nothing here depends on this site: both numbers come from CoinGecko and the evidence hash is the one the room account stores.</div>
+<!--RULE_EXAMPLE_END-->
+
+  <p class="pfnote">Devnet only. These accounts hold no money and prove nothing about mainnet. Where a row depends on a value stored on chain, the page reads that account when it loads rather than printing a number we typed.</p>
+</div>
+<script src="/proof/proof.js" defer></script>
+</body>
+</html>

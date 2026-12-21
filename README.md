@@ -1,0 +1,298 @@
+# Trutinar
+
+Trutinar turns a judgement into a record you can read back. One token's public data is put on a
+card, a player rules **rug** or **real**, and that call is written to an account on Solana devnet
+that anyone can open later: who ruled, what they said, when they said it, and which snapshot of
+the data the room was opened with.
+
+Devnet only. These accounts hold no money and prove nothing about mainnet.
+
+Everything in this repository was built in December 2026, between 10 and 12 December.
+
+## How Solana is used
+
+**The program.** One Anchor program on devnet,
+`98zjy28piQGP7cZqgZqoS3s6WaM1xyLwGryGUAbVqzys`. It is the only thing that can write these
+records: the accounts are owned by it, and every write goes through one of its instructions.
+
+**The accounts it owns.**
+
+- `Room`, 518 bytes. Host, mint, room id, mode, seat cap, state, when the window opens and closes,
+  up to eight seats (each a player, a vote byte, the time, and a simulated flag), the fragility the
+  card showed at open, the evidence hash of the snapshot the room was opened with, and the draw
+  nonce and its proof hash.
+- `Verdict`, 228 bytes. The record itself: mint, room id, mode, opened and closed times, player
+  count, rug and real votes, dissent, the split in basis points, the seat votes, the fragility at
+  open, the rule set version, the evidence hash, the draw proof hash, and a fixed 80 byte
+  disclaimer. The pages print the byte offset each field comes from.
+- `Draw`, one per room, holding the draw nonce and its proof hash.
+- `Player`, the per wallet tally: rulings, correct calls, streak.
+- `SessionKey`, an authorisation the program accepts for a signer other than the wallet.
+
+**The round, in order.** `create_room` opens a room and fixes the case. `join_room` takes a seat.
+`start_room` opens a sixty second window. `submit_verdict` writes a seat's vote inside it.
+`close_room` closes the window. `record_result` writes the `Verdict` account. A room opened as
+`mode 0` (live) with two or more seated rulings writes a public record; a room that closes with
+one seat is written as `mode 1` (practice) whatever way it was opened, and the record says so.
+
+**The draw, and why it is not a VRF.** `draw_case` writes a hash of the room and a nonce into the
+room and into a `Draw` account before the window opens. The nonce is chosen by the wallet that
+opens the room, and the program takes no oracle account and no callback. So the draw is a
+commitment: it proves the room's hash was fixed before any vote, and it does not prove the case
+was chosen at random. The case itself comes from the hour: the round's case is picked from a fixed
+list of seven mints by the hour number, and the page prints that derivation so it can be checked
+without trusting us. A room that never drew records `draw_nonce = 0`, and the room page says the
+case was not drawn.
+
+**The Ephemeral Rollup.** A room can be handed to a MagicBlock Ephemeral Rollup and written there.
+One room was taken through the whole path, and every step landed:
+
+- open, seat and start, on devnet `5DKBfujoDCd2AA2UWx4qtkvAdnSiTQH9VDhsaoqiQEHkAyhV9Wyj7LD7EgFDxAEYKxV3gm6jbauEjzT8YmbYCjy2`
+- prepare the delegation, on devnet `3vevJyc3eiWGG5fQfjtF9xABw6KjgFayTDqjUZBa8PPLwKZHoNJmCPgXvyTw2LSBiZJKzhP9JhHbEvWaPnmSDDU9`
+- hand the room to the delegation program, on devnet `4TsgSLLupwNVFx3Y7rn9jroWczMBKKy5vWXHGVJhDJzq9S3hei3dPV5M7wnUJKevuSvhVmt3DH4EwZz6kaaZ3xop`
+- delegate, on devnet `3Z3LYWM6ZyuDzGQeWfuRUQEakdMSfPenJpAnjD7vjtJAcjaZZ1NBJMeK9N4u8sPka6XmSd2WCE5zexw6oejpig8W`
+- the vote, on the rollup `3Y4RXVmdWj49hAX336NsSeKAYnmwWyWs1AYJ7LfzgAYXZUyNmXw3p92mohoav6Nhu6EuibUYydTyY4UPmKNHsoAQ`
+- the close, on the rollup `2h3zwxuMhhapjMgWvTKmhy4XLtfR4zpvbQ7EqtCKDM1cygz7p8gNvfX33Bnt4xYdhezUDEURWXGRssW2T6JYG42x`
+- the commit scheduled, on the rollup `7jyQebn4PGXRrP3zBGp7nF1xmqRQa2YJ3cuDMG8CfAjwhVpqEToRPb1sUpUwvEc1PXLAxuZXTZee4TwiiiHTy8d`
+- the commit landing, on devnet `JmuP2tUskPW53a2hniXfZ8ABgNb4upCswAgoDjYZCfA9cEJCvB2sJNJoMg6iNSedpkHpeH55WLtTKBo8u5F3juc`, slot 532110984
+
+After the commit the base-layer account holds the closed room: state 2, the window the rollup
+wrote, and the seat that voted. The commit's account keys carry the room and the delegation
+program `DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh`, and the delegation program ran inside it
+without error. The room is still owned by the delegation program, because a commit writes the
+state back and leaves ownership where it is; only undelegation moves ownership.
+
+The commit above is the one that settled this room: the delegation program ran inside it without
+error, and the base-layer account holds the closed state. `/er/` prints that same transaction, so
+the page and this paragraph read one run.
+
+**What the rollup could not do in the first build, and what changed.** `record_result`, the
+instruction that writes the verdict account, cannot run on the rollup: it creates a new account,
+and the rollup rejects a new account inside it with `Account is immutable`. It could not run on
+the base layer for a delegated room either, because that instruction takes the room as an account
+owned by this program, and after delegation the owner is the delegation program. The only way
+back is undelegation, and the first build had no undelegation callback instruction, so a delegated
+room could never come back and could never hold a record.
+
+This build adds that callback. `process_undelegation` is the instruction the delegation program
+calls on the base layer after the rollup commits the room's final state: it re-creates the room
+PDA under this program and copies the committed bytes back into it. With it, the whole round runs
+on the rollup and the record is written on the base layer from the state the rollup wrote:
+
+1. open, seat and start on the base layer,
+2. `delegate_room` hands the room to the rollup, naming the validator,
+3. both rulings are `submit_verdict` transactions sent to the rollup,
+4. `close_room` closes the window on the rollup,
+5. `undelegate_room` commits and asks for the room back,
+6. the callback returns the room, owned by this program, holding the rollup's votes,
+7. `record_result` writes the verdict account on the base layer.
+
+One thing is easy to get wrong and is worth stating: a delegation that does not name the rollup
+validator is accepted by devnet, and then every rollup transaction against that account fails. The
+site names the validator the rollup reports for itself, `MAS1Dt9qreoRMQ14YQuhg8UTZMMzDdKhmkZMECCzk57`
+on devnet, in the same instruction that delegates.
+
+A room whose delegation does not land still runs, on the base layer, and the page says so rather
+than pretending the round went through the rollup. The rollup is the path, not a claim.
+
+**Undelegation is now a feature, not a gap.** The callback above is what makes it work; without
+it the room stays owned by the delegation program for ever.
+
+**Session keys are in the program and not used by the site.** `authorise_session` lets a wallet
+authorise a second signer for a room, which would remove wallet popups inside the sixty second
+window. The site does not use it: every action a visitor takes is signed in their own wallet.
+
+**What is not on chain.** The evidence card itself is a file this site serves, not something the
+chain can check. The chain holds a 32 byte hash of it, so a record can be re-read against the
+snapshot it was scored on, but the bytes behind that hash are only as trustworthy as the host.
+
+## How CoinGecko API is used
+
+The label calls two CoinGecko endpoints, through the Pro API base `https://pro-api.coingecko.com/api/v3`
+with the key in the `x-cg-pro-api-key` header. The key is a secret in the hosting environment. It
+is not in this repository, not in the site, and not in any log.
+
+- `GET /coins/solana/contract/{mint}` returns the token record for a mint and its CoinGecko id.
+  That id is what the second call needs.
+- `GET /coins/markets?vs_currency=usd&ids={id}&price_change_percentage=24h` returns the price,
+  the market cap, the 24 hour volume and the 24 hour price change for that token.
+
+What those fields do:
+
+- **Market cap** is the denominator of the exit depth share: the USD needed to move the price down
+  30 percent across the top pools, divided by market cap. That share is the largest weighted term
+  in the label, so CoinGecko's market cap is the number the depth term is measured against.
+- **Price** is printed on the card.
+- **24 hour volume** is printed on the card.
+- **24 hour price change** is printed on the card and is read by the flow term alongside the trade
+  counts.
+
+The label also reads three other sources, and this README names them rather than implying
+CoinGecko supplies everything:
+
+- **RugCheck** (`/v1/tokens/{mint}/report`) for the top ten holder share, which feeds the
+  concentration term.
+- **DexScreener** (`/latest/dex/tokens/{mint}`) for the pools, their reserves, the trade counts in
+  the last hour, and the pool's own price and change.
+- **The Solana RPC** for the mint and freeze authority.
+
+**How often the payload is rebuilt.** Every two hours, on a schedule we run: the repository's
+build refreshes the payload, rebuilds the pages from it, checks them against what it just wrote,
+and deploys only if every step passed. The build has a guard: if a fetch fails or a read comes back
+partial, nothing is written and nothing is deployed, so the previous payload stays in place rather
+than being replaced with invented numbers.
+
+**What happens when it is stale.** Every page prints the payload's fetch time and its age, so a
+stale card says it is stale instead of looking current. A field that could not be read prints
+`data not available` and the reason, and the label says which terms it could not score. Nothing is
+filled in with a placeholder.
+
+**Historical records read their own snapshot.** A record stores the evidence hash of the snapshot
+the room was opened with, and the build archives every payload it publishes at
+`/data/payloads/<hash>.json`. After later rebuilds the live payload for that mint is a different
+snapshot, so a record page compares the two and, when they differ, shows the score from the
+archived snapshot under the label "the snapshot this record's hash points at", with its capture
+time. It never prints that number as a live reading, and it says why the two differ: the site
+rebuilds on a schedule, so the live snapshot is a newer capture of the same token taken after the
+record was written.
+
+## Run it
+
+**Where it is running.** Whichever host served this file. Every deployment prints its own
+fingerprint at `/pin/` and serves the manifest that hashes to it, so the pin is checkable from
+outside and does not have to be trusted from here:
+
+```sh
+curl -s https://<host>/data/pin-manifest.txt | sha256sum   # must equal the fingerprint on /pin/
+```
+
+No deployment id is hardcoded in this file. Every deployment gets a new one, so read `/pin/` on
+the host you are on: it prints that build's own fingerprint. `/proof/` lists
+every claim the product makes with the account behind it, and `/replay/` replays one two-seat round
+from the chain step by step, including the transaction that failed.
+
+**What is in the tree.**
+
+- `index.html`, `app.js`, `wallet.js`, `styles.css` and the small modules next to them: the site,
+  the round and the devnet signing.
+- `_worker.js` and `_headers`: the only server-side code, and the response headers it has to repeat.
+  The worker routes `/api/drip` (the devnet faucet), `/api/asset` (the asset document, built from the
+  record it points at) and `/api/collection` (the collection index), and serves the shell for the two
+  addresses that carry an id in the path.
+- `data/tokens.json`: the evidence payload every card is built from.
+- `data/payloads/<hash>.json`: the archive, one file per payload ever published.
+- `data/inputs/<hash>.json.gz`: the exact bytes the evidence hash was taken over, so a reader can
+  reproduce it with `gunzip -c <hash>.json.gz | sha256sum`. Public API responses only. Every archived
+  payload has its inputs file except 19 published before the inputs were kept, so their hash cannot be
+  re-derived from this tree; a record scored on one of them says so. The count moves with each payload
+  refresh (one new payload per mint per run): this tree archives 236 payloads, 217 of them with
+  inputs.
+- `data/cases.json`: the frozen list the round's case is derived from.
+- `decoders.generated.js`: the byte reader for a room and a verdict account. Generated from
+  `docs/account-fields.json` by `scripts/gen-decoders.mjs`, and the build fails if the two disagree.
+- `docs/account-fields.json`: the account layout itself, one field per offset, and the only copy of it.
+- `vendor/web3.js`: `@solana/web3.js` 1.95.8 bundled into one file and served from this origin, so no
+  page imports anything remote. It is checked in because the site has to run from a static host with
+  no build step at serve time; rebuild it with `npm install && npm run build:vendor`, which reads the
+  version pinned in `package.json`.
+- `package.json`: the two build-time dependencies (`@solana/web3.js`, `esbuild`, both pinned exactly)
+  and the scripts that rebuild the vendor bundle, the decoder and the case check.
+- `scripts/`: the payload refresh, the page builder, the build checks and the clean-copy check.
+- `proof/`, `er/`, `room/`, `record/`, `check/`, `how/`, `reader/`, `ledger/`: the pages.
+- `replay/`: one round replayed from the chain, step by step, for a reader with no wallet.
+- `programs/trutinar/`, with `Anchor.toml`, `Cargo.toml` and `Cargo.lock` at the root: the Anchor
+  program source, declaring the devnet program `98zjy28piQGP7cZqgZqoS3s6WaM1xyLwGryGUAbVqzys`. Build
+  it with `anchor build` (Anchor 0.31.1, Solana 2.1.21; devnet accepts SBPFv3, which needs
+  `cargo build-sbf` from Agave 3.0.0 or newer). The source declares the id of the program that runs on
+  devnet and its instruction interface matches what that program accepts; byte-for-byte identity with
+  the deployed binary is not claimed here.
+- `data/pin-manifest.txt` and `data/pin.json`: the manifest of the build this site serves, one sha256
+  per file the host served, and the fingerprint it hashes to. `_worker.js`, `_headers`, `programs/`,
+  `Anchor.toml` and the `Cargo` files are read as configuration by the host or not served at all, so
+  they are not in it. The build rewrites both on every run, so after a rebuild they describe the
+  rebuild, not the served site.
+
+**A clone does not rebuild the same bytes.** Every page that prints a number is written at build
+time from a live devnet read, so the HTML in this repository and the HTML a build produces from it
+differ in those numbers: room counts, payload age and the read timestamps move between one build and
+the next. The code, the rules and the inputs are the same; the numbers are a reading, not a constant.
+
+**Prerequisites.** Node 22 or newer (the scripts are ESM and use the global `fetch`). A Solana
+devnet wallet in the browser, Phantom or Solflare, with devnet SOL, if you want to write a record.
+`@solana/web3.js` in a `node_modules` directory for the payload refresh: the generator resolves it
+from the directory it is run in, which is why this tree carries no `node_modules` of its own.
+
+**Environment variables, by name and purpose. No values belong in this repository.**
+
+- `COINGECKO_API_KEY`: the key for the payload refresh, sent as `x-cg-pro-api-key`.
+- `DRIP_FUNDER_SECRET`: the devnet key that sends a visitor 0.03 SOL when their balance is zero
+  (30,000,000 lamports, the amount in `dripapi.mjs`; the memo on chain records the same number).
+- `DRIP_IP_SALT`: the salt that hashes a visitor's address for the drip's once-per-address and
+  rate limits.
+- `TRUTINAR_ENV`: optional path to an untracked file holding the first three, so the refresh can be
+  run without editing a script. `TRUTINAR_RUNDIR`: optional working directory for the refresh.
+
+**Build it.**
+
+```bash
+./scripts/generate-tokens.sh     # refresh the payload from CoinGecko, DexScreener, RugCheck, RPC
+node scripts/prerender.mjs       # rebuild every prerendered page from that payload
+node scripts/verify-build.mjs    # check the pages against what was just written
+./scripts/clean-build-check.sh   # build and check a clean copy of the tree, with no leftovers
+```
+
+`./scripts/rebuild.sh` runs all four in that order and then deploys. Nothing is deployed when a
+step fails, so a page cannot keep numbers from an older payload.
+
+**Serve it locally.** The site is static apart from one function. To look at the pages:
+
+```bash
+python3 -m http.server 8788
+```
+
+Every page works that way except the drip, which needs the function. To run the whole thing, serve
+this tree with any static host that can also run the routes in `_worker.js` and that lets you set
+`DRIP_FUNDER_SECRET` and `DRIP_IP_SALT` in its environment. Any host that can preview a static tree
+locally will do; there is nothing to install beyond that.
+
+## Screenshots
+
+The home page, showing the hour's case and the derivation anyone can redo:
+
+![The home page with the hour's case and its derivation](img/screens/home-round.png)
+
+A room with two seats taken, the draw behind it and the window running:
+
+![A live room with two seats](img/screens/room-two-seats.png)
+
+The proof page: one row per claim, each with the account or transaction behind it:
+
+![The proof page](img/screens/proof.png)
+
+One finished round replayed step by step, including the transaction that failed:
+
+![The replay page](img/screens/replay-steps.png)
+
+## Limits
+
+- The program stores the score the client sends at open and does not recompute it, so a record's score is only as trustworthy as the client that wrote it; the evidence hash commits the inputs the score was computed from, and those inputs are published at `data/inputs/<hash>.json.gz`, so `gunzip -c data/inputs/<hash>.json.gz | sha256sum`
+  prints the hash the record stores, on the archived payloads whose inputs this tree keeps: 217 of 236
+  in this tree. The other 19 predate the archive and no inputs file exists for them. The file is gzipped
+  only for size: the hash is over the uncompressed bytes.
+
+- A verdict is a player's assessment from public data, not a finding of fact about a token, its
+  team or its price.
+- The label is a rule set's reading of five fields at one moment. It is not a prediction and not
+  investment advice.
+- A public record needs two seats. One seat writes a record marked practice, on chain.
+- A record holds the vote and the time. It never holds the player's reason, and no page explains a
+  vote on the player's behalf.
+- Devnet only. No mainnet deployment, no real funds, nothing here to buy or sell.
+
+## Licence
+
+MIT, in [`LICENSE`](LICENSE). The devnet program, the payloads and the pages are all under it.
+
+## The automated clerk seat
+
+A public room has two seats. Once a person has opened the room, an automated clerk run by this project can take the second seat (devnet address `DFmKJ3WYEHuKEtmnwSGGVoqBDciQXqgsYEYJirNdjeKy`). It is not a second person, and the room page says so: the seat carries an "automated clerk" chip, the seat line reads "seats filled 2 of 2 · 1 human, 1 automated clerk", and the page states the clerk's rule. The rule is fixed and public: the clerk votes RUG when the token's fragility is 50.0 or higher and REAL below that, with no discretion, and every transaction it sends carries a memo saying it is the automated clerk. The clerk only ever joins a room a person opened; it never opens a room, never writes a record on its own, and never sits in a practice round. The program itself has no bot field and no instruction that can set one, so the simulated count stored on chain reads 0 even while the clerk holds a seat: the seat's player address is the evidence, not that number.

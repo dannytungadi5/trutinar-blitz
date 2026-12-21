@@ -1,0 +1,137 @@
+{
+  "mint": "orcaEKTdK7LKz57vaAYr9QeNsVEPfiu6QeMU1kektZE",
+  "coingecko_id": "orca",
+  "fragility": 71.22,
+  "reason": null,
+  "partial": false,
+  "missing": [],
+  "missing_reasons": [],
+  "rate_limited": false,
+  "cache": {
+    "token_meta": {
+      "served_from_cache": false,
+      "stale": false,
+      "fetched_at": "2026-12-11T03:17:46.818Z"
+    },
+    "price": {
+      "served_from_cache": false,
+      "stale": false,
+      "fetched_at": "2026-12-11T03:17:50.041Z"
+    },
+    "pools": {
+      "served_from_cache": false,
+      "stale": false,
+      "fetched_at": "2026-12-11T03:17:50.332Z"
+    },
+    "holders": {
+      "served_from_cache": true,
+      "stale": false,
+      "fetched_at": "2026-12-11T03:15:44.265Z"
+    }
+  },
+  "sub": {
+    "depth": 0.8,
+    "conc": 0.85,
+    "auth": 0.6,
+    "flow": 0.09710997142857142
+  },
+  "weights": {
+    "depth": 0.5,
+    "conc": 0.25,
+    "auth": 0.15,
+    "flow": 0.1
+  },
+  "pools": [
+    {
+      "address": "2p7nYbtPBgtmY69NsE8DAW6szpRJn7tQvDnqvoEWQvjY",
+      "dex": "orca",
+      "reserve_usd": 283325.345,
+      "age_hours": 35376.8,
+      "fee_bps": 30,
+      "fee_source": "declared default (pool account unreadable)",
+      "fee_fallback": true,
+      "excluded_reason": null,
+      "txns_m5": {
+        "buys": 0,
+        "sells": 0
+      },
+      "txns_h1": {
+        "buys": 0,
+        "sells": 12
+      }
+    },
+    {
+      "address": "2ZnVuidTHpi5WWKUwFXauYGhvdT9jRKYv5MDahtbwtYr",
+      "dex": "orca",
+      "reserve_usd": 250263.795,
+      "age_hours": 35376.6,
+      "fee_bps": 30,
+      "fee_source": "declared default (pool account unreadable)",
+      "fee_fallback": true,
+      "excluded_reason": null,
+      "txns_m5": {
+        "buys": 0,
+        "sells": 0
+      },
+      "txns_h1": {
+        "buys": 0,
+        "sells": 0
+      }
+    },
+    {
+      "address": "Hxw77h9fEx598afiiZunwHaX3vYu9UskDk9EpPNZp1mG",
+      "dex": "orca",
+      "reserve_usd": 169181.07,
+      "age_hours": 25710.6,
+      "fee_bps": 16,
+      "fee_source": "onchain whirlpool offset 45",
+      "excluded_reason": null,
+      "txns_m5": {
+        "buys": 0,
+        "sells": 0
+      },
+      "txns_h1": {
+        "buys": 12,
+        "sells": 4
+      }
+    }
+  ],
+  "exit_depth_usd": 137568.22,
+  "exit_depth_5pct_usd": 18305.32,
+  "depth_label": "USD needed to move the price down 30 percent (upper bound, top 3 pools summed)",
+  "depth_5pct_label": "USD needed to move the price down 5 percent (same pools, comparison only; the score uses 30 percent)",
+  "depth_direction": "sub.depth 1.00 = thinnest exit relative to market cap (most fragile); 0.00 = deepest",
+  "depth_share": 0.002276,
+  "top10_holder_share": 0.6205,
+  "price_change_24h_pct": -2.56814,
+  "flow_window_for_score": "1h",
+  "flow_1h": {
+    "buys": 12,
+    "sells": 16,
+    "reason": null
+  },
+  "flow_5m_context": {
+    "buys": 0,
+    "sells": 0,
+    "note": "display only, not used in the score"
+  },
+  "flags": [
+    "orca_fee_fallback_default",
+    "single_holder_over_15pct"
+  ],
+  "sources": {
+    "price": "coingecko",
+    "holders": "rugcheck",
+    "authority": "rpc"
+  },
+  "fee_table_version": "fee-table-v2/2026-12-10",
+  "rule_set_version": "spec-v1.7+frac-depth-buckets+flow1h/2026-12-10",
+  "fetched_at": "2026-12-11T03:17:54.821Z",
+  "evidence_hash": "5ee533b7a8bdcf4b3d1d3deea826c5e31699811b1c9964b6ebe7198a11802b6e",
+  "symbol": "Orca",
+  "price_usd": 0.994521,
+  "market_cap_usd": 60465592.36520194,
+  "volume_24h_usd": 5993801.218078287,
+  "price_as_of": "2026-12-11T03:17:57.956Z",
+  "price_source": "coingecko"
+}

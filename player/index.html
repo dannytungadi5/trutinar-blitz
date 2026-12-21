@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A player page needs an address — Trutinar</title>
+<meta name="description" content="A player page is one devnet public key. Open it with the address after /player/.">
+<link rel="icon" href="/seal.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body data-step="2">
+<div class="wrap">
+  <header class="bar"><a class="brand" href="/"><svg class="seal" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="58" fill="#F2EDE3"/><circle cx="60" cy="60" r="50" fill="none" stroke="#101418" stroke-width="4"/><path d="M60 34 L76 60 L60 86 L44 60 Z" fill="#101418"/><path d="M20 80 L100 40" stroke="#101418" stroke-width="9"/></svg><span class="wordmark">Trutinar<small>truth · tribunal</small></span></a><span class="wstat" id="wstat" title="status of the wallet this page will use">no wallet connected</span><nav><span class="navgrp"><a href="/room/" id="nav-room" aria-current="false">Room</a><a href="/record/" id="nav-record" aria-current="false">Check a record</a><a href="/ledger/" id="nav-ledger" aria-current="false">Ledger</a><a href="/reader/" id="nav-reader" aria-current="false">Score guide</a></span><span class="navgrp navgrp-2"><a href="/how/" id="nav-how" aria-current="false">How to play</a><a href="/replay/" id="nav-replay" aria-current="false">Replay</a><a href="/proof/" id="nav-proof" aria-current="false">Evidence</a><a href="/collection/" id="nav-collection" aria-current="false">Cards</a><a href="/pin/" id="nav-pin" aria-current="false">Build pin</a></span></nav></header>
+
+  <main>
+    <section class="step">
+      <div class="kicker">Player page</div>
+      <h1 class="big hero">A player page is one public key.</h1>
+      <p class="sub">The address after <span class="mono">/player/</span> is the devnet key that signed the rulings. There is no account and no name: the key is the whole page, and it records what a wallet called, never why.</p>
+      <div class="note">Nothing is shown here because this address is missing. Two ways to reach a player page:
+        <ul>
+          <li>a record on <a href="/ledger/">the ledger</a> names the room, and the room page links both seats;</li>
+          <li>after writing a record the site prints a link to your own page, shaped like <span class="mono">/player/&lt;your public key&gt;</span>.</li>
+        </ul>
+      </div>
+      <p class="sub"><a class="btn" href="/">Open the room</a> <a class="btn" href="/check/">Check a record</a></p>
+    </section>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,15 @@
+[toolchain]
+anchor_version = "0.31.1"
+solana_version = "2.1.21"
+
+[features]
+resolution = true
+skip-lint = false
+
+[programs.devnet]
+trutinar = "Bf7XB2MBKSEDGVJhs5P5orAiTQRw2twAPuH3r5Q48Mni"
+
+[provider]
+cluster = "devnet"
+wallet = "~/.config/solana/id.json"
+

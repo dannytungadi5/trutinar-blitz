@@ -1,0 +1,4 @@
+.env
+target/
+programs/*/target/
+node_modules/

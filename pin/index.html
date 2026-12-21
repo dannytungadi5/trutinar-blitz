@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The pin · Trutinar</title>
+<link rel="stylesheet" href="/styles.css" />
+<style>
+  .pin-wrap{max-width:900px;margin:0 auto;padding:32px 20px 80px}
+  .pin-wrap h1{font-size:28px;line-height:1.25;margin:0 0 8px}
+  .pin-wrap h2{font-size:16px;letter-spacing:.08em;text-transform:uppercase;margin:32px 0 12px}
+  .pin-row{display:grid;grid-template-columns:170px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:14px}
+  .pin-row b{font-weight:600}
+  .pin-note{font-size:13px;opacity:.75;margin-top:8px;max-width:80ch}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;word-break:break-all}
+  pre{background:rgba(255,255,255,.06);padding:12px;border-radius:6px;overflow-x:auto;font-size:12px}
+  a{color:inherit}
+  @media(max-width:560px){.pin-row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="pin-wrap"><header class="bar"><a class="brand" href="/"><svg class="seal" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="58" fill="#F2EDE3"/><circle cx="60" cy="60" r="50" fill="none" stroke="#101418" stroke-width="4"/><path d="M60 34 L76 60 L60 86 L44 60 Z" fill="#101418"/><path d="M20 80 L100 40" stroke="#101418" stroke-width="9"/></svg><span class="wordmark">Trutinar<small>truth · tribunal</small></span></a><span class="wstat" id="wstat" title="status of the wallet this page will use">no wallet connected</span><nav><span class="navgrp"><a href="/room/" id="nav-room" aria-current="false">Room</a><a href="/record/" id="nav-record" aria-current="false">Check a record</a><a href="/ledger/" id="nav-ledger" aria-current="false">Ledger</a><a href="/reader/" id="nav-reader" aria-current="false">Score guide</a></span><span class="navgrp navgrp-2"><a href="/how/" id="nav-how" aria-current="false">How to play</a><a href="/replay/" id="nav-replay" aria-current="false">Replay</a><a href="/proof/" id="nav-proof" aria-current="false">Evidence</a><a href="/collection/" id="nav-collection" aria-current="false">Cards</a><a href="/pin/" id="nav-pin" aria-current="true">Build pin</a></span></nav></header>
+
+  <h1>The pin</h1>
+  <p class="pin-note">This build pins itself. Every file in it has a sha256 in a manifest this site serves, and the manifest's own sha256 is the fingerprint below. You do not have to trust the number: fetch the manifest and hash it yourself.</p>
+
+  <h2>This deployment</h2>
+  <div class="pin-row"><b>fingerprint</b><span class="mono" id="fp">reading…</span></div>
+  <div class="pin-row"><b>files listed</b><span class="mono" id="files">reading…</span></div>
+  <div class="pin-row"><b>generated at</b><span class="mono" id="when">reading…</span></div>
+  <div class="pin-row"><b>manifest</b><span class="mono"><a href="/data/pin-manifest.txt">/data/pin-manifest.txt</a></span></div>
+  <div class="pin-row"><b>machine copy</b><span class="mono"><a href="/data/pin.json">/data/pin.json</a></span></div>
+
+  <h2>Check it yourself</h2>
+  <pre>curl -s https://THIS-HOST/data/pin-manifest.txt | sha256sum</pre>
+  <p class="pin-note">The hash that command prints must equal the fingerprint above. If it does not, the manifest and the page disagree and the build is not pinned.</p>
+  <pre>curl -s https://THIS-HOST/data/pin-manifest.txt | head -3</pre>
+  <p class="pin-note">Each line is one file: its sha256, two spaces, then its path relative to the site root. To check a single file, hash the file the site serves and compare that line.</p>
+
+  <h2>What the manifest cannot contain</h2>
+  <p class="pin-note">Five paths are excluded: the manifest itself, this page, <span class="mono">/data/pin.json</span>, and the two files the host reads as configuration instead of serving (<span class="mono">_headers</span> and <span class="mono">_worker.js</span>). The first three cannot carry their own hash; the last two are executed by the host, not served. All five are named inside <span class="mono">/data/pin.json</span> so the omission is visible rather than assumed. Everything else the build serves is listed.</p>
+</div>
+<script src="/pin/pin.js" defer></script>
+</body>
+</html>

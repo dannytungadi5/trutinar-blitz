@@ -1,0 +1,20 @@
+[package]
+name = "trutinar"
+version = "0.1.0"
+description = "Trutinar: live rooms where a crowd rules on one token, and every ruling is a wallet-signed record."
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "trutinar"
+
+[features]
+default = []
+cpi = ["no-entrypoint"]
+no-entrypoint = []
+no-idl = []
+no-log-idl = []
+idl-build = ["anchor-lang/idl-build"]
+
+[dependencies]
+anchor-lang = { version = "0.31.1", features = ["init-if-needed"] }
