@@ -821,22 +821,22 @@ function stopWaiting() {
   waitPainted = -1;
 }
 function paintWaiting({ seats, cap, roomId }) {
-  setWriteStatus(`waiting for a second seat \u00b7 ${seats} of ${cap}`);
+  // The wait used to overwrite the one sentence that explained a failed hand-off, so a player was
+  // told the round was waiting when the truth was that it had fallen back to the base layer. The
+  // wait line now carries the layer, and the reason stays in the message panel.
+  setWriteStatus(`waiting for a second seat \u00b7 ${seats} of ${cap}${state.roundLayer === "base" ? " \u00b7 this round is on the Solana base layer, not the rollup" : state.roundLayer === "rollup" ? " \u00b7 the room is on the rollup" : ""}`);
   const el = $("h-wmsg");
   if (!el) return;
   // The button must not say "signing in your wallet" while the page is waiting for
   // another player: nothing is being signed at that moment.
   const wb = $("h-wconnect");
   if (wb) {
-    // The main control becomes the way out instead of a dead button that still reads like it is
-    // signing. Pressing it stops the wait and writes the practice record the front page promises.
-    wb.textContent = "Stop waiting \u00b7 write a practice record now";
-    wb.disabled = false;
-    wb.onclick = () => {
-      wantSolo = true;
-      if (waitAbort) waitAbort.aborted = true;
-      setWriteStatus("switching to a solo practice record\u2026");
-    };
+    // Nothing is being signed while the page waits for another person, so the control must not say
+    // it is. The way out is the practice link in the panel below, which is where a player looks
+    // for one; this button states the fact and stays out of the way.
+    wb.textContent = "Waiting for the second seat";
+    wb.disabled = true;
+    wb.onclick = null;
   }
   if (waitPainted === seats && waitTimer) return;
   waitPainted = seats;
@@ -886,11 +886,13 @@ function paintWritten(res, isSolo) {
   // Which layer the round actually ran on. The round reports it; nothing here infers it from the
   // build, because a room that could not be handed to the rollup still plays, on the base layer,
   // and a player reading this screen is owed the difference rather than the word "written".
-  const layer = isSolo
-    ? ""
-    : res.onRollup
-      ? " Both rulings and the close ran on MagicBlock's Ephemeral Rollup, and the room was handed back to Solana before this record was written on it."
-      : " This round ran on the Solana base layer, not on the rollup: the room could not be handed over, and nothing on this screen claims it was.";
+  // Every round says which layer it ran on, practice included: a solo record is still a record,
+  // and a player who was told nothing could reasonably assume the rollup.
+  const layer = res.onRollup
+    ? isSolo
+      ? " The round ran on MagicBlock's Ephemeral Rollup, and the room was handed back to Solana before this record was written on it."
+      : " Both rulings and the close ran on MagicBlock's Ephemeral Rollup, and the room was handed back to Solana before this record was written on it."
+    : " This round ran on the Solana base layer, not on the rollup: the room could not be handed over, and nothing on this screen claims it was.";
   setWriteMsg(`${isSolo ? "Practice record written and saved to your track record." : "Record written."}${layer} <strong>Your track record lives at <a href="/player/${me}">/player/${me.slice(0, 4)}\u2026${me.slice(-4)}</a></strong>: every seat you have taken, with the vote and the time, in one place you can come back to. It is a public key, not a verified name, and it records what you called, never why.${isSolo ? " This one is labelled practice on chain, so it is not a public record; a public record needs a second seat, and you can <a href=\"/\">play a public round</a> to write one." : ""} <span class="src">(<a href="https://explorer.solana.com/tx/${res.recordSignature}?cluster=devnet" target="_blank" rel="noopener">record_result transaction</a> \u00b7 <a href="https://explorer.solana.com/tx/${res.submitSignature}?cluster=devnet" target="_blank" rel="noopener">submit_verdict transaction</a>)</span>`);
   if (btn) { btn.textContent = "written"; btn.classList.add("hidden"); }
 }
@@ -1084,6 +1086,8 @@ async function wireWallet(t, verdict) {
             fragilityAtOpen: t.fragility === null ? 0 : t.fragility * 10,
             evidenceHash: t.evidence_hash || "",
             onStatus: (text) => {
+              if (/stayed on the base layer/i.test(text)) state.roundLayer = "base";
+              else if (/belongs to the rollup|hand the room to the rollup/i.test(text)) state.roundLayer = "rollup";
               setWriteStatus(text);
               if (/^sign:/.test(text)) btn.textContent = "signing in your wallet\u2026";
             },

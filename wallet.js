@@ -945,6 +945,12 @@ export async function roomOwnerOnBase(mint, roomId) {
  */
 export async function delegateRoom({ mint, roomId, onStatus }) {
   const { PublicKey, SystemProgram } = await web3();
+  // The connected address is a base58 STRING (connect() stores res.address, which wallets.js
+  // produces with toString()). A string in an instruction's key list cannot be compiled into a
+  // message, and the wallet throws "_pubkey.equals is not a function" before signing anything.
+  // This was the reason no page ever handed a room to the rollup: every other write path converts
+  // the address with new PublicKey(...) first, and this one did not. Converted once, here.
+  const payer = new PublicKey(await assertSignableNow(selected()));
   const say = (t) => { if (onStatus) onStatus(t); };
   const programId = new PublicKey(PROGRAM);
   const { room } = await pdas(mint, roomId);
@@ -964,7 +970,7 @@ export async function delegateRoom({ mint, roomId, onStatus }) {
   const delegation = await sendIxs([
     {
       keys: [
-        { pubkey: (await assertSignableNow(selected())), isSigner: true, isWritable: true },
+        { pubkey: payer, isSigner: true, isWritable: true },
         { pubkey: room, isSigner: false, isWritable: true },
         { pubkey: buffer, isSigner: false, isWritable: true },
         { pubkey: SystemProgram.programId, isSigner: false, isWritable: false },
@@ -973,7 +979,7 @@ export async function delegateRoom({ mint, roomId, onStatus }) {
     },
     {
       keys: [
-        { pubkey: (await assertSignableNow(selected())), isSigner: true, isWritable: true },
+        { pubkey: payer, isSigner: true, isWritable: true },
         { pubkey: room, isSigner: false, isWritable: true },
         { pubkey: new PublicKey(DELEGATION_PROGRAM), isSigner: false, isWritable: false },
         { pubkey: SystemProgram.programId, isSigner: false, isWritable: false },
@@ -982,7 +988,7 @@ export async function delegateRoom({ mint, roomId, onStatus }) {
     },
     {
       keys: [
-        { pubkey: (await assertSignableNow(selected())), isSigner: true, isWritable: true },
+        { pubkey: payer, isSigner: true, isWritable: true },
         { pubkey: room, isSigner: false, isWritable: true },
         { pubkey: buffer, isSigner: false, isWritable: true },
         { pubkey: delegationRecord, isSigner: false, isWritable: true },
