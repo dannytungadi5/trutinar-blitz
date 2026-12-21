@@ -21,7 +21,10 @@ const LAMPORTS = 30_000_000;
 const FEE = 5_000;
 const CAP_ADDRESS = 1; // one drip per address, ever
 const CAP_IP = 3; // three addresses per IP per UTC day
-const CAP_GLOBAL_LAMPORTS = 200_000_000; // 0.2 SOL per UTC day: a fifth of the 1 SOL float, so one actor cannot empty it in a day
+// 0.36 SOL per UTC day: twelve drips of 0.03. The float holds about 0.43 SOL, so a single day
+// can serve twelve wallets and still leave a margin; the float check below (balance under one
+// drip plus fee) is what stops an overdraw, so raising this never spends money that is not there.
+const CAP_GLOBAL_LAMPORTS = 360_000_000;
 const DEFAULT_RPCS = [
   "https://solana-devnet.rpc.thirdweb.com/devnet",
   "https://devnet.rpcpool.com",
