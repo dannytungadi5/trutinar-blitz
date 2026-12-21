@@ -86,7 +86,7 @@ function rows(tbody, list) {
     const drawRaw = await readAccount(DRAW);
     if (drawRaw) {
       const ddv = new DataView(drawRaw.buffer, drawRaw.byteOffset, drawRaw.byteLength);
-      roomBody.innerHTML += `<tr><td>draw account</td><td><span class="mono">${DRAW}</span>, ${drawRaw.length} bytes, written by the <span class="mono">draw_case</span> transaction <span class="mono">619LJE8Z…</span> at 22:09:47 UTC, three seconds before the window opened: it holds this room's key at offset 8, the nonce <span class="mono">${ddv.getBigUint64(40, true).toString()}</span> at offset 40 and the hash <span class="mono">${hex(drawRaw.subarray(48, 80))}</span> at offset 48. The room stores the same nonce and hash in its own bytes above, so the case was fixed on chain before either seat could rule on it.</td><td class="mono">draw account, byte 8 room · 40 nonce · 48 hash</td></tr>`;
+      roomBody.innerHTML += `<tr><td>draw account</td><td><span class="mono">${DRAW}</span>, ${drawRaw.length} bytes, written by the <span class="mono">draw_case</span> transaction <span class="mono">2vbjvQPf…</span> at 22:24:30 UTC, three seconds before the window opened: it holds this room's key at offset 8, the nonce <span class="mono">${ddv.getBigUint64(40, true).toString()}</span> at offset 40 and the hash <span class="mono">${hex(drawRaw.subarray(48, 80))}</span> at offset 48. The room stores the same nonce and hash in its own bytes above, so the case was fixed on chain before either seat could rule on it.</td><td class="mono">draw account, byte 8 room · 40 nonce · 48 hash</td></tr>`;
     } else {
       roomBody.innerHTML += `<tr><td>draw account</td><td>${failLine("The draw account " + DRAW, "the read did not come back")}</td><td class="mono">${DRAW}</td></tr>`;
     }
