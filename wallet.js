@@ -14,6 +14,30 @@ const RPC = "https://api.devnet.solana.com";
 // The rollup is reached through the same worker, because the public rollup endpoint sends no CORS
 // headers and a page cannot call it directly. Same route shape, different upstream.
 const ER_RPC = (typeof location !== "undefined" ? location.origin : "") + "/api/er";
+// One devnet endpoint from a visitor's own IP is a single point of failure: an endpoint that answers
+// 429 or 403, or not at all, leaves the page unable to read a room. The drip route already carries
+// alternates for the same reason; these are the same kind of endpoint and the same devnet. Only the
+// base endpoint falls back: the rollup has one address and a base endpoint cannot stand in for it.
+const RPC_ALTERNATES = ["https://api-t.devnet.solana.com", "https://solana-devnet.rpc.thirdweb.com/devnet"];
+async function rpcFetch(input, init) {
+  const url = typeof input === "string" ? input : input && input.url ? input.url : String(input);
+  const tries = /devnet[.]solana[.]com/.test(url)
+    ? [url, ...RPC_ALTERNATES.map((base) => url.replace(/^https:[/][/][^/]+/, base))]
+    : [url];
+  let last = null;
+  for (const target of tries) {
+    try {
+      const res = await fetch(target, init);
+      if (res.status === 429 || res.status === 403 || res.status === 502 || res.status === 503) {
+        last = new Error(`the devnet endpoint answered ${res.status}`);
+        continue;
+      }
+      return res;
+    } catch (e) { last = e; }
+  }
+  throw last || new Error("the devnet endpoint did not answer");
+}
+const CONN_OPTS = { commitment: "confirmed", fetch: rpcFetch };
 // How long the second seat waits for the host's hand-off before joining on the base layer. The
 // host signs it right after opening the room, so this is a grace period for a slow approval, not
 // a race between the two wallets.
@@ -184,7 +208,7 @@ export function confirmedAddress() {
 
 export async function balanceLamports(address) {
   const { Connection, PublicKey } = await web3();
-  const c = new Connection(RPC, "confirmed");
+  const c = new Connection(RPC, CONN_OPTS);
   return c.getBalance(new PublicKey(address));
 }
 
@@ -346,7 +370,7 @@ function watchAccountChanges(sel) {
 
 async function sendIxs(instructions, trace, rpc = RPC) {
   const { Connection, PublicKey, Transaction, TransactionInstruction, VersionedTransaction } = await web3();
-  const c = new Connection(rpc, "confirmed");
+  const c = new Connection(rpc, CONN_OPTS);
   const sel = selected();
   if (!sel) throw new Error("no wallet in this browser, so nothing was signed");
   if (!sel.canSignDevnet) throw new Error(problem(sel));
@@ -583,7 +607,7 @@ export async function mintAsset({ room, record, onStatus }) {
     );
   }
 
-  const c = new Connection(RPC, "confirmed");
+  const c = new Connection(RPC, CONN_OPTS);
   const rent = await c.getMinimumBalanceForRentExemption(MINT_SPACE);
   const mint = Keypair.generate();
   const ixs = buildAssetInstructions(lib, {
@@ -655,7 +679,7 @@ export async function mintAsset({ room, record, onStatus }) {
  */
 export async function mintOutcome({ sig, mint }) {
   const { Connection, PublicKey } = await web3();
-  const c = new Connection(RPC, "confirmed");
+  const c = new Connection(RPC, CONN_OPTS);
   let readFailed = false;
   try {
     const st = await c.getSignatureStatus(sig, { searchTransactionHistory: true });
@@ -688,7 +712,7 @@ export async function mintOutcome({ sig, mint }) {
  */
 export async function recordOutcome({ sig, mint, roomId, player }) {
   const { Connection, PublicKey } = await web3();
-  const c = new Connection(RPC, "confirmed");
+  const c = new Connection(RPC, CONN_OPTS);
   const { room, verdict } = await pdas(mint, roomId);
   const out = { sig: sig || null, room: room.toBase58(), verdict: verdict.toBase58() };
   let readFailed = false;
@@ -857,7 +881,7 @@ async function waitForClusterClose(windowEndSeconds, onStatus, rpc = RPC) {
   // The close is judged by the clock of the validator that runs it, so the wait has to read that
   // same clock. Reading the base layer's time and sending the close to the rollup is a comparison
   // between two machines: a few seconds of skew fails a round that actually worked.
-  const conn = new Connection(rpc, "confirmed");
+  const conn = new Connection(rpc, CONN_OPTS);
   const target = windowEndSeconds + CLOSE_GRACE_SECONDS + CLOSE_MARGIN_SECONDS;
   const giveUp = Date.now() + 180_000;
   for (;;) {
@@ -881,7 +905,7 @@ async function waitForClusterClose(windowEndSeconds, onStatus, rpc = RPC) {
 export async function roomOwnerOnBase(mint, roomId) {
   const { Connection } = await web3();
   const { room } = await pdas(mint, roomId);
-  const info = await new Connection(RPC, "confirmed").getAccountInfo(room);
+  const info = await new Connection(RPC, CONN_OPTS).getAccountInfo(room);
   return info ? info.owner.toBase58() : null;
 }
 
@@ -950,7 +974,7 @@ export async function delegateRoom({ mint, roomId, onStatus }) {
 /** Close the room on the rollup, hand it back, and write the record on the base layer. */
 async function closeOnRollupThenRecord({ room, me, verdictPda, frag, hash, mint, roomId, say }) {
   const { Connection, PublicKey, SystemProgram } = await web3();
-  const conn = new Connection(RPC, "confirmed");
+  const conn = new Connection(RPC, CONN_OPTS);
 
   // Two players' pages reach this step at the same time. Whichever lands first closes, hands the
   // room back and writes the record; the other one must not report a failure for a round that
@@ -1084,7 +1108,7 @@ export async function reclaimOpenRoom({ mint, roomId, onStatus }) {
 async function waitForRollupAccount(mint, roomId, mark, budgetMs = 45_000) {
   const { Connection } = await web3();
   const { room } = await pdas(mint, roomId);
-  const c = new Connection(ER_RPC, "confirmed");
+  const c = new Connection(ER_RPC, CONN_OPTS);
   const giveUp = Date.now() + budgetMs;
   for (;;) {
     try {
@@ -1158,7 +1182,7 @@ async function closeThenRecord(room, me, verdictPda, frag, hash, say) {
   }), say);
 
   const { Connection, SystemProgram } = await web3();
-  const conn = new Connection(RPC, "confirmed");
+  const conn = new Connection(RPC, CONN_OPTS);
   const already = await conn.getAccountInfo(verdictPda).catch(() => null);
   if (already) {
     say("the record for this round is already on chain, so it is not written twice");
@@ -1192,7 +1216,7 @@ export async function roomSnapshot(mint, roomId) {
   // room: it is the zeroed shell left behind by the hand-off, and the live copy is on the rollup.
   // Reading the base account of a delegated room is what made every rollup write fail with 0xbba.
   const owner = await roomOwnerOnBase(mint, roomId);
-  const c = new Connection(owner === DELEGATION_PROGRAM ? ER_RPC : RPC, "confirmed");
+  const c = new Connection(owner === DELEGATION_PROGRAM ? ER_RPC : RPC, CONN_OPTS);
   let info = await c.getAccountInfo(room);
   if (!info && owner === DELEGATION_PROGRAM) {
     // The rollup can take a moment to hold the clone after the hand-off.
