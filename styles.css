@@ -1053,3 +1053,8 @@ header.bar nav{flex:1 1 100%;justify-content:flex-start;margin-left:0;margin-top
   .herocta{margin-top:3px}
   .herocta .btn{padding:8px 12px;font-size:14px}
 }
+
+/* The write step is the next action after a pick, and it must look like one: a player who picked
+   and then waited for a wallet prompt that never came is the defect this marks against. */
+#h-wconnect.nextstep{outline:2px solid currentColor;outline-offset:2px;font-weight:600}
+.stalenote{display:block;margin-top:6px;font-size:.92em;opacity:.9}

@@ -1250,6 +1250,27 @@ async function wireWallet(t, verdict) {
   btn.onclick = go;
 }
 
+/* The moment after a pick, made unmistakable. The pick is local; the write is the next action and
+   the only thing that puts it on chain; a stale case is explained rather than only flagged. */
+function paintPickNextStep(t, isRug) {
+  const word = isRug ? "RUG" : "REAL";
+  const connected = !!wallet.connectedAddress();
+  const wb = $("h-wconnect");
+  if (wb) {
+    wb.classList.add("nextstep");
+    if (connected) { wb.textContent = `Next: write your ${word} ruling with this wallet`; wb.disabled = false; }
+  }
+  const age = ageLine(t.fetched_at);
+  const next = connected
+    ? `Next: press <em>Next: write your ${word} ruling with this wallet</em>. Your wallet will ask you to approve one transaction, and that approval is the write: nothing is on chain until it lands, and this page says so when it does.`
+    : `Next: connect a devnet wallet in this browser, then press the write button. Your wallet will ask you to approve one transaction, and that approval is the write: nothing is on chain until it lands.`;
+  const stale = age.stale
+    ? ` <span class="stalenote"><strong>This case's numbers were taken ${age.label.replace(/^stale\s*\u00b7\s*/i, "")}, not today.</strong> The score you just ruled on is the score of that snapshot, not of the token as it stands now. Your ruling is still your ruling about that snapshot, and the record stores the hash of the inputs it scored, so anyone can check exactly what you ruled on. It does not tell you what the token is worth today.</span>`
+    : "";
+  const prev = ($("h-wmsg") && $("h-wmsg").innerHTML) || "";
+  setWriteMsg(`<strong>Your pick is ${word}, and it is not written yet.</strong> ${next}${stale}${prev ? ` <span class="prevnote">${prev}</span>` : ""}`);
+}
+
 function homeVerdict(verdict) {
   const t = state.tokens[state.index];
   const isRug = verdict === "rug";
@@ -1275,6 +1296,11 @@ function homeVerdict(verdict) {
         : " \u00b7 practice round in this browser, nothing written to devnet"
       : "";
   $("h-done").textContent = `${sym(t)} \u00b7 your call: ${isRug ? "RUG" : "REAL"}${practiceWord}`;
+  // The pick is local until the write lands, and the write is a separate button. On 21 Dec the
+  // operator picked RUG, the stamp said so, and then they sat waiting for a wallet prompt that
+  // only comes from the write step, which nothing had named. paintPickNextStep runs after
+  // wireWallet, so the sentence about the next action is the last word on the panel.
+  const isRugPick = isRug;
   $("h-reclink").href = "/check/" + t.mint;
   // What this round actually was, so the closing screen carries the round instead of
   // empty space: the case, the call, the score it opened with, and the record.
@@ -1287,7 +1313,9 @@ function homeVerdict(verdict) {
     .then((a) => setRs("rs-chain", `no transaction signed yet \u00b7 verdict account <span class="mono">${a.slice(0, 8)}\u2026${a.slice(-6)}</span>`))
     .catch(() => {});
   homeSet(3);
-  wireWallet(t, verdict).catch(() => {});
+  wireWallet(t, verdict)
+    .then(() => paintPickNextStep(t, isRugPick))
+    .catch(() => paintPickNextStep(t, isRugPick));
 }
 
 /* ── timer ───────────────────────────────────────────────── */
