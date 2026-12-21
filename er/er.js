@@ -1,6 +1,6 @@
-const ROOM = "bGKxi9QKHPjf2x8m3iu92TP84UkZHSMqMY8KdMtubcb";
+const ROOM = "AjXbY3sbXbp97mRnAYq5yeK87p2tSaGAyAW59v3q979B";
 const BASE = "https://api.devnet.solana.com";
-const PROGRAM = "98zjy28piQGP7cZqgZqoS3s6WaM1xyLwGryGUAbVqzys";
+const PROGRAM = "Bf7XB2MBKSEDGVJhs5P5orAiTQRw2twAPuH3r5Q48Mni";
 document.getElementById("room-link").href = "https://explorer.solana.com/address/" + ROOM + "?cluster=devnet";
 const b58 = (bytes) => {
   const A = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
