@@ -9,6 +9,30 @@ import { handleDrip } from "./dripapi.mjs";
 import { handleAsset } from "./assetapi.mjs";
 import { handleCollection } from "./collectionapi.mjs";
 
+// The page reads and writes the base layer through this site's own worker as well, at /api/rpc.
+// Same shape as the rollup route: forward the JSON-RPC body, return the answer, keep no copy.
+async function handleRpc(request) {
+  if (request.method !== "POST") return new Response("method not allowed", { status: 405 });
+  const body = await request.text();
+  let upstream;
+  try {
+    upstream = await fetch("https://api.devnet.solana.com", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body,
+    });
+  } catch (e) {
+    return new Response(JSON.stringify({ error: "the cluster did not answer" }), {
+      status: 502,
+      headers: { "content-type": "application/json", "cache-control": "no-store" },
+    });
+  }
+  return new Response(upstream.body, {
+    status: upstream.status,
+    headers: { "content-type": "application/json", "cache-control": "no-store" },
+  });
+}
+
 // The rollup's public endpoint sends no CORS headers, so the page cannot call it directly. This
 // route forwards the page's JSON-RPC to the devnet rollup from the worker, where CORS does not
 // apply. It forwards only the body the page sends and returns only the answer: no key, no secrets.
@@ -118,6 +142,7 @@ export default {
     if (url.pathname === "/api/asset" || url.pathname === "/api/asset/") return handleAsset(request, env);
     if (url.pathname === "/api/collection" || url.pathname === "/api/collection/") return handleCollection(request, env);
     if (url.pathname === "/api/er" || url.pathname === "/api/er/") return handleRollup(request);
+    if (url.pathname === "/api/rpc" || url.pathname === "/api/rpc/") return handleRpc(request);
     const room = url.pathname.match(/^\/room\/([^/]+)\/([^/]+)\/?$/);
     if (request.method === "GET" && room) {
       if (!(MINT.test(room[1]) && ROOM_ID.test(room[2]))) return notFound();
