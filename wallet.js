@@ -852,9 +852,12 @@ async function chainNowSeconds(conn) {
   return Math.floor(Date.now() / 1000);
 }
 
-async function waitForClusterClose(windowEndSeconds, onStatus) {
+async function waitForClusterClose(windowEndSeconds, onStatus, rpc = RPC) {
   const { Connection } = await web3();
-  const conn = new Connection(RPC, "confirmed");
+  // The close is judged by the clock of the validator that runs it, so the wait has to read that
+  // same clock. Reading the base layer's time and sending the close to the rollup is a comparison
+  // between two machines: a few seconds of skew fails a round that actually worked.
+  const conn = new Connection(rpc, "confirmed");
   const target = windowEndSeconds + CLOSE_GRACE_SECONDS + CLOSE_MARGIN_SECONDS;
   const giveUp = Date.now() + 180_000;
   for (;;) {
@@ -1028,8 +1031,103 @@ async function closeOnRollupThenRecord({ room, me, verdictPda, frag, hash, mint,
   return { closeSig, undelegateSig, recSig, alreadyWritten: false };
 }
 
+/**
+ * Reclaim a room that was handed to the rollup and never filled. If the delegation program still
+ * owns it, the room is asked back first; then the account is closed and its rent returns to the
+ * host. This is the only path that undoes a hand-off without a round, and it exists because an
+ * empty delegated room would otherwise hold its rent for ever.
+ */
+export async function reclaimOpenRoom({ mint, roomId, onStatus }) {
+  const { PublicKey } = await web3();
+  const say = (t) => { if (onStatus) onStatus(t); };
+  const sel = selected();
+  if (!sel) throw new Error("no wallet in this browser, so nothing was signed");
+  if (!sel.canSignDevnet) throw new Error(problem(sel));
+  const me = new PublicKey(await assertSignableNow(sel));
+  const { room } = await pdas(mint, roomId);
+  let owner = await roomOwnerOnBase(mint, roomId);
+  if (!owner) throw new Error("that room does not exist on devnet, so there is nothing to reclaim");
+  if (owner === DELEGATION_PROGRAM) {
+    say("sign: ask the rollup to hand the empty room back");
+    await sendIxs([{
+      keys: [
+        { pubkey: me, isSigner: true, isWritable: true },
+        { pubkey: room, isSigner: false, isWritable: true },
+        { pubkey: new PublicKey(MAGIC_CONTEXT), isSigner: false, isWritable: true },
+        { pubkey: new PublicKey(MAGIC_PROGRAM), isSigner: false, isWritable: false },
+      ],
+      data: await disc("undelegate_room"),
+    }], undefined, ER_RPC);
+    say("waiting for the room to come back to the base layer");
+    for (let i = 0; i < 40; i++) {
+      owner = await roomOwnerOnBase(mint, roomId);
+      if (owner === PROGRAM) break;
+      await wait(1500);
+    }
+    if (owner !== PROGRAM) {
+      throw new Error("the room was not handed back yet, so nothing was closed. Nothing is lost: run this again in a moment.");
+    }
+  }
+  say("sign: close the empty room and take its rent back");
+  const sig = await sendIxs([{
+    keys: [
+      { pubkey: room, isSigner: false, isWritable: true },
+      { pubkey: me, isSigner: true, isWritable: true },
+    ],
+    data: await disc("reclaim_open_room"),
+  }]);
+  say("room closed, rent returned to the host");
+  return { signature: sig, room: room.toBase58() };
+}
+
+/** Wait until the rollup serves the room account, or throw saying it never did. */
+async function waitForRollupAccount(mint, roomId, mark, budgetMs = 45_000) {
+  const { Connection } = await web3();
+  const { room } = await pdas(mint, roomId);
+  const c = new Connection(ER_RPC, "confirmed");
+  const giveUp = Date.now() + budgetMs;
+  for (;;) {
+    try {
+      const info = await c.getAccountInfo(room);
+      if (info) return info;
+    } catch (_) { /* the rollup not answering yet is the same as not holding the room yet */ }
+    if (Date.now() > giveUp) {
+      throw new Error("the rollup is not serving this room yet, so the second seat was not sent. Nothing was signed and nothing was charged; try again in a moment.");
+    }
+    if (mark) mark("seat: waiting for the rollup to serve the room");
+    await wait(1500);
+  }
+}
+
+/**
+ * Send the second seat's join to the rollup, retrying while the rollup reports it does not know the
+ * room. Only that case is retried: any other failure is a real answer and is thrown.
+ */
+async function sendJoinOnRollup(seatIx, mint, roomId, mark, say, attempts = 4) {
+  let last = null;
+  for (let i = 1; i <= attempts; i++) {
+    try {
+      return await sendIxs([seatIx], mark, ER_RPC);
+    } catch (e) {
+      const text = `${(e && e.message) || e} ${(e && e.logs) || ""}`;
+      const unknownRoom = /could not find account|AccountNotFound|account does not exist|InvalidAccountData/i.test(text);
+      if (!unknownRoom) throw e;
+      last = e;
+      if (i < attempts) {
+        if (say) say("the rollup did not have the room yet, trying the second seat again");
+        await waitForRollupAccount(mint, roomId, mark, 20_000);
+      }
+    }
+  }
+  throw new Error(`the second seat could not be taken: the rollup did not have the room after ${attempts} attempts (${(last && last.message) || "no detail"}). Nothing was written.`);
+}
+
 async function closeWithRetry(buildCloseIx, onStatus, rpc = RPC) {
-  const attempts = 3;
+  // Ten attempts five seconds apart, so a close is still sent after a minute of disagreement
+  // between the clock the wait read and the clock the validator applies. A retry here is safe:
+  // the room is closed once and a second close is refused rather than closing anything twice.
+  const attempts = 10;
+  const pauseMs = 5000;
   let last = null;
   for (let i = 1; i <= attempts; i++) {
     try {
@@ -1039,8 +1137,8 @@ async function closeWithRetry(buildCloseIx, onStatus, rpc = RPC) {
       if (!/NotClosedYet|0x1774|\b6004\b/.test(text)) throw e;
       last = e;
       if (i < attempts) {
-        if (onStatus) onStatus(`the cluster still reads the window as open, trying again in 2s (attempt ${i + 1} of ${attempts})`);
-        await new Promise((r) => setTimeout(r, 2000));
+        if (onStatus) onStatus(`the cluster still reads the window as open, trying again in ${pauseMs / 1000}s (attempt ${i + 1} of ${attempts})`);
+        await new Promise((r) => setTimeout(r, pauseMs));
       }
     }
   }
@@ -1199,7 +1297,16 @@ export async function runPublicRound({ mint, roomId, verdict, fragilityAtOpen, e
     const onRollupNow = (await roomOwnerOnBase(mint, roomId)) === DELEGATION_PROGRAM;
     say(onRollupNow ? "sign: take the second seat on the rollup" : "sign: take the second seat");
     mark(onRollupNow ? "seat: sending join_room to the rollup" : "seat: sending join_room");
-    await sendIxs([seatIx], mark, onRollupNow ? ER_RPC : RPC);
+    if (onRollupNow) {
+      // The delegation can confirm on the base layer before the rollup is serving the clone. A join
+      // sent into that gap fails as an account that does not exist, and it would lose the round for
+      // both players, so wait for the rollup to hold the room and retry the join if it is still not
+      // there when the transaction lands.
+      await waitForRollupAccount(mint, roomId, mark);
+      await sendJoinOnRollup(seatIx, mint, roomId, mark, say);
+    } else {
+      await sendIxs([seatIx], mark, RPC);
+    }
     mark("seat: join_room confirmed");
   }
 
@@ -1336,7 +1443,7 @@ export async function runPublicRound({ mint, roomId, verdict, fragilityAtOpen, e
   snap = await roomSnapshot(mint, roomId);
   const windowEnd = snap && snap.windowEnd ? snap.windowEnd : Math.floor(Date.now() / 1000) + 60;
   say("waiting for the window to close");
-  await waitForClusterClose(windowEnd, say);
+  await waitForClusterClose(windowEnd, say, delegated ? ER_RPC : RPC);
 
   const { closeSig, recSig } = delegated
     ? await closeOnRollupThenRecord({ room, me, verdictPda, frag, hash, mint, roomId, say })

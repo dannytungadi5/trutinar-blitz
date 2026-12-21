@@ -1796,7 +1796,7 @@ async function renderRoomPage(mint, roomId) {
     const roomStateNote = verdict || r.state === 3
       ? ""
       : r.state === 0
-        ? `<div class="note"><strong>Open, no record yet.</strong> The round has not started: it needs a second seat, and the clock starts when that seat arrives. Nothing has been written for this room.</div>`
+        ? `<div class="note"><strong>Open, no record yet.</strong> The round has not started: it needs a second seat, and the clock starts when that seat arrives. Nothing has been written for this room.${Number(r.room_id) + 1 < Math.floor(Date.now() / 3600000) ? ` Its hour is over and nobody joined, so it will never start. The host can <a href="#" id="rr-reclaim">reclaim it</a>: the room is handed back from the rollup if it was delegated, the empty account is closed, and its rent returns to the host.` : ""}</div>`
         : windowGone && votesIn === 0
           ? `<div class="note"><strong>Closed with no votes.</strong> The window closed at ${new Date(r.window_end * 1000).toISOString()} and no seat voted in it, so this room has no record and nothing was written for it. That is the outcome here, not a missing read, and it is not a delegated room.</div>`
           : windowGone
@@ -1948,6 +1948,21 @@ async function renderRoomPage(mint, roomId) {
     const oc = (state.outcomes || []).find((x) => x.mint === mint && String(x.room_id) === String(roomId));
     if (oc) box.insertAdjacentHTML("beforeend", outcomeLineHTML(oc));
     wireMintAsset(room.address, verdict ? verdict.address : null, verdict ? verdict.rec : null);
+    // A room whose hour is over and that nobody ever joined will never start, and if it was handed
+    // to the rollup it holds its rent there. The host can take it back; anyone else is refused by
+    // the program, and the page says so instead of hiding the link.
+    const reclaimLink = $("rr-reclaim");
+    if (reclaimLink) reclaimLink.onclick = async (ev) => {
+      ev.preventDefault();
+      reclaimLink.textContent = "reclaiming\u2026";
+      try {
+        const res = await wallet.reclaimOpenRoom({ mint, roomId, onStatus: (t) => { reclaimLink.textContent = t; } });
+        reclaimLink.parentNode.innerHTML = `Room closed and its rent returned. <a href="https://explorer.solana.com/tx/${res.signature}?cluster=devnet" target="_blank" rel="noopener">reclaim transaction</a>`;
+      } catch (e) {
+        reclaimLink.textContent = "reclaim it";
+        setWriteStatus(`could not reclaim this room: ${(e && e.message) || e}`);
+      }
+    };
   } catch (e) {
     console.error("room read failed", e);
     box.innerHTML = failLine("This room account on devnet", String((e && e.message) || e));

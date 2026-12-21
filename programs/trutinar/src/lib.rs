@@ -260,6 +260,21 @@ pub mod trutinar {
         Ok(())
     }
 
+    /// Reclaim a room that was handed to the rollup and then never filled. The host signs, the
+    /// room is still open, and its hour is over: the account is closed and the rent goes back to
+    /// the host. Without this, an open room that nobody joined would sit in the delegation program
+    /// holding its rent for ever, because close_room only ever accepts a live room.
+    pub fn reclaim_open_room(ctx: Context<ReclaimOpenRoom>) -> Result<()> {
+        let now = Clock::get()?.unix_timestamp;
+        let room = &ctx.accounts.room;
+        require_keys_eq!(room.host, ctx.accounts.host.key(), TrutinarError::Unauthorized);
+        require!(room.state == STATE_OPEN, TrutinarError::RoomNotLive);
+        let hour_end = (room.room_id + 1) as i64 * 3600;
+        require!(now > hour_end + CLOSE_GRACE_SECONDS, TrutinarError::NotClosedYet);
+        emit!(RoomReclaimed { room: room.key(), host: room.host, reclaimed_at: now });
+        Ok(())
+    }
+
     /// Write the record. The host or a seated player signs, and it is idempotent.
     pub fn record_result(
         ctx: Context<RecordResult>,
@@ -1019,6 +1034,16 @@ pub struct SubmitVerdict<'info> {
     pub session: Option<Account<'info, SessionKey>>,
 }
 
+/// The host reclaims a room that was never filled, and the rent goes back to it.
+#[derive(Accounts)]
+pub struct ReclaimOpenRoom<'info> {
+    /// Closed to the host: the rent it holds goes back to the wallet that paid it.
+    #[account(mut, close = host)]
+    pub room: Account<'info, Room>,
+    #[account(mut)]
+    pub host: Signer<'info>,
+}
+
 /// The host or a seated wallet closes the window, and signs to do it.
 #[derive(Accounts)]
 pub struct CloseRoom<'info> {
@@ -1211,6 +1236,8 @@ pub struct SeatJoined { pub room: Pubkey, pub player: Pubkey, pub seat: u8, pub 
 
 #[event]
 pub struct RoomLive { pub room: Pubkey, pub window_start: i64, pub window_end: i64 }
+#[event]
+pub struct RoomReclaimed { pub room: Pubkey, pub host: Pubkey, pub reclaimed_at: i64 }
 
 #[event]
 pub struct VerdictSubmitted { pub room: Pubkey, pub player: Pubkey, pub seat: u8, pub verdict: u8, pub signal_tag: u8, pub submitted_at: i64 }

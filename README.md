@@ -16,8 +16,11 @@ Everything in this repository was built in December 2026, between 10 and 12 Dece
 records: the accounts are owned by it, and every write goes through one of its instructions.
 
 This build deploys its own program, because it changes the program. The Long Tail submission of 12
-December ran on `Bf7XB2MBKSEDGVJhs5P5orAiTQRw2twAPuH3r5Q48Mni`, which is untouched and still serves
-that entry; nothing in this repository upgrades, deploys to, or writes to it.
+December ran on `98zjy28piQGP7cZqgZqoS3s6WaM1xyLwGryGUAbVqzys`, deployed on 11 December and
+untouched since; nothing in this repository upgrades, deploys to, or writes to it. The program id
+above is this build's own, created on 21 December for this repository and upgraded as the build
+changed. It has no connection to the submitted entry: no upgrade, no deploy and no write crosses
+between the two.
 
 **The accounts it owns.**
 
@@ -304,6 +307,11 @@ One finished round replayed step by step, including the transaction that failed:
 - A record holds the vote and the time. It never holds the player's reason, and no page explains a
   vote on the player's behalf.
 - Devnet only. No mainnet deployment, no real funds, nothing here to buy or sell.
+- A room that nobody joins never starts, and it will not start after its hour. If it was handed to
+  the rollup it holds its rent there, so the host can reclaim it: the room page offers that on an
+  open room whose hour is over, the rollup hands it back, the empty account is closed, and the rent
+  returns to the host. Nobody else can, because reclaim_open_room checks the signer against the
+  room's host. An unclaimed room keeps its rent until its host comes back for it; nothing sweeps it.
 
 ## Licence
 
