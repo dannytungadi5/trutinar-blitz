@@ -13,7 +13,10 @@ const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..")
 // own paths, so a manifest line for them could not be checked by fetching it. They are named in
 // "excludes" so the omission stays visible.
 const SKIP = new Set(["data/pin-manifest.txt", "data/pin.json", "pin/index.html", "_headers", "_worker.js"]);
-const SKIP_DIRS = new Set(["node_modules", ".git"]);
+// Build output is not part of the tree that ships: target/ is the Rust build (280 MB of
+// intermediates), and a walk over it made this script look hung, which is how data/pin.json came to
+// sit stale against the files it is supposed to pin.
+const SKIP_DIRS = new Set(["node_modules", ".git", "target", "dist", "build"]);
 // Dot-directories are tool state, never part of the tree that ships.
 const isDotDir = (name) => name.startsWith(".");
 
