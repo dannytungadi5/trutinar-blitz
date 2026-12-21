@@ -58,10 +58,13 @@ The first build could not do this, and the reason was structural rather than a b
 next section says what was missing and what was added.
 
 **Status of this build, honestly.** The rollup path is verified end to end on devnet against the
-current program, after the audit fixes: one transaction delegates the room (prepare, owner move and
-the delegation CPI together), the two rulings and the close are rollup transactions, the commit and
-hand-back are rollup transactions, the delegation program calls this program's callback on the base
-layer, and the record is written on base from the returned room. `/er/` shows that run.
+current program, after the audit fixes: one transaction delegates the room before the clock starts
+(prepare, owner move and the delegation CPI together), the second seat joins on the rollup and opens
+the window there, the two rulings and the close are rollup transactions, the commit and hand-back are
+rollup transactions, the delegation program calls this program's callback on the base layer, and the
+record is written on base from the returned room. The most recent run is the one described under
+`/proof/`: room `6kQp4FPViAcsYEP53dXN43VTbUoVrsWPRFtdRBdZGkY4`, delegated while open, undelegated
+after the close, and the room came back closed with both votes.
 
 The delegation must be one transaction. Split across three, the room sits zeroed between the buffer
 copy and the delegation CPI, and the rollup can clone that zeroed state; every later write to the
@@ -82,13 +85,23 @@ calls on the base layer after the rollup commits the room's final state: it re-c
 PDA under this program and copies the committed bytes back into it. With it, the whole round runs
 on the rollup and the record is written on the base layer from the state the rollup wrote:
 
-1. open, seat and start on the base layer,
-2. `delegate_room` hands the room to the rollup, naming the validator,
-3. both rulings are `submit_verdict` transactions sent to the rollup,
-4. `close_room` closes the window on the rollup,
-5. `undelegate_room` commits and asks for the room back,
-6. the callback returns the room, owned by this program, holding the rollup's votes,
-7. `record_result` writes the verdict account on the base layer.
+1. the host opens the room and takes the first seat on the base layer, and writes the case-hash draw,
+2. `delegate_room` hands the room to the rollup, naming the validator, while the room is still open
+   and no clock is running,
+3. the second seat's `join_room` is sent to the rollup, and that join fills the room and opens the
+   sixty-second window there,
+4. both rulings are `submit_verdict` transactions sent to the rollup,
+5. `close_room` closes the window on the rollup,
+6. `undelegate_room` commits and asks for the room back,
+7. the callback returns the room, owned by this program, holding the rollup's votes,
+8. `record_result` writes the verdict account on the base layer.
+
+The order matters, and it is the second point that is easy to get wrong. The hand-off used to be
+signed after the room was live, which meant after the window had already opened: a wallet approval
+took as long as the player took to look at their phone, and that was time out of their sixty
+seconds. The program now also accepts a room that is still open, from its own host, holding a seat,
+so the hand-off happens before the clock. Only the host ever signs a delegation; the second seat
+waits for the room to belong to the delegation program and then joins on the rollup.
 
 One thing is easy to get wrong and is worth stating: a delegation that does not name the rollup
 validator is accepted by devnet, and then every rollup transaction against that account fails. The
