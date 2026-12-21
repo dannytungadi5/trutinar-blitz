@@ -71,7 +71,7 @@ function rows(tbody, list) {
       ["seat cap", b[73], "room account, byte 81"],
       ["seats", `${seats.length} of ${b[73]}, none simulated`, "room account, byte 107, 8 seats of 42 bytes"],
       ["window", `${when(dv.getBigInt64(83, true))} → ${when(dv.getBigInt64(91, true))}`, "room account, bytes 91–106"],
-      ["fragility at open", (dv.getUint16(435, true) / 10).toFixed(1), "room account, byte 443: the score the client wrote at open, to one decimal. The payload behind this room's hash is not published, and the program does not check the number."],
+      ["fragility at open", (dv.getUint16(435, true) / 10).toFixed(1), "room account, byte 443: the score the client wrote at open, to one decimal. The payload behind this room's hash is published: it is the Bonk snapshot fetched 2026-12-21T04:47:05.679Z, archived at /data/payloads/f68fae28….json with the bytes the hash was taken over at /data/inputs/f68fae28….json.gz, and the checker recomputes 66.19 from it. The program does not check the number."],
       ["evidence hash", `<span class="mono">${hex(b.subarray(437, 469))}</span>`, "room account, byte 445"],
       ["draw nonce", dv.getBigUint64(469, true).toString(), "room account, byte 477"],
       ["draw hash", `<span class="mono">${hex(b.subarray(477, 509))}</span>`, "room account, byte 485"],

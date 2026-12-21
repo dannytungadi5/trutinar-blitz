@@ -65,6 +65,37 @@ export function archiveNote({ storedHash, current, archived }) {
 }
 
 /**
+ * The score, recomputed in the reader's browser from the archived snapshot itself.
+ *
+ * The hash comparison proves the bytes are the ones the record committed to. This goes one step
+ * further and does the arithmetic a judge would otherwise have to do by hand: 100 times the
+ * weighted sum of the payload's own sub-scores, printed beside the number the record stores. It
+ * is computed here, from the archived file, and it says so; the program does not recompute it.
+ *
+ * @param {object} a
+ * @param {object|null} a.archived  the archived snapshot for the record's hash, or null
+ * @param {number|null} a.storedScore  the score the account stores, in points (tenths already divided)
+ * @returns {string} HTML for a <div class="note">, or "" when there is nothing to recompute
+ */
+export function recomputeNote({ archived, storedScore }) {
+  if (!archived || !archived.sub || !archived.weights) return "";
+  const keys = Object.keys(archived.sub).filter(
+    (k) => typeof archived.sub[k] === "number" && typeof archived.weights[k] === "number"
+  );
+  if (!keys.length) return "";
+  const weighted = keys.reduce((a, k) => a + archived.sub[k] * archived.weights[k], 0);
+  const total = weighted * 100;
+  const arith = keys.map((k) => `${k} ${archived.sub[k]} \u00d7 ${archived.weights[k]}`).join(" + ");
+  const cmp =
+    typeof storedScore === "number" && isFinite(storedScore)
+      ? Math.abs(Number(storedScore.toFixed(1)) - Number(total.toFixed(1))) < 0.05
+        ? `The record stores <strong>${storedScore.toFixed(1)}</strong>, and this recomputation gives <strong>${total.toFixed(1)}</strong> to one decimal: the same number.`
+        : `The record stores <strong>${storedScore.toFixed(1)}</strong>, and this recomputation gives <strong>${total.toFixed(1)}</strong> to one decimal, which does not agree with it.`
+      : "";
+  return `<div class="note" style="margin-top:10px"><span class="badge drawn">recomputed here</span> Score recomputed in this browser from the archived snapshot, not read from the account: 100 \u00d7 (${arith}) = <strong>${total.toFixed(4)}</strong>. ${cmp} The program stores the score and the hash a client sent; it does not do this arithmetic itself.</div>`;
+}
+
+/**
  * The one line a record page prints about whether the snapshot behind it is still here.
  * A record written before this build started archiving has no file, and calling that
  * "archived" would be false, so the badge names which of the three states holds.

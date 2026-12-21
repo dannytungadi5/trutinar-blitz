@@ -15,7 +15,7 @@ import {
 import { ROOM_FIELDS, VERDICT_FIELDS } from "./decoders.generated.js";
 import { recordBlock, emptyBlock, hasRecord, windowText } from "./recordblock.js";
 import { ledgerFullRows, ledgerPartialRows, LEDGER_NOTE, historyMap } from "./ledgerblock.js";
-import { archiveNote, archiveStatus, coingeckoPanel } from "./evidence.js";
+import { archiveNote, archiveStatus, recomputeNote, coingeckoPanel } from "./evidence.js";
 import { outcomeLineHTML, placeholderHashPrefix } from "./outcomes.js";
 import {
   DISCLAIMER,
@@ -1689,6 +1689,7 @@ function recordHtml(rec, address, archived) {
     const note = archiveNote({ storedHash: rec.evidence_hash, current: payload, archived });
     if (note) hashCheck = `<div class="note">${note}</div>`;
     hashCheck += archiveStatus({ storedHash: rec.evidence_hash, current: payload, archived });
+    hashCheck += recomputeNote({ archived, storedScore: typeof rec.fragility_at_open === "number" ? rec.fragility_at_open / 10 : null });
   }
 
   return `<div class="rechead">${rec.kind} record ${drawBadge}</div>
@@ -2134,6 +2135,7 @@ async function renderRoomPage(mint, roomId) {
           : archiveNote({ storedHash: r.evidence_hash, current: payload, archived })
       }</div>
       ${archiveStatus({ storedHash: r.evidence_hash, current: payload, archived })}
+      ${recomputeNote({ archived, storedScore: typeof r.fragility_at_open === "number" ? r.fragility_at_open / 10 : null })}
       <div class="disc-onchain" style="margin-top:18px">${verdict ? verdict.rec.disclaimer : DISCLAIMER}</div>
       <div class="whatnot">
         <strong>What this page does not say</strong>
