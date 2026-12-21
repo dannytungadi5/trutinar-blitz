@@ -132,7 +132,12 @@ details.subs summary{cursor:pointer;font-family:var(--mono);font-size:10px;lette
 .safe{font-size:15px;line-height:1.5;max-width:60ch}
 /* The stamp is rotated, so its corners sit outside its own box: the wrap keeps enough room
    above and below that it cannot land on the line under it. */
-.stampwrap{display:flex;justify-content:center;padding:22px 0 28px;overflow:visible}
+/* The stamp is rotated, so its corners reach outside its own box. The room the wrap reserves has
+   to cover that: at 8 degrees the corner of a 400px wide stamp sits 28px above and below the box,
+   which is more than the 22 and 28 px this used to reserve, so the corner landed in the text above
+   it on a wide results screen and in the first row below on a narrow one. 34 and 36 leave clear
+   space up to a 490px stamp, and the numbers are the geometry, not a nudge. */
+.stampwrap{display:flex;justify-content:center;padding:34px 0 36px;overflow:visible}
 .stamp{line-height:1.02;font-family:var(--display);font-weight:700;font-stretch:condensed;font-size:clamp(44px,7vw,74px);letter-spacing:.1em;padding:12px 30px;border:6px solid currentColor;text-transform:uppercase;transform:rotate(-8deg);animation:slam 320ms cubic-bezier(.2,1.6,.4,1) both}
 .stamp small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.3em;margin-top:6px;opacity:.85;font-weight:400}
 .stamp.rug{color:var(--stamp)}
