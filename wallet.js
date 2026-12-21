@@ -3,7 +3,7 @@
 // a server. Records written so far were signed by the project's own wallets from
 // a script; no third-party visitor has signed through this file yet, and the
 // README says so where it describes what is proven and what is not.
-const PROGRAM = "98zjy28piQGP7cZqgZqoS3s6WaM1xyLwGryGUAbVqzys";
+const PROGRAM = "Bf7XB2MBKSEDGVJhs5P5orAiTQRw2twAPuH3r5Q48Mni";
 // All chain traffic goes through this site's own worker (/api/rpc), which forwards to the public
 // devnet endpoint. Talking to the public endpoint from the browser made a shared IP a single point
 // of failure: on 12 Dec every read from one network came back 429 and the page could not read a

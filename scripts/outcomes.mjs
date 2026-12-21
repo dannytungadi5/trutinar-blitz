@@ -59,7 +59,7 @@ const testKeys = new Set(
 // is.
 const caseMints = new Set((readJson("data/tokens.json", []) || []).map((t) => t.mint).filter(Boolean));
 const census = {
-  program: "98zjy28piQGP7cZqgZqoS3s6WaM1xyLwGryGUAbVqzys",
+  program: "Bf7XB2MBKSEDGVJhs5P5orAiTQRw2twAPuH3r5Q48Mni",
   rpc: "https://api.devnet.solana.com",
   read_at: new Date().toISOString(),
   // room_accounts counts every room account the program holds. Two rooms also have a second,

@@ -25,7 +25,7 @@ export const NETWORK = {
       ? "https://api.devnet.solana.com"
       : location.origin + "/api/rpc",
   explorer: "https://explorer.solana.com",
-  program: "98zjy28piQGP7cZqgZqoS3s6WaM1xyLwGryGUAbVqzys",
+  program: "Bf7XB2MBKSEDGVJhs5P5orAiTQRw2twAPuH3r5Q48Mni",
   label: "devnet",
 };
 

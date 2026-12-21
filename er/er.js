@@ -26,7 +26,7 @@ async function read(url) {
   // The base layer is read live, in this browser. The rollup's public endpoint does not
   // answer a browser read (it sends no CORS headers), so that row states what was observed
   // when the run was made instead of pretending to be live.
-  set("er-owner", "not readable from a browser: the rollup endpoint sends no CORS headers. Read at the time of the run: the rollup served this room as 98zjy28piQGP7cZqgZqoS3s6WaM1xyLwGryGUAbVqzys, this program's account, which is what makes the writes above rollup writes.");
+  set("er-owner", "not readable from a browser: the rollup endpoint sends no CORS headers. Read at the time of the run: the rollup served this room as Bf7XB2MBKSEDGVJhs5P5orAiTQRw2twAPuH3r5Q48Mni, this program's account, which is what makes the writes above rollup writes.");
   const base = await read(BASE).catch(() => null);
   if (!base) { set("base-owner", "could not read the base layer right now"); }
   else {

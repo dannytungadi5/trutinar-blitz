@@ -1,6 +1,6 @@
 {
   "note": "The byte layout this site decodes, and the only copy of it in the repository. decoders.generated.js is generated from this file by scripts/gen-decoders.mjs; a change here changes the decoder, and a decoder that no longer matches an account's size fails the build.",
-  "program": "98zjy28piQGP7cZqgZqoS3s6WaM1xyLwGryGUAbVqzys",
+  "program": "Bf7XB2MBKSEDGVJhs5P5orAiTQRw2twAPuH3r5Q48Mni",
   "room": {
     "size": 518,
     "fields": [

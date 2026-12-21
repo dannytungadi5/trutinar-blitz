@@ -12,8 +12,12 @@ Everything in this repository was built in December 2026, between 10 and 12 Dece
 ## How Solana is used
 
 **The program.** One Anchor program on devnet,
-`98zjy28piQGP7cZqgZqoS3s6WaM1xyLwGryGUAbVqzys`. It is the only thing that can write these
+`Bf7XB2MBKSEDGVJhs5P5orAiTQRw2twAPuH3r5Q48Mni`. It is the only thing that can write these
 records: the accounts are owned by it, and every write goes through one of its instructions.
+
+This build deploys its own program, because it changes the program. The Long Tail submission of 12
+December ran on `98zjy28piQGP7cZqgZqoS3s6WaM1xyLwGryGUAbVqzys`, which is untouched and still serves
+that entry; nothing in this repository upgrades, deploys to, or writes to it.
 
 **The accounts it owns.**
 
@@ -201,7 +205,7 @@ from the chain step by step, including the transaction that failed.
 - `proof/`, `er/`, `room/`, `record/`, `check/`, `how/`, `reader/`, `ledger/`: the pages.
 - `replay/`: one round replayed from the chain, step by step, for a reader with no wallet.
 - `programs/trutinar/`, with `Anchor.toml`, `Cargo.toml` and `Cargo.lock` at the root: the Anchor
-  program source, declaring the devnet program `98zjy28piQGP7cZqgZqoS3s6WaM1xyLwGryGUAbVqzys`. Build
+  program source, declaring the devnet program `Bf7XB2MBKSEDGVJhs5P5orAiTQRw2twAPuH3r5Q48Mni`. Build
   it with `anchor build` (Anchor 0.31.1, Solana 2.1.21; devnet accepts SBPFv3, which needs
   `cargo build-sbf` from Agave 3.0.0 or newer). The source declares the id of the program that runs on
   devnet and its instruction interface matches what that program accepts; byte-for-byte identity with
