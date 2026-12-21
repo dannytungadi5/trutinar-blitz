@@ -804,7 +804,15 @@ function paintWritten(res, isSolo) {
   const head = $("rs-head");
   if (head) head.textContent = isSolo ? "The practice record this round wrote" : "The round you just closed";
   const me = wallet.connectedAddress();
-  setWriteMsg(`${isSolo ? "Practice record written and saved to your track record." : "Record written."} <strong>Your track record lives at <a href="/player/${me}">/player/${me.slice(0, 4)}\u2026${me.slice(-4)}</a></strong>: every seat you have taken, with the vote and the time, in one place you can come back to. It is a public key, not a verified name, and it records what you called, never why.${isSolo ? " This one is labelled practice on chain, so it is not a public record; a public record needs a second seat, and you can <a href=\"/\">play a public round</a> to write one." : ""} <span class="src">(<a href="https://explorer.solana.com/tx/${res.recordSignature}?cluster=devnet" target="_blank" rel="noopener">record_result transaction</a> \u00b7 <a href="https://explorer.solana.com/tx/${res.submitSignature}?cluster=devnet" target="_blank" rel="noopener">submit_verdict transaction</a>)</span>`);
+  // Which layer the round actually ran on. The round reports it; nothing here infers it from the
+  // build, because a room that could not be handed to the rollup still plays, on the base layer,
+  // and a player reading this screen is owed the difference rather than the word "written".
+  const layer = isSolo
+    ? ""
+    : res.onRollup
+      ? " Both rulings and the close ran on MagicBlock's Ephemeral Rollup, and the room was handed back to Solana before this record was written on it."
+      : " This round ran on the Solana base layer, not on the rollup: the room could not be handed over, and nothing on this screen claims it was.";
+  setWriteMsg(`${isSolo ? "Practice record written and saved to your track record." : "Record written."}${layer} <strong>Your track record lives at <a href="/player/${me}">/player/${me.slice(0, 4)}\u2026${me.slice(-4)}</a></strong>: every seat you have taken, with the vote and the time, in one place you can come back to. It is a public key, not a verified name, and it records what you called, never why.${isSolo ? " This one is labelled practice on chain, so it is not a public record; a public record needs a second seat, and you can <a href=\"/\">play a public round</a> to write one." : ""} <span class="src">(<a href="https://explorer.solana.com/tx/${res.recordSignature}?cluster=devnet" target="_blank" rel="noopener">record_result transaction</a> \u00b7 <a href="https://explorer.solana.com/tx/${res.submitSignature}?cluster=devnet" target="_blank" rel="noopener">submit_verdict transaction</a>)</span>`);
   if (btn) { btn.textContent = "written"; btn.classList.add("hidden"); }
 }
 

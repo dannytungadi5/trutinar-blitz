@@ -1275,8 +1275,9 @@ export async function runPublicRound({ mint, roomId, verdict, fragilityAtOpen, e
     if (Date.now() > deadline) throw new Error("no second seat arrived, so the round never started");
     // 400 ms, not 2.5 s: the room's sixty-second window opens inside the second join_room, and the
     // ruling popup cannot appear until this loop notices the second seat. Every second spent here is
-    // a second the player does not get. The worker caches getAccountInfo for 1.5 s, so this does not
-    // multiply upstream reads.
+    // a second the player does not get. Each pass is one getAccountInfo to the public devnet
+    // endpoint; there is no cache in front of it, here or in the worker, so this is a deliberate
+    // trade of a few reads a second for a seat the player actually gets to use.
     await wait(400);
     snap = await roomSnapshot(mint, roomId);
     if (!snap) throw new Error("the room disappeared");
