@@ -938,13 +938,47 @@ export async function delegateRoom({ mint, roomId, onStatus }) {
 /** Close the room on the rollup, hand it back, and write the record on the base layer. */
 async function closeOnRollupThenRecord({ room, me, verdictPda, frag, hash, mint, roomId, say }) {
   const { Connection, PublicKey, SystemProgram } = await web3();
-  const closeSig = await closeWithRetry(async () => ({
-    keys: [
-      { pubkey: room, isSigner: false, isWritable: true },
-      { pubkey: me, isSigner: true, isWritable: false },
-    ],
-    data: await disc("close_room"),
-  }), say, ER_RPC);
+  const conn = new Connection(RPC, "confirmed");
+
+  // Two players' pages reach this step at the same time. Whichever lands first closes, hands the
+  // room back and writes the record; the other one must not report a failure for a round that
+  // worked, so the state of the room decides what is left to do, not the order of the clicks.
+  const before = await conn.getAccountInfo(room);
+  const owner = before ? before.owner.toBase58() : null;
+  if (owner === PROGRAM) {
+    const already = await conn.getAccountInfo(verdictPda).catch(() => null);
+    if (already) {
+      say("this round was already closed and recorded by the other seat, so there is nothing to sign");
+      return { closeSig: null, undelegateSig: null, recSig: null, alreadyWritten: true };
+    }
+    say("the room is already back on the base layer, so only the record is left");
+    const recOnly = await sendIxs([{
+      keys: [
+        { pubkey: room, isSigner: false, isWritable: true },
+        { pubkey: verdictPda, isSigner: false, isWritable: true },
+        { pubkey: me, isSigner: true, isWritable: true },
+        { pubkey: SystemProgram.programId, isSigner: false, isWritable: false },
+      ],
+      data: cat(await disc("record_result"), frag, hash),
+    }]);
+    return { closeSig: null, undelegateSig: null, recSig: recOnly, alreadyWritten: false };
+  }
+
+  let closeSig = null;
+  try {
+    closeSig = await closeWithRetry(async () => ({
+      keys: [
+        { pubkey: room, isSigner: false, isWritable: true },
+        { pubkey: me, isSigner: true, isWritable: false },
+      ],
+      data: await disc("close_room"),
+    }), say, ER_RPC);
+  } catch (e) {
+    // The other seat closed it a moment ago. That is the outcome we wanted.
+    const text = `${(e && e.message) || e} ${(e && e.logs) || ""}`;
+    if (!/RoomNotLive|0x1773|\b6003\b/.test(text)) throw e;
+    say("the other seat already closed this room on the rollup");
+  }
 
   say("sign: commit the room and hand it back to the base layer");
   const undelegateSig = await sendIxs([{
@@ -958,7 +992,6 @@ async function closeOnRollupThenRecord({ room, me, verdictPda, frag, hash, mint,
   }], undefined, ER_RPC);
 
   say("waiting for the room to come back to the base layer");
-  const conn = new Connection(RPC, "confirmed");
   let back = false;
   for (let i = 0; i < 40; i++) {
     const info = await conn.getAccountInfo(room);
