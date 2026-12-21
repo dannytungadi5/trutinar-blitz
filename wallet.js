@@ -19,7 +19,7 @@ const ER_RPC = (typeof location !== "undefined" ? location.origin : "") + "/api/
 // alternates for the same reason; these are the same kind of endpoint and the same devnet. Only the
 // base endpoint falls back: the rollup has one address and a base endpoint cannot stand in for it.
 const RPC_ALTERNATES = ["https://api-t.devnet.solana.com", "https://solana-devnet.rpc.thirdweb.com/devnet"];
-async function rpcFetch(input, init) {
+export async function rpcFetch(input, init) {
   const url = typeof input === "string" ? input : input && input.url ? input.url : String(input);
   const tries = /devnet[.]solana[.]com/.test(url)
     ? [url, ...RPC_ALTERNATES.map((base) => url.replace(/^https:[/][/][^/]+/, base))]
@@ -28,7 +28,12 @@ async function rpcFetch(input, init) {
   for (const target of tries) {
     try {
       const res = await fetch(target, init);
-      if (res.status === 429 || res.status === 403 || res.status === 502 || res.status === 503) {
+      // 401 belongs in this list because that is the status this endpoint actually answered on
+      // 21 December, twice, and it cost a round: the public devnet RPC refuses a client with 401
+      // (not only with 429) when it decides to throttle it, and a 401 that is not retried is a
+      // transaction that never leaves the browser. 408, 500 and 504 are the same class of "the
+      // endpoint did not do its job", and all of them are retried on the alternate endpoints.
+      if ([401, 403, 408, 429, 500, 502, 503, 504].includes(res.status)) {
         last = new Error(`the devnet endpoint answered ${res.status}`);
         continue;
       }
