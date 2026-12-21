@@ -421,7 +421,21 @@ pub mod trutinar {
             let payer = ctx.accounts.payer.key();
             require!(holds_room(&data, &payer), TrutinarError::Unauthorized);
             let state = data[OFF_STATE];
-            require!(state == STATE_LIVE || state == STATE_CLOSING, TrutinarError::RoomNotLive);
+            // A room may also be handed to the rollup while it is still open, by its own host,
+            // once the host holds a seat. That is the order the product plays: the hand-off
+            // happens before anyone takes the second seat, so the sixty-second window opens on
+            // the rollup inside that second join instead of on the base layer beforehand, where
+            // a wallet approval could eat it. Nothing is loosened for anyone else: holds_room
+            // above already limits this instruction to the host or a seated player, and the open
+            // case is the host's alone. An empty room is still refused, because a room with no
+            // seat has nothing to hand over.
+            let open_by_host = state == STATE_OPEN
+                && &key_at(&data, OFF_HOST) == &payer
+                && room_seats_taken(&data) > 0;
+            require!(
+                state == STATE_LIVE || state == STATE_CLOSING || open_by_host,
+                TrutinarError::RoomNotLive
+            );
         }
 
         let lamports = Rent::get()?.minimum_balance(data_len);
@@ -887,6 +901,19 @@ fn key_at(data: &[u8], at: usize) -> Pubkey {
 }
 
 /// Is this wallet the room's host, or holding a seat in it?
+/// How many seats in the raw room bytes hold a player. Read from the bytes rather than from a
+/// deserialized Room because prepare_delegate_room works on the account data directly.
+fn room_seats_taken(data: &[u8]) -> u32 {
+    let mut n = 0;
+    for i in 0..MAX_SEATS {
+        let at = OFF_SEATS + i * Seat::LEN;
+        if key_at(data, at) != Pubkey::default() {
+            n += 1;
+        }
+    }
+    n
+}
+
 fn holds_room(data: &[u8], who: &Pubkey) -> bool {
     if &key_at(data, OFF_HOST) == who {
         return true;

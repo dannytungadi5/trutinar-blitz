@@ -14,6 +14,10 @@ const RPC = "https://api.devnet.solana.com";
 // The rollup is reached through the same worker, because the public rollup endpoint sends no CORS
 // headers and a page cannot call it directly. Same route shape, different upstream.
 const ER_RPC = (typeof location !== "undefined" ? location.origin : "") + "/api/er";
+// How long the second seat waits for the host's hand-off before joining on the base layer. The
+// host signs it right after opening the room, so this is a grace period for a slow approval, not
+// a race between the two wallets.
+const HOST_DELEGATE_WAIT_MS = 25000;
 // MagicBlock's delegation program, the magic program that schedules commits, and the devnet rollup
 // this build delegates to. The validator is required: a delegation that names none is accepted by
 // devnet and then every rollup transaction fails, which is how this build first lost an hour.
@@ -1085,9 +1089,17 @@ async function closeThenRecord(room, me, verdictPda, frag, hash, say) {
  */
 export async function roomSnapshot(mint, roomId) {
   const { Connection, PublicKey } = await web3();
-  const c = new Connection(RPC, "confirmed");
   const { room } = await pdas(mint, roomId);
-  const info = await c.getAccountInfo(room);
+  // Follow the owner. While the delegation program owns the room the base-layer account is not the
+  // room: it is the zeroed shell left behind by the hand-off, and the live copy is on the rollup.
+  // Reading the base account of a delegated room is what made every rollup write fail with 0xbba.
+  const owner = await roomOwnerOnBase(mint, roomId);
+  const c = new Connection(owner === DELEGATION_PROGRAM ? ER_RPC : RPC, "confirmed");
+  let info = await c.getAccountInfo(room);
+  if (!info && owner === DELEGATION_PROGRAM) {
+    // The rollup can take a moment to hold the clone after the hand-off.
+    for (let i = 0; i < 6 && !info; i++) { await wait(500); info = await c.getAccountInfo(room); }
+  }
   if (!info) return null;
   const b = info.data.subarray(8);
   const dv = new DataView(b.buffer, b.byteOffset, b.byteLength);
@@ -1168,9 +1180,26 @@ export async function runPublicRound({ mint, roomId, verdict, fragilityAtOpen, e
     mark("open: create_room + join_room confirmed");
   } else if (!snap.seats.some((x) => x.player === me.toBase58())) {
     if (snap.state !== 0) throw new Error("this round already started, so the second seat is closed");
-    say("sign: take the second seat");
-    mark("seat: sending join_room");
-    await sendIxs([seatIx], mark);
+    // The host hands the room to the rollup before this seat exists, because the sixty-second
+    // window starts inside this very join_room. Only the host delegates: two wallets racing the
+    // same hand-off bought nothing but a second signature prompt. This seat waits for it, and if
+    // it never lands it joins on the base layer and the round runs there, as it does today.
+    if ((await roomOwnerOnBase(mint, roomId)) !== DELEGATION_PROGRAM) {
+      mark("seat: waiting for the host to hand the room to the rollup");
+      const until = Date.now() + HOST_DELEGATE_WAIT_MS;
+      while (Date.now() < until) {
+        if (signal && signal.aborted) break;
+        if ((await roomOwnerOnBase(mint, roomId)) === DELEGATION_PROGRAM) break;
+        await wait(700);
+      }
+      if ((await roomOwnerOnBase(mint, roomId)) !== DELEGATION_PROGRAM) {
+        say("the host has not handed the room to the rollup, so this seat joins on the base layer and the round runs there");
+      }
+    }
+    const onRollupNow = (await roomOwnerOnBase(mint, roomId)) === DELEGATION_PROGRAM;
+    say(onRollupNow ? "sign: take the second seat on the rollup" : "sign: take the second seat");
+    mark(onRollupNow ? "seat: sending join_room to the rollup" : "seat: sending join_room");
+    await sendIxs([seatIx], mark, onRollupNow ? ER_RPC : RPC);
     mark("seat: join_room confirmed");
   }
 
@@ -1219,6 +1248,20 @@ export async function runPublicRound({ mint, roomId, verdict, fragilityAtOpen, e
     }
   }
 
+  // The host hands the room to the rollup here, before a second seat exists and therefore before
+  // the sixty-second window opens. Signed after the window opened, this transaction was the thing
+  // a slow wallet approval spent the round on: the clock was already running while the delegation
+  // confirmed. Failure is not fatal: the round then runs on the base layer, and the result says so.
+  if (openedHere) {
+    try {
+      await delegateRoom({ mint, roomId, onStatus: say });
+      mark("delegate: the room belongs to the rollup before any second seat");
+    } catch (e) {
+      const owner = await roomOwnerOnBase(mint, roomId);
+      if (owner !== DELEGATION_PROGRAM) say(`the room stayed on the base layer: ${(e && e.message) || e}`);
+    }
+  }
+
   // Wait for the room to be full, or for someone else to start it.
   // The room belongs to the hour, so the honest deadline is the end of that hour: a
   // second player arriving at any point in it can still fill the seat.
@@ -1242,7 +1285,8 @@ export async function runPublicRound({ mint, roomId, verdict, fragilityAtOpen, e
       say("sign: start the clock");
       // Both seats may press this at once. If the other one won, the room is already
       // started and that is the outcome we wanted, so it is not an error.
-      try { await sendIxs([startIx]); } catch (e) {
+      const startRpc = (await roomOwnerOnBase(mint, roomId)) === DELEGATION_PROGRAM ? ER_RPC : RPC;
+      try { await sendIxs([startIx], undefined, startRpc); } catch (e) {
         const after = await roomSnapshot(mint, roomId);
         if (!after || after.state < 1) {
           // A room belongs to its hour: start_room is refused with RoomNotOpen (6009 / 0x1779)
@@ -1269,16 +1313,9 @@ export async function runPublicRound({ mint, roomId, verdict, fragilityAtOpen, e
   // Both players' pages reach this point, so both route the same way: if the room is (or becomes)
   // delegated, the ruling and the close happen on the rollup and the record is written on the base
   // layer after it comes back. A room that could not be delegated still runs, on the base layer.
+  // The hand-off has already happened, by the host, before the clock started. Nothing is signed
+  // here: this only reads which layer owns the room, and the vote and the close follow it.
   let delegated = (await roomOwnerOnBase(mint, roomId)) === DELEGATION_PROGRAM;
-  if (!delegated && (await roomOwnerOnBase(mint, roomId)) === PROGRAM) {
-    try {
-      await delegateRoom({ mint, roomId, onStatus: say });
-      delegated = true;
-    } catch (e) {
-      delegated = (await roomOwnerOnBase(mint, roomId)) === DELEGATION_PROGRAM;
-      if (!delegated) say(`the room stayed on the base layer: ${(e && e.message) || e}`);
-    }
-  }
 
   say("sign: your ruling");
   const v = verdict === "rug" ? 1 : 2;

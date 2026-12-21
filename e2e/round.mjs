@@ -81,27 +81,18 @@ async function owner(conn, key) {
     await send(base, [ix([K(who.publicKey, true, true), K(p, false, true), K(SystemProgram.programId)], disc("init_player"))], [who], "init_player");
   }
 
-  // 2. open the room, seat both, start the clock
+  // 2. open the room and seat the host only. The second seat is not taken yet, because the
+  // sixty-second window opens inside that very join_room.
   await send(base, [ix([
     K(host.publicKey, true, true), K(roomPda, false, true), K(SystemProgram.programId),
   ], cat(disc("create_room"), u64(roomId), MINT.toBuffer(), u8(2), u8(0), u16(fragility), evidenceHash))], [host], "create_room");
+  await send(base, [ix([K(host.publicKey, true, true), K(roomPda, false, true)], cat(disc("join_room"), u8(0)))], [host], "join_room host");
 
-  for (const who of [host, second]) {
-    await send(base, [ix([K(who.publicKey, true, true), K(roomPda, false, true)], cat(disc("join_room"), u8(0)))], [who], `join_room ${who.publicKey.toBase58().slice(0, 6)}`);
-  }
-  try {
-    await send(base, [ix([K(roomPda, false, true), K(host.publicKey, true, false)], disc("start_room"))], [host], "start_room");
-  } catch (e) {
-    // a full room starts its own clock in join_room
-    if (!/RoomNotOpen|0x1779/.test(String(e.message))) throw e;
-    log("  start_room: the room was already live (full room starts itself)");
-  }
-
-  // 3. hand the room to the rollup: buffer, owner move, delegation CPI
-  // The three delegation steps go in ONE transaction. Split across three, the room
-  // sits zeroed between the buffer copy and the delegation CPI, and the rollup can
-  // clone that zeroed state, after which every write to the room fails its
-  // discriminator check.
+  // 3. hand the room to the rollup BEFORE the second seat exists. Signed after the clock started,
+  // this was the transaction a slow wallet approval spent the round on.
+  // The three delegation steps go in ONE transaction. Split across three, the room sits zeroed
+  // between the buffer copy and the delegation CPI, the rollup can clone that zeroed state, and
+  // every write to the room then fails its discriminator check.
   await send(base, [
     ix([K(host.publicKey, true, true), K(roomPda, false, true), K(bufferPda, false, true), K(SystemProgram.programId)],
       cat(disc("prepare_delegate_room"), MINT.toBuffer(), u64(roomId))),
@@ -110,7 +101,7 @@ async function owner(conn, key) {
     ix([K(host.publicKey, true, true), K(roomPda, false, true), K(bufferPda, false, true), K(delRecord, false, true),
       K(delMeta, false, true), K(DLP), K(PROGRAM), K(SystemProgram.programId)],
       cat(disc("delegate_room"), MINT.toBuffer(), u64(roomId), u32(0), new PublicKey("MAS1Dt9qreoRMQ14YQuhg8UTZMMzDdKhmkZMECCzk57").toBuffer())),
-  ], [host], "delegate_room (base, one transaction)");
+  ], [host], "delegate_room (base, one transaction, before the clock)");
   log(`  room owner after delegate: ${await owner(base, roomPda)}`);
   log(`  delegation program is ${DLP.toBase58()}`);
   for (let i = 0; i < 30; i++) {
@@ -119,6 +110,11 @@ async function owner(conn, key) {
     await new Promise((r) => setTimeout(r, 2000));
     if (i === 29) log("  the rollup still does not serve the room after 60s");
   }
+
+  // 3b. the second seat joins on the rollup: that join fills the room and starts the clock there
+  await send(er, [ix([K(second.publicKey, true, true), K(roomPda, false, true)], cat(disc("join_room"), u8(0)))], [second], "join_room second (rollup, starts the clock)");
+  const afterJoin = await er.getAccountInfo(roomPda);
+  if (!afterJoin) throw new Error("the rollup does not serve the room after the second join");
 
   // 4. vote on the rollup
   for (const [who, vote, tag] of [[host, 1, 0], [second, 2, 1]]) {
