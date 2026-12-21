@@ -41,52 +41,58 @@
     <thead><tr><th>When (UTC)</th><th>What happened</th><th>The transaction</th></tr></thead>
     <tbody>
       <tr>
-        <td class="when">03:52:49</td>
-        <td class="what"><strong>The room opened and the host took the first seat</strong>, in one transaction: <span class="mono">create_room</span> then <span class="mono">join_room</span>. This is on the base layer, Solana devnet.</td>
-        <td class="tx"><a class="mono" href="https://explorer.solana.com/tx/3e4x5vpFCMymupSi8h6yAfWUZtQbM9ksWYj1zQ3ojJyy9aBnmGyXaTfJ1rZ73uneTaXUTXAuiuJiFAcQSYGSwp8q?cluster=devnet" target="_blank" rel="noopener">3e4x5vpFCMym...</a></td>
+        <td class="when">18:00:30</td>
+        <td class="what">The room is created and the first seat is taken, in one transaction: <span class="mono">create_room</span> and <span class="mono">join_room</span> on the base layer.</td>
+        <td class="tx"><a class="mono" href="https://explorer.solana.com/tx/5se4Hhexk6MBNcnd8pP9dq9feK43Rea3yeErLFQfJfJVhCec13Stq9bNkui4XJPyAAD7BRadPnvXQoRgTgmhB4Fe?cluster=devnet" target="_blank" rel="noopener">5se4Hhexk...</a></td>
       </tr>
       <tr>
-        <td class="when">03:52:50</td>
-        <td class="what"><strong>The host's seat landed.</strong> One seat of two, the room still open, no clock running.</td>
-        <td class="tx"><a class="mono" href="https://explorer.solana.com/tx/3zNtiYJJoWzig3nbmjkUhuKQoEYKfyiG9Xi6xW5o2ciytDofyu92ebqh7DU5VcCLiTfLmynyVqLXQ1rPYHty7D3K?cluster=devnet" target="_blank" rel="noopener">3zNtiYJJoWzi...</a></td>
+        <td class="when">18:00:32</td>
+        <td class="what">The case is drawn and committed: <span class="mono">draw_case</span> on the base layer.</td>
+        <td class="tx"><a class="mono" href="https://explorer.solana.com/tx/5eZzz5WHNkcYGsu8eDvKw19jwDXrhcNh2gPXJCxFyDmWLSSVmwH9w1GFuKF1fzw46rntGb2UxKanaBSN3nbT9Wxe?cluster=devnet" target="_blank" rel="noopener">5eZzz5WHN...</a></td>
       </tr>
       <tr>
-        <td class="when">03:52:51</td>
-        <td class="what"><strong>The room was handed to the rollup, in one transaction and while it was still open.</strong> <span class="mono">prepare_delegate_room</span>, <span class="mono">assign_delegate_room</span> and <span class="mono">delegate_room</span> together, naming the validator. No clock was running, so no wallet approval could eat the window.</td>
-        <td class="tx"><a class="mono" href="https://explorer.solana.com/tx/5qAnK2DQ9irK7ZHy9ZYv826vW5WBPCAdeqWfWtWgtkKTRRSW17ByhoFHmqdQW9sZhjbcC2A2fbPFcU9KPKWq8ePR?cluster=devnet" target="_blank" rel="noopener">5qAnK2DQ9irK...</a></td>
+        <td class="when">18:00:33</td>
+        <td class="what">The room is handed to the rollup, all three steps in one transaction: <span class="mono">prepare_delegate_room</span>, <span class="mono">assign_delegate_room</span>, <span class="mono">delegate_room</span>.</td>
+        <td class="tx"><a class="mono" href="https://explorer.solana.com/tx/5MQKCKJT319Rt73DH2oqec79sKxqQbbFzbvMWXNE1ebhcgxaATeSqWVb8BEeVXwuV58neSEPkW4Hy55t7ysT4ic1?cluster=devnet" target="_blank" rel="noopener">5MQKCKJT3...</a></td>
       </tr>
       <tr>
-        <td class="when">03:52:53</td>
-        <td class="what"><strong>The second seat joined on the rollup, and that join opened the sixty-second window there.</strong> A full room goes live on its own: the program sets <span class="mono">window_end</span> when the last seat is taken. This transaction exists only on the rollup, so it is plain text: no public explorer indexes rollup transactions, and <span class="mono">getTransaction</span> returns it on <span class="mono">devnet.magicblock.app</span> and null on devnet.</td>
-        <td class="tx"><span class="mono">31m458r34XDHifyc1Vv1AWMRqFpRFQw5rY9Z1rj2te2SW1p758TpGicxS5CPTErWoXaMv2gpda4u4UfcEsbDhoZM</span></td>
+        <td class="when">18:00:37</td>
+        <td class="what">The second seat joins <em>on the rollup</em>: <span class="mono">join_room</span>. This is the transaction that opens the sixty second window, 18:00:37 to 18:01:37.</td>
+        <td class="tx"><a class="mono" href="https://explorer.solana.com/tx/4UeB6EkimdrhwUbgcjrVybaBkvJrzZXrwhpTWNRi5wqnu9uRZqvEWWuK2g9yg3FeJLLW9j5ggWhWLfkwWZrcd5xH?cluster=devnet" target="_blank" rel="noopener">4UeB6Ekim...</a></td>
       </tr>
       <tr>
-        <td class="when">03:52:54</td>
-        <td class="what"><strong>Seat 1 ruled rug</strong>, on the rollup. One vote byte and the time it was cast; the account stores no reason and no page explains a vote on the player's behalf.</td>
-        <td class="tx"><span class="mono">2Cptyqj16GqK8KS3m3y6b7uusq5DuDsT1WwUoNBpDgx268MvMzbGEjaenNVov24s5iakkJ8ffEd7vnobgn9wbHng</span></td>
+        <td class="when">18:00:39</td>
+        <td class="what">A ruling is submitted on the rollup: <span class="mono">submit_verdict</span>.</td>
+        <td class="tx"><a class="mono" href="https://explorer.solana.com/tx/3c22krjC1dU8xRApWnaXnTTCNsTT7ch3UqxY4UMfqWu2VrZiz1pEKdXhCKtCcsfg1nGi6dcWZW3CUhiJgC6rCThk?cluster=devnet" target="_blank" rel="noopener">3c22krjC1...</a></td>
       </tr>
       <tr>
-        <td class="when">03:52:55</td>
-        <td class="what"><strong>Seat 2 ruled real</strong>, a second later, on the rollup. The two seats disagreed, which is what a split looks like on chain.</td>
-        <td class="tx"><span class="mono">49o1DC4kpodn5dM1T5zAkvkKruCB63xmLVBBnyN7oz9NruHfAW5smAgCD3jUJQMSqMTRSHtCqNu8LtrmDfwLKA7i</span></td>
+        <td class="when">18:00:39</td>
+        <td class="what">The other ruling is submitted on the rollup: <span class="mono">submit_verdict</span>.</td>
+        <td class="tx"><a class="mono" href="https://explorer.solana.com/tx/42gRJHAzuCmoDNawkwp5VhPKtZVUeHay2s3btiN3KHZJ2ioZDuuo9ngMpJ5hcjwqtnmQ1MYNJ6MLXagKzghvBows?cluster=devnet" target="_blank" rel="noopener">42gRJHAzu...</a></td>
       </tr>
       <tr>
-        <td class="when">03:54:00</td>
-        <td class="what"><strong>The window closed on the rollup</strong>, one second past the sixty plus the program's grace.</td>
-        <td class="tx"><span class="mono">5ZD4rm9KGf9SfaBqsKCL7UUV7DHAkLaKVK9zAWy8qgnbHV2odHNtiZZ8usRUcV347XSjA6bJDcXYNFgf8qvB4xjK</span></td>
+        <td class="when">18:01:45</td>
+        <td class="what">The window has closed and the room is closed on the rollup: <span class="mono">close_room</span>.</td>
+        <td class="tx"><a class="mono" href="https://explorer.solana.com/tx/4ma4X51PqHHZoKqQRSNgLQMEiPnjFeRsEJ46mZ6jSmfQTh4dcm8o9hJ4MH6c4r1KXdA3Eq6dyRy2ra5TLEjadnEQ?cluster=devnet" target="_blank" rel="noopener">4ma4X51Pq...</a></td>
       </tr>
       <tr>
-        <td class="when">03:54:01</td>
-        <td class="what"><strong>The room was handed back.</strong> <span class="mono">undelegate_room</span> on the rollup, then the delegation program calls this program's callback on the base layer, which returns the room with the votes and the close the rollup wrote.</td>
-        <td class="tx"><span class="mono">5WjJKfnBc5c54ad1CKeXEy7YD2CJhRKmWXwYSSfxKDcKd4jxveMi2SEHzpDpXR2aoPmX1zF7J5qzF6tMdUTp1xBL</span></td>
+        <td class="when">18:01:46</td>
+        <td class="what"><strong>The other seat's close is refused, and this is the interesting one.</strong> Both seats press the same close when the window ends and only one can close the room. This <span class="mono">close_room</span> arrived after the room was already closed, the program refused it with custom error <strong>3007</strong>, and it stays in the history: the refusal is the rule working, not a fault.</td>
+        <td class="tx"><a class="mono" href="https://explorer.solana.com/tx/61UgdVkogUaM5GPoFVE8FSAsutmETbGmoPY6uamKZNAnNVD94DcPKJYPwrFudsUefaMj8MCwH92qqeEkA9eV7ex7?cluster=devnet" target="_blank" rel="noopener">61UgdVkog...</a></td>
       </tr>
       <tr>
-        <td class="when">03:54:04</td>
-        <td class="what"><strong>The record was written on devnet</strong>, from the state the rollup left: <span class="mono">record_result</span> on the base layer. This is the transaction the record page reads.</td>
-        <td class="tx"><a class="mono" href="https://explorer.solana.com/tx/5Tp3fXkvGjU5TZDVRGovTuWEmCai7Rg9pTnMwCaRh6v1qttghPG9arF944jhpnSFR9Bzm6HhJendQAdQXJdV7vYc?cluster=devnet" target="_blank" rel="noopener">KLzo6MCzHbop...</a></td>
+        <td class="when">18:01:46</td>
+        <td class="what">The room is handed back: <span class="mono">undelegate_room</span> on the rollup.</td>
+        <td class="tx"><a class="mono" href="https://explorer.solana.com/tx/5E1xmUJmpjktG9d8H5WTVuZqwLY1XrQv7HoWoqPm3eqebCNkbBrUmYxqqa8NcudzuvSnjHR2e7HbahD1jMPf74ep?cluster=devnet" target="_blank" rel="noopener">5E1xmUJmp...</a></td>
+      </tr>
+      <tr>
+        <td class="when">18:01:49</td>
+        <td class="what">The record is written on the base layer, from the state the rollup left: <span class="mono">record_result</span>. This is the transaction the record page reads.</td>
+        <td class="tx"><a class="mono" href="https://explorer.solana.com/tx/5Tp3fXkvGjU5TZDVRGovTuWEmCai7Rg9pTnMwCaRh6v1qttghPG9arF944jhpnSFR9Bzm6HhJendQAdQXJdV7vYc?cluster=devnet" target="_blank" rel="noopener">5Tp3fXkvG...</a></td>
       </tr>
     </tbody>
   </table>
+  <p class="rpnote">Six transactions in this room's history are listed by the cluster but cannot be fetched back from either endpoint: the rollup does not serve <span class="mono">43iBo5yv…</span>, <span class="mono">3iwREGMP…</span>, <span class="mono">5uXNLyVR…</span>, <span class="mono">2EGt5Krk…</span> and <span class="mono">4SwLXUmN…</span>, and the base layer does not serve <span class="mono">3Vnnyy1q…</span>, the delegation callback that returns the room. They are named here rather than described, because a description would be a claim about a transaction nobody can open. One transaction at 17:51:30 also touched the room before it was opened and is not part of this round.</p>
 
   <h2>What the accounts hold now</h2>
   <p class="rp-lead">Read from devnet when this page loads, not typed in. Each row names the byte range it comes from.</p>
