@@ -434,7 +434,7 @@ async function sendIxs(instructions, trace, rpc = RPC) {
   try {
     return await settleSignature({
       sig,
-      confirm: () => c.confirmTransaction({ signature: sig, blockhash, lastValidBlockHeight }, "confirmed"),
+      confirm: () => confirmByStatus(c, sig),
       poll: () => landedOrNot(c, sig),
       trace,
     });
@@ -448,6 +448,35 @@ async function sendIxs(instructions, trace, rpc = RPC) {
 
 /** How long this page waits for a confirmation before it stops waiting and says so. */
 export const CONFIRM_WAIT_MS = 45_000;
+
+/**
+ * Confirm one signature by asking the cluster for its status, not by subscribing to it.
+ *
+ * confirmTransaction opens a websocket subscription and waits on it. From a browser that cannot
+ * hold that socket open it does not fail fast: it sat for 37 seconds per transaction on 21 Dec,
+ * which is longer than the sixty-second window the round runs in, and three of those in a row is a
+ * round nobody can finish. getSignatureStatus answers the same question over plain HTTP, returns
+ * the same {value:{err}} shape settleSignature reads, and does it in about a second.
+ *
+ * The answer is not trusted more than the subscription's: a status with no confirmationStatus yet
+ * is not an answer, an absent err is not a clean one, and a status that carries an error is thrown
+ * as the chain error it is. What it cannot do is hang on a socket that is not there.
+ */
+async function confirmByStatus(c, sig, waitMs = 30_000) {
+  const until = Date.now() + waitMs;
+  let last = null;
+  while (Date.now() < until) {
+    let res = null;
+    try { res = await c.getSignatureStatus(sig, { searchTransactionHistory: true }); } catch (e) { last = e; res = null; }
+    const v = res && res.value;
+    if (v && (v.confirmationStatus === "confirmed" || v.confirmationStatus === "finalized")) {
+      if (v.err === null) return { value: { err: null } };
+      if (v.err !== undefined) return { value: { err: v.err } };
+    }
+    await wait(700);
+  }
+  throw last || new Error("the cluster did not report this signature inside 30 seconds");
+}
 
 /**
  * The two stages after a signature exists: wait for confirmation, then poll. It returns the
@@ -658,7 +687,7 @@ export async function mintAsset({ room, record, onStatus }) {
   try {
     await settleSignature({
       sig,
-      confirm: () => c.confirmTransaction({ signature: sig, blockhash, lastValidBlockHeight }, "confirmed"),
+      confirm: () => confirmByStatus(c, sig),
       poll: () => landedOrNot(c, sig),
     });
   } catch (e) {
