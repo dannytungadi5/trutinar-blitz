@@ -32,7 +32,7 @@
         <li>
           <span class="hicon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5v7M8 6v12M12 8.5v7M16 6v12M20 8.5v7"/></svg></span>
           <span class="hlab">Five facts</span>
-          <span class="hval">authority, holders, pool, sell pressure, price</span>
+          <span class="hval">mint authority, holder concentration, pool age &amp; liquidity, sell pressure, price &amp; volume</span>
         </li>
         <li>
           <span class="hicon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 16.2c3.3 0 3.7-8.6 6.5-8.6 2.3 0 1 5.7 3.1 5.7 1.7 0 2.2-2.7 3.9-2.7 1 0 1.6.5 3 .5"/><path d="M3.5 20h17"/></svg></span>
@@ -298,7 +298,7 @@
         <div class="exhibit">
           <div class="inkstrip"><span>Account under read</span><span id="check-clock">devnet</span></div>
           <label class="eyebrow" for="check-input" style="display:block;margin-top:16px">Account address</label>
-          <input id="check-input" class="mono input" spellcheck="false" placeholder="paste a room or verdict account" value="89YFsCb4t1Q6NyXBGryN5bjMBnRKMomqJfpsUy5ZFkR9">
+          <input id="check-input" class="mono input" spellcheck="false" placeholder="paste a room or verdict account" value="EN3huywrTwysDhunGjVPvEKYy2zFQb3uatUGxxidSyxU">
           <div class="rowbtns">
             <button class="btn smallbtn" id="btn-check" style="background:var(--ink);color:var(--paper);box-shadow:0 6px 0 #000">Read from devnet</button>
             <span class="note" id="check-status" style="margin:0">the field starts with a verdict account this program wrote on 10 Dec 2026</span>
@@ -516,7 +516,7 @@
     </div>
     <div class="howclaim">
       <strong>How to weigh the five facts</strong>
-      <p>Read them in this order. <b>Exit depth</b> first: how much value a holder can take out before the price falls 30 percent, because that is what a rush for the door costs. Then <b>holder concentration</b>: the share the top ten wallets hold, with pools and burn addresses taken out. Then <b>mint authority</b>: a live authority can print more, a revoked one cannot. Then <b>one-hour flow</b>: sells against buys over the hour, which is context and not the score. The fragility number is a reading of the exit side, not a verdict. <b>Your Rug or Real call is what gets written</b> to the record; the score is never recorded as a judgement, and no screen here treats it as one.</p>
+      <p>Read them in this order, and they are the same five the card shows, in the card's order. <b>Mint authority</b> first: a live authority can print more, a revoked one cannot. Then <b>holder concentration</b>: the share the top ten wallets hold, with pools and burn addresses taken out. Then <b>pool age &amp; liquidity</b>: how much value a holder can take out before the price falls 30 percent, which is what a rush for the door costs. Then <b>sell pressure</b>: sells against buys over the hour, which is context and not the score. Then <b>price &amp; volume</b>: the last price and the 24 hour volume. The fragility number is not a sixth fact: it is a reading of four inputs behind those cards, the exit side of the pool, the concentration, the authority and the one-hour flow, and it is not a verdict. <b>Your Rug or Real call is what gets written</b> to the record; the score is never recorded as a judgement, and no screen here treats it as one.</p>
     </div>
     <div class="howgrid">
       <section class="howcard">

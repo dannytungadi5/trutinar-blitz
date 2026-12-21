@@ -286,9 +286,10 @@ function paintSnapshotLine() {
   const stamps = state.tokens.map((t) => t && t.fetched_at).filter(Boolean).map((x) => new Date(x)).filter((d) => !isNaN(d));
   if (!stamps.length) { el.textContent = "The five facts behind each case are read from public sources; this build does not carry a timestamp for them."; return; }
   const newest = new Date(Math.max(...stamps.map((d) => d.getTime())));
-  const days = Math.floor((Date.now() - newest.getTime()) / 86400000);
+  const minutes = Math.floor((Date.now() - newest.getTime()) / 60000);
+  const ageText = minutes < 60 ? `${minutes} minute${minutes === 1 ? "" : "s"} old` : `${Math.floor(minutes / 60)} hours ${minutes % 60} minutes old`;
   const iso = newest.toISOString().slice(0, 16).replace("T", " ");
-  el.innerHTML = `<strong>Snapshot: ${iso} UTC</strong>, ${days === 0 ? "taken today" : `${days} day${days === 1 ? "" : "s"} old`}. Every fragility score on this page is computed from that snapshot, and a card whose data is older than this build's freshness rule says so on the card. A record stores the hash of the inputs it scored, so a record is checkable against the snapshot it was written from whatever today's numbers are.`;
+  el.innerHTML = `<strong>Snapshot: ${iso} UTC</strong>, ${ageText}. Every fragility score on this page is computed from that snapshot, and a card whose data is older than this build's freshness rule says so on the card. A record stores the hash of the inputs it scored, so a record is checkable against the snapshot it was written from whatever today's numbers are.`;
 }
 
 function paintRoundLine() {
