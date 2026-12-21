@@ -1041,7 +1041,10 @@ export async function delegateRoom({ mint, roomId, onStatus }) {
       keys: [
         { pubkey: payer, isSigner: true, isWritable: true },
         { pubkey: room, isSigner: false, isWritable: true },
-        { pubkey: new PublicKey(DELEGATION_PROGRAM), isSigner: false, isWritable: false },
+        // Writable: the delegation program writes the record through this account, and a
+        // read-only pass is refused with 0x7d0 (ConstraintMut on delegation_record). Proven on
+        // devnet on 22 Dec: the same three instructions failed read-only and landed writable.
+        { pubkey: new PublicKey(DELEGATION_PROGRAM), isSigner: false, isWritable: true },
         { pubkey: SystemProgram.programId, isSigner: false, isWritable: false },
       ],
       data: cat(await disc("assign_delegate_room"), mintBuf, idBuf),
@@ -1053,7 +1056,10 @@ export async function delegateRoom({ mint, roomId, onStatus }) {
         { pubkey: buffer, isSigner: false, isWritable: true },
         { pubkey: delegationRecord, isSigner: false, isWritable: true },
         { pubkey: delegationMetadata, isSigner: false, isWritable: true },
-        { pubkey: new PublicKey(DELEGATION_PROGRAM), isSigner: false, isWritable: false },
+        // Writable: the delegation program writes the record through this account, and a
+        // read-only pass is refused with 0x7d0 (ConstraintMut on delegation_record). Proven on
+        // devnet on 22 Dec: the same three instructions failed read-only and landed writable.
+        { pubkey: new PublicKey(DELEGATION_PROGRAM), isSigner: false, isWritable: true },
         { pubkey: programId, isSigner: false, isWritable: false },
         { pubkey: SystemProgram.programId, isSigner: false, isWritable: false },
       ],
