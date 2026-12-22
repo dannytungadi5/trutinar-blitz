@@ -887,7 +887,7 @@ function paintWaiting({ seats, cap, roomId }) {
   }
   if (waitPainted === seats && waitTimer) return;
   waitPainted = seats;
-  el.innerHTML = `<strong>You hold seat ${seats} of ${cap} in the ${hourLabel(roomId)} public round.</strong> Your seat is on chain; nothing is being signed right now and nothing is written until a second player takes the other seat. A public round needs two people, and nobody takes that seat for you. Waiting is optional: a solo practice record writes now, and the chain marks it <strong>practice</strong>. The clock starts the moment a second player arrives, and the ruling window is sixty seconds from then. The next public round opens at ${hourLabel(Number(roomId) + 1)} your local time, in <span id="h-waitclock">${clockToNextHour()}</span>. If you would rather watch a real two-person round before you play one, <a href="/replay/">the replay page walks through one</a>. You can check the seat yourself: <a class="mono" href="/room/${state.tokens[state.index].mint}/${roomId}/">room ${roomId} on devnet</a> <a href="#" id="h-solo-now">Write a solo practice record now</a> \u00b7 <a href="#" id="h-leave">Leave this round</a>`;
+  el.innerHTML = `<strong>You hold seat ${seats} of ${cap} in the ${hourLabel(roomId)} public round.</strong> The seat is held for the hour and cannot be given back early; nothing is being signed right now and nothing is written until a second player takes the other seat. A public round needs two people, and nobody takes that seat for you. Waiting is optional: a solo practice record writes now, and the chain marks it <strong>practice</strong>. The clock starts the moment a second player arrives, and the ruling window is sixty seconds from then. The next public round opens at ${hourLabel(Number(roomId) + 1)} your local time, in <span id="h-waitclock">${clockToNextHour()}</span>. If you would rather watch a real two-person round before you play one, <a href="/replay/">the replay page walks through one</a>. You can check the seat yourself: <a class="mono" href="/room/${state.tokens[state.index].mint}/${roomId}/">room ${roomId} on devnet</a> <a href="#" id="h-solo-now">Write a solo practice record now</a> \u00b7 <a href="#" id="h-leave">Leave this round</a>`;
   const sn = $("h-solo-now");
   if (sn) sn.onclick = (ev) => {
     ev.preventDefault();
@@ -2479,7 +2479,7 @@ async function boot() {
       if (pre0) pre0.innerHTML = "<strong>Waiting for your wallet.</strong> If the extension is locked, unlock it and it will answer. Connecting signs nothing and sends nothing.";
       const slow = setTimeout(() => {
         if (ctaState !== "connecting" || !pre0) return;
-        pre0.innerHTML = "<strong>Your wallet has not answered.</strong> A locked or unresponsive extension shows nothing at all. Unlock it, or open its own window and check it is on devnet, then press Connect again. Nothing has been signed and nothing has been sent.";
+        pre0.innerHTML = "<strong>Your wallet has not answered.</strong> Unlock the extension and press Connect again. A locked or unresponsive extension shows nothing at all. If that does not bring it back, open its own window and check it is on devnet. Nothing has been signed and nothing has been sent.";
       }, 15000);
       const res = await connectOnly();
       clearTimeout(slow);

@@ -1,9 +1,9 @@
 {
-  "fingerprint": "c386bb687d1f7de072e2b5aa0bbce1882fadd784e96fa06f0cff1027c4e7599b",
+  "fingerprint": "31048ffad6e8e24e9b0b7949bcee0b517b3a377eaa4b66a03c3d6421dc899039",
   "algorithm": "sha256 of the file data/pin-manifest.txt, which lists one sha256 per file",
   "files": 541,
   "unserved_paths_not_listed": 51,
-  "generated_at": "2026-12-22T00:12:20.383Z",
+  "generated_at": "2026-12-22T00:14:57.195Z",
   "manifest": "/data/pin-manifest.txt",
   "excludes": [
     "data/pin-manifest.txt",
