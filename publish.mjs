@@ -14,7 +14,7 @@ export const PUBLIC_DIRS = [
 // (the faucet, the asset and collection routes, the drip core, this file) are server code that no
 // page asks for. An extension rule published them by accident.
 export const PUBLIC_ROOT = new Set([
-  "/index.html", "/robots.txt", "/styles.css", "/seal.svg",
+  "/index.html", "/robots.txt", "/styles.css", "/seal.svg", "/og.png",
   "/app.js", "/wallet.js", "/card.js", "/check-live.js", "/decoders.generated.js",
   "/evidence.js", "/fairness.js", "/foundation.js", "/ledgerblock.js", "/mintasset.js",
   "/outcomes.js", "/record.js", "/recordblock.js", "/roundpanel.js", "/wallets.js",
