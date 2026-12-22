@@ -806,6 +806,10 @@ body.is-home .cg-attr,body.checkpage .cg-attr,.h-why.cg-attr{color:rgba(243,240,
      stamp box y=4..115, score line ends y=226, NEXT CASE bar starts y=239. */
   #step3 .stamp{font-size:30px;padding:8px 18px}
   #step3 .h-why{margin:2px 0}
+  /* Measured at 390x400: the fixed NEXT CASE bar starts at y=319 and the "score scale" note
+     ran y=300..340, so the bar cut its second line mid-sentence. Push that note's top below
+     the bar edge so the first screenful ends on the complete CoinGecko line (y=298). */
+  #step3 .cg-attr+.h-why{margin-top:22px}
 }
 @media (max-width:700px){
   #step3{padding-bottom:112px}
