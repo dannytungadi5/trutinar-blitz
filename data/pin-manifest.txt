@@ -509,7 +509,7 @@ ec047686b78e30703c491d0e855dfc5d74768a11bc5b5df21a5d7b0cc124d579  ./how/index.ht
 63bb2fec789a6e8f8f5e1ceeabfa8f62c645cb0066090e5d4d617561cf1f02ca  ./img/screens/proof.png
 0f68d2525f1e70447b1738d88ac132115336b1e83deffba7ddcd53f42d47bd4e  ./img/screens/replay-steps.png
 1d26ebbb2dd1e5d5bfed890fc9a688d346115d5c9df572f017d3c83e95d28414  ./img/screens/room-two-seats.png
-ef5195f9edeb6f1d36483753fe3ac809f1231be68be9f7e1b5bbb392647d0baa  ./index.html
+dcc79c0438584080430b21e7d5a7c3e91dab6fb020dfbc7f6ce11bd957da8aa6  ./index.html
 5eb4732eba801524ff466ec93e642f57a757d2ccad17b37dd4fb9cab2c63f098  ./ledger/index.html
 4fc6e60c9b867085118e51d8a890ff6a43af7a55b0695c18bac9b1bab7f550d3  ./ledgerblock.js
 fad3fd863b4ec2d0e0aecfe6c6493bcdb6ab85fe332d46387fd84d6f04b3069d  ./mintasset.js
