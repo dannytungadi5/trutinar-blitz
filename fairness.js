@@ -29,7 +29,7 @@ export const FAIRNESS = {
   returnPath: {
     proven: false,
     sentence:
-      "Delegation to the rollup works and a room can be committed back to the base layer. Bringing a room home to the program is not proven yet, so nothing here claims it works.",
+      "A room was brought home to the program in the featured round on 22 December, and the record was written from the state the rollup left. That round was driven by a script, so this build does not claim that two independent players have exercised the return path.",
   },
 };
 
