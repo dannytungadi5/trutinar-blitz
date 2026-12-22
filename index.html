@@ -160,13 +160,13 @@
     <div class="masthead">
       <div class="kicker">Rooms &middot; read from devnet</div>
       <h1 class="big">The rooms on the docket</h1>
-      <p class="sub">Every row is a room account this program wrote on devnet, with the case it holds. The list is read from the cluster when this page opens, not from a copy taken at build time. Open a row to read what the room and its verdict recorded, field by field.</p>
+      <p class="sub">Every row is a room account this program wrote on devnet, with the case it holds. The list is a snapshot taken when this page was built, not a live read: the timestamp beside it says when it was taken. Each room's own page re-reads that room's account before it prints a number. Open a row to read what the room and its verdict recorded, field by field.</p>
     </div>
     <div class="grid">
       <section class="card">
         <div class="tab"><span>Rooms</span></div>
         <div class="exhibit">
-          <div class="inkstrip"><span>Every room account this program holds</span><span id="rooms-read-at">reading devnet&hellip;</span></div>
+          <div class="inkstrip"><span>Every room account this program holds</span><span id="rooms-read-at">Every room account this program holds</span></div>
           <div id="rooms-list" style="margin-top:16px"><!--rooms-fragment--><div class="note">Reading the room index&hellip;</div></div>
         </div>
       </section>
@@ -178,7 +178,7 @@
         </div>
         <div class="panel" style="margin-top:16px">
           <h3>What a room holds</h3>
-          <div class="note" style="margin-top:6px">One token, one window, the seats that joined, and the ruling each seat wrote. This list is built from the cluster at deploy time; each room page re-reads its own account before it prints a number.</div>
+          <div class="note" style="margin-top:6px">One token, one window, the seats that joined, and the ruling each seat wrote. This list is a snapshot taken when this page was built; each room page re-reads its own account before it prints a number.</div>
         </div>
       </aside>
     </div>
@@ -235,7 +235,7 @@
           <input id="check-input" class="mono input" spellcheck="false" placeholder="paste a room or verdict account" value="EN3huywrTwysDhunGjVPvEKYy2zFQb3uatUGxxidSyxU">
           <div class="rowbtns">
             <button class="btn smallbtn" id="btn-check" style="background:var(--ink);color:var(--paper);box-shadow:0 6px 0 #000">Read from devnet</button>
-            <span class="note" id="check-status" style="margin:0">the field starts with a verdict account this program wrote on 10 Dec 2026</span>
+            <span class="note" id="check-status" style="margin:0">the field starts with a verdict account this program wrote on devnet</span>
           </div>
           <div id="check-result" style="margin-top:18px"></div>
         </div>
