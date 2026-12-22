@@ -799,8 +799,12 @@ body.is-home .cg-attr,body.checkpage .cg-attr,.h-why.cg-attr{color:rgba(243,240,
      overhangs its own box by ~half its height, so its top edge sat at y=-9 (cut off) while
      the score line ran to y=246 (under the bar). Less stamp, less padding above it, and
      tighter note margins put the stamp at y=13 and the score line's last pixel at y=228. */
-  #step3 .stampwrap{padding:12px 0 4px}
-  #step3 .stamp{transform:rotate(-8deg) scale(.64);transform-origin:left center}
+  #step3 .stampwrap{padding:30px 0 4px}
+  /* Shrink the stamp with font-size, not a transform scale: a later !important rule pins
+     .stamp's transform to a plain rotate(-8deg), so a scale() here never took effect and the
+     rotated box still reached above the viewport. Measured after this change at 390x320:
+     stamp box y=4..115, score line ends y=226, NEXT CASE bar starts y=239. */
+  #step3 .stamp{font-size:30px;padding:8px 18px}
   #step3 .h-why{margin:2px 0}
 }
 @media (max-width:700px){
